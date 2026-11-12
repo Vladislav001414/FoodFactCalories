@@ -12,31 +12,29 @@ import androidx.navigation.navArgument
 
 
 fun NavController.navigateToFoodDetailsGraph(){
-    this.navigate("food-details/{foodId}?category={category}")
+    this.navigate("food-details/{foodId}?imageUrl={imageUrl}")
 }
 
 fun NavGraphBuilder.foodDetailsGraph(navController: NavController){
     composable(
-        route = "food-details/{foodId}?category={category}",
+        route = "food-details/{foodId}?imageUrl={imageUrl}",
         arguments = listOf(
             navArgument("foodId") { type = NavType.IntType },
-            navArgument("category") {
-                type = NavType.StringType
-                nullable = true
-                defaultValue = null
-            }
+            navArgument("imageUrl") { type = NavType.StringType },
         )
     ) {
         val viewModel: FoodDetailsScreenVM = hiltViewModel()
         val foodItem by viewModel.foodItem.collectAsState()
+        val imageUrl = viewModel.imageUrl.toString()
         FoodDetailsScreen(
             foodItem,
+            imageUrl,
             onBack = { navController.popBackStack() },
             onAdded = {
                 navController.navigate("diary") { popUpTo("diary") { inclusive = false } }
             },
             onSliderValueChange = { weight ->
-                viewModel.equalsNutrients(weight)
+                viewModel.onSliderValueChange(weight)
             }
         )
     }

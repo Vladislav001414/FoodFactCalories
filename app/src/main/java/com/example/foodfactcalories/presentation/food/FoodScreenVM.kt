@@ -1,5 +1,6 @@
 package com.example.foodfactcalories.presentation.food
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.foodfactcalories.domain.layer.FoodRepository
@@ -36,6 +37,7 @@ class FoodScreenVM @Inject constructor(
 
             // Вызываем наш метод из репозитория, который летит в Spoonacular
             val result = repository.getFoodList()
+
 
             _foodList.value = result
             _isLoading.value = false

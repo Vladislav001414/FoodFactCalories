@@ -1,13 +1,9 @@
 package com.example.foodfactcalories.presentation.food_detail
 
-import android.util.Log
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.ui.text.font.FontWeight
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.foodfactcalories.domain.layer.FoodRepository
-import com.example.foodfactcalories.domain.model.FoodCategory
 import com.example.foodfactcalories.domain.model.FoodItem
 import com.example.foodfactcalories.presentation.useCases.FoodNutrientsUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -20,50 +16,43 @@ import javax.inject.Inject
 @HiltViewModel
 class FoodDetailsScreenVM @Inject constructor(
     private val repository: FoodRepository,
-    private val savedStateHandle: SavedStateHandle
+    private val savedStateHandle: SavedStateHandle,
+    private val foodNutrientsUseCase: FoodNutrientsUseCase
 ): ViewModel() {
 
     private val foodId: Int = checkNotNull(savedStateHandle["foodId"])
-    private val category: String? = savedStateHandle["category"]
+    val imageUrl: String = checkNotNull(savedStateHandle["imageUrl"])
+    private var baseFoodItem: FoodItem? = null
     private val _foodItem = MutableStateFlow<FoodItem?>(null)
     val foodItem: StateFlow<FoodItem?> = _foodItem
 
 
     init {
-        getFoodInfo(foodId, category?: "")
+        getFoodInfo(foodId)
     }
-    fun getFoodInfo(id: Int, categorySegment: String){
+    fun getFoodInfo(id: Int){
         viewModelScope.launch {
 
             // Вызываем наш метод из репозитория, который летит в Spoonacular
-            val result = repository.getFoodInfo(id, categorySegment)
-            val foodUseCase = FoodNutrientsUseCase()
-            val updateResult = result?.let{ item->
-                val productWeight = foodUseCase.equalsProductWeight(item.protein, item.fat, item.carbs)
-                item.copy(weight = productWeight)
-            }
-
-            _foodItem.value = updateResult
+            val result = repository.getFoodInfo(id)
+            baseFoodItem = result
+            // При открытии экрана сразу считаем на стартовый вес (например, 100 г)
+            recalculateNutrients(weight = 100)
         }
     }
 
-    fun equalsNutrients(weight: Int){
-        viewModelScope.launch {
-            val foodUseCase = FoodNutrientsUseCase()
-            _foodItem.value = _foodItem.value?.let { item->
+    fun onSliderValueChange(weight: Int) {
+        recalculateNutrients(weight)
+    }
 
-                val protein = foodUseCase.equalsNutrient(item.percentProtein, weight)
-                val fat = foodUseCase.equalsNutrient(item.percentFat, weight)
-                val carbs = foodUseCase.equalsNutrient(item.percentCarbs, weight)
-
-                Log.d("FoodDetScVM", "${item.percentProtein},${item.percentFat},${item.percentCarbs}")
-                item.copy(
-                    weight = weight,
-                    protein = protein,
-                    fat = fat,
-                    carbs = carbs
-                )
-            }
-        }
+    private fun recalculateNutrients(weight: Int) {
+        val original = baseFoodItem ?: return
+        _foodItem.value = original.copy(
+            weight = weight,
+            protein = foodNutrientsUseCase(original.protein, weight),
+            fat = foodNutrientsUseCase(original.fat, weight),
+            carbs = foodNutrientsUseCase(original.carbs, weight),
+            calories = foodNutrientsUseCase(original.calories, weight)
+        )
     }
 }

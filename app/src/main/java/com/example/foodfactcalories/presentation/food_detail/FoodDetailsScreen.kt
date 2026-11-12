@@ -30,10 +30,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
 import com.example.foodfactcalories.R
 import com.example.foodfactcalories.domain.model.FoodItem
 import com.example.foodfactcalories.presentation.components.PageTitle
@@ -41,17 +43,25 @@ import com.example.foodfactcalories.presentation.components.SectionTitle
 import kotlin.ranges.rangeTo
 
 @Composable
-fun FoodDetailsScreen(foodItem: FoodItem?,onBack: () -> Unit, onAdded: () -> Unit, onSliderValueChange: (weight: Int) -> Unit) {
-    val grams = foodItem?.weight?.toFloat() ?: 0F
+fun FoodDetailsScreen(foodItem: FoodItem?, imageUrl: String, onBack: () -> Unit, onAdded: () -> Unit, onSliderValueChange: (weight: Int) -> Unit) {
+    val grams = foodItem?.weight?.toFloat() ?: 100F
     val calories = foodItem?.calories ?: 0F
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(20.dp)) {
         IconButton(onClick = onBack) { Icon(painterResource(R.drawable.round_arrow_back_ios_24), contentDescription = "Back") }
         Spacer(Modifier.height(10.dp))
         Box(Modifier.fillMaxWidth().height(150.dp).clip(RoundedCornerShape(26.dp)).background(MaterialTheme.colorScheme.primaryContainer), contentAlignment = Alignment.Center) {
-            Icon(painterResource(R.drawable.round_restaurant_24), null, modifier = Modifier.size(64.dp), tint = MaterialTheme.colorScheme.onPrimaryContainer)
+            AsyncImage(
+                model = imageUrl,
+                contentDescription = foodItem?.title ?: "",
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.fillMaxSize(),
+                placeholder = painterResource(R.drawable.round_restaurant_24),
+                error = painterResource(R.drawable.round_restaurant_24),
+
+            )
         }
         Spacer(Modifier.height(22.dp))
-        PageTitle("Greek yogurt", "Plain · Food details")
+        PageTitle(foodItem?.title ?: "", "Plain · Food details")
         Spacer(Modifier.height(18.dp))
         SectionTitle(stringResource(R.string.portion_size))
         Text("${grams.toInt()} g", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Bold)

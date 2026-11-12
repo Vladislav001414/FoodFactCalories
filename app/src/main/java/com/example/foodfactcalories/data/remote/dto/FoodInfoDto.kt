@@ -3,13 +3,13 @@ package com.example.foodfactcalories.data.remote.dto
 import com.google.gson.annotations.SerializedName
 
 data class FoodInformationResponseDto(
-    @SerializedName("title") val name: String,
+    @SerializedName("name") val name: String,
     @SerializedName("nutrition") val nutrition: FoodNutrientsList?
 )
 
 data class FoodNutrientsList(
     @SerializedName("nutrients") val nutrients: List<FoodNutrientInfo>,
-    @SerializedName("caloricBreakdown") val percentNutrients: PercentNutrientsInfo
+    @SerializedName("weightPerServing") val weightPerServing: WeightInfo
 )
 
 data class FoodNutrientInfo(
@@ -18,8 +18,6 @@ data class FoodNutrientInfo(
     @SerializedName("unit") val unit: String?,
 )
 
-data class PercentNutrientsInfo(
-    @SerializedName("percentProtein") val percentProtein: Double?,
-    @SerializedName("percentFat") val percentFat: Double?,
-    @SerializedName("percentCarbs") val percentCarbs: Double?
+data class WeightInfo(
+    @SerializedName("weight") val weight: Int?
 )

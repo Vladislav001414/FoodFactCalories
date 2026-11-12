@@ -26,8 +26,8 @@ fun NavGraphBuilder.foodGraph(navController: NavController){
             foodList = foodList,
             isLoading = isLoading,
             onOpenFood = {
-                id, categorySegment ->
-                navController.navigate("food-details/$id?category=$categorySegment")
+                id, imageUrl ->
+                navController.navigate("food-details/$id?imageUrl=$imageUrl")
             },
             onScan = { navController.navigate("scanner") },
             onRecipes = { navController.navigate("recipes") }

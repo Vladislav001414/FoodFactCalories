@@ -19,6 +19,7 @@ gson = "2.15.0"
 mockk = "1.14.12"
 kotlin-coroutine-test = "1.11.0"
 turbine = "1.2.1"
+coil = "3.6.3"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -44,6 +45,8 @@ retrofit-converter = {group = "com.squareup.retrofit2", name = "converter-gson",
 gson = {group = "com.google.code.gson", name = "gson", version.ref = "gson"}
 mockk = {group = "io.mockk", name = "mockk-jvm", version.ref = "mockk"}
 turbine = {group = "app.cash.turbine", name = "turbine", version.ref = "turbine"}
+coil-compose = {group = "io.coil-kt.coil3", name = "coil-compose", version.ref = "coil"}
+coil-network-OkHttp = {group = "io.coil-kt.coil3", name = "coil-network-okhttp", version.ref = "coil"}
 kotlin-coroutine-test = {group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "kotlin-coroutine-test"}
 androidx-hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version.ref = "hiltNavigationCompose" }
 

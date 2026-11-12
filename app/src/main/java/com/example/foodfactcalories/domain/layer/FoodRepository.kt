@@ -7,5 +7,5 @@ import com.example.foodfactcalories.domain.model.MainFoodItem
 interface FoodRepository {
     suspend fun getFoodList() : List<MainFoodItem>
 
-    suspend fun getFoodInfo(id: Int, category: String): FoodItem?
+    suspend fun getFoodInfo(id: Int): FoodItem?
 }

@@ -17,21 +17,18 @@ class FoodRepositoryImpl(
     override suspend fun getFoodList(): List<MainFoodItem> {
         return try {
             // Вызываем наш обновленный метод. Передаем дефолтный запрос, например "apple"
-            val response = api.getFoodList(query = "apple", number = 15)
+            val response = api.getFoodList(query = "e", number = 30)
+
 
             // Магия flatMap: берем все категории (Рецепты, Продукты), вытаскиваем из них списки еды
             // и объединяем в один плоский список
-            response.searchResults.flatMap { category ->
-                category.results.map { dto ->
-
-
-                    MainFoodItem(
-                        id = dto.id,
-                        name = dto.title,
-                        category = FoodCategory.fromServerString(category.category),
-
-                    )
-                }
+            response.results.map { dto ->
+                val imageUrl = "https://img.spoonacular.com/ingredients_250x250/${dto.image}"
+                MainFoodItem(
+                    id = dto.id,
+                    name = dto.title,
+                    imageUrl
+                )
             }
         } catch (e: Exception) {
             e.printStackTrace() // Поможет увидеть ошибку в логах (Logcat), если сеть упадет
@@ -41,10 +38,9 @@ class FoodRepositoryImpl(
 
     override suspend fun getFoodInfo(
         id: Int,
-        category: String
     ): FoodItem? {
         return try {
-            val response = api.getFoodInfo(id=id, categorySegment = category)
+            val response = api.getFoodInfo(id=id, amount = 100, unit = "grams")
 
             response.toDomainFoodItem()
         }

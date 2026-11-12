@@ -9,7 +9,4 @@ data class FoodItem(
     val protein: Double,
     val fat: Double,
     val carbs: Double,
-    val percentProtein: Double,
-    val percentFat: Double,
-    val percentCarbs: Double
 )

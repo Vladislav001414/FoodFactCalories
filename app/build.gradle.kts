@@ -66,6 +66,8 @@ dependencies {
     implementation(libs.retrofit2)
     implementation(libs.retrofit.converter)
     implementation(libs.gson)
+    implementation(libs.coil.compose)
+    implementation(libs.coil.network.okHttp)
     ksp(libs.hilt.compiler)
     testImplementation(libs.junit)
     testImplementation(libs.mockk)
