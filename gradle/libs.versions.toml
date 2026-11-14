@@ -20,6 +20,12 @@ mockk = "1.14.12"
 kotlin-coroutine-test = "1.11.0"
 turbine = "1.2.1"
 coil = "3.6.3"
+cameraCamera2 = "1.7.0-rc02"
+cameraCore = "1.7.0-rc02"
+cameraLifecycle = "1.7.0-rc02"
+cameraView = "1.7.0-rc02"
+barcodeScanning = "17.3.0"
+accompanistPermissions = "0.37.3"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -49,6 +55,12 @@ coil-compose = {group = "io.coil-kt.coil3", name = "coil-compose", version.ref =
 coil-network-OkHttp = {group = "io.coil-kt.coil3", name = "coil-network-okhttp", version.ref = "coil"}
 kotlin-coroutine-test = {group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "kotlin-coroutine-test"}
 androidx-hilt-navigation-compose = { group = "androidx.hilt", name = "hilt-navigation-compose", version.ref = "hiltNavigationCompose" }
+androidx-camera-camera2 = { group = "androidx.camera", name = "camera-camera2", version.ref = "cameraCamera2" }
+androidx-camera-core = { group = "androidx.camera", name = "camera-core", version.ref = "cameraCore" }
+androidx-camera-lifecycle = { group = "androidx.camera", name = "camera-lifecycle", version.ref = "cameraLifecycle" }
+androidx-camera-view = { group = "androidx.camera", name = "camera-view", version.ref = "cameraView" }
+barcode-scanning = { group = "com.google.mlkit", name = "barcode-scanning", version.ref = "barcodeScanning" }
+accompanist-permissions = { group = "com.google.accompanist", name = "accompanist-permissions", version.ref = "accompanistPermissions" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

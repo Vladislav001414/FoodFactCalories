@@ -29,19 +29,8 @@ fun NavGraphBuilder.foodGraph(navController: NavController){
                 id, imageUrl ->
                 navController.navigate("food-details/$id?imageUrl=$imageUrl")
             },
-            onScan = { navController.navigate("scanner") },
+            onScan = { navController.navigate("barcode-scanner") },
             onRecipes = { navController.navigate("recipes") }
         )
     }
-
-
-    composable("scanner") {
-        SimpleDestinationScreen(
-            "Barcode scanner",
-            "Camera-based barcode scanning will be connected here.",
-            painterResource(R.drawable.round_qr_code_scanner_24),
-            onBack = { navController.popBackStack() }
-        )
-    }
-
 }

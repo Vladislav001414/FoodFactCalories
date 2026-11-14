@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
+import com.example.foodfactcalories.presentation.barcode_scanner.barcodeGraph
 import com.example.foodfactcalories.presentation.diary.dairyGraph
 import com.example.foodfactcalories.presentation.food.foodGraph
 import com.example.foodfactcalories.presentation.food_detail.foodDetailsGraph
@@ -36,6 +37,8 @@ fun CalorieNavHost(
         statisticGraph(navController)
         profileGraph(navController)
         settingsGraph(navController, darkTheme, onThemeChange)
+
+        barcodeGraph(navController)
 
     }
 }
