@@ -28,7 +28,7 @@ class FoodScreenVM @Inject constructor(
 
     init {
         // Вызываем загрузку «всего подряд» сразу при создании ViewModel (при старте экрана)
-
+        loadInitialFood()
     }
 
     private fun loadInitialFood() {

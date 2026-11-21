@@ -1,6 +1,7 @@
 package com.example.foodfactcalories.di
 
 import com.example.foodfactcalories.BuildConfig
+import com.example.foodfactcalories.data.remote.OpenFoodFactsApi
 import com.example.foodfactcalories.data.remote.SpoonacularApi
 import com.example.foodfactcalories.data.repository.FoodRepositoryImpl
 import com.example.foodfactcalories.domain.layer.FoodRepository
@@ -8,8 +9,10 @@ import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
+import jakarta.inject.Named
 import jakarta.inject.Singleton
 import okhttp3.OkHttpClient
+import retrofit2.Converter
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
@@ -17,8 +20,16 @@ import retrofit2.converter.gson.GsonConverterFactory
 @InstallIn(SingletonComponent::class) // Модуль будет жить всё время, пока открыто приложение
 object NetworkModule {
 
+
+
     @Provides
     @Singleton
+    fun provideConverterFactory(): Converter.Factory {
+        return GsonConverterFactory.create()
+    }
+    @Provides
+    @Singleton
+    @Named("SpoonacularApi")
     fun provideOkHttpClient(): OkHttpClient {
         return OkHttpClient.Builder()
             .addInterceptor { chain ->
@@ -41,22 +52,44 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideSpoonacularApi(okHttpClient: OkHttpClient): SpoonacularApi {
+    @Named("OpenFoodFactsApi")
+    fun provideOffOkHttpClient(): OkHttpClient {
+        return OkHttpClient.Builder().build()
+    }
+
+    @Provides
+    @Singleton
+    fun provideSpoonacularApi(@Named("SpoonacularApi") okHttpClient: OkHttpClient, converterFactory: Converter.Factory): SpoonacularApi {
         return Retrofit.Builder()
             // Вот здесь задается ГЛАВНЫЙ базовый URL сервера!
             .baseUrl("https://api.spoonacular.com/")
             .client(okHttpClient)
             // Конвертер Gson автоматически берет текст JSON и превращает в ваши DTO-классы
-            .addConverterFactory(GsonConverterFactory.create())
+            .addConverterFactory(converterFactory)
             .build()
             .create(SpoonacularApi::class.java)
     }
 
     @Provides
     @Singleton
-    fun provideFoodRepository(api: SpoonacularApi): FoodRepository {
+    fun provideOffRetrofit(@Named("OpenFoodFactsApi") okHttpClient: OkHttpClient, converterFactory: Converter.Factory): OpenFoodFactsApi {
+        return Retrofit.Builder()
+            .baseUrl("https://openfoodfacts.org")
+            .client(okHttpClient)
+            .addConverterFactory(converterFactory)
+            .build()
+            .create(OpenFoodFactsApi::class.java)
+    }
+
+
+
+
+
+    @Provides
+    @Singleton
+    fun provideFoodRepository(api: SpoonacularApi, barcodeApi: OpenFoodFactsApi): FoodRepository {
         // Говорим Hilt: «Когда кто-то (например ViewModel) попросит интерфейс FoodRepository,
         // создай и отдай ему класс FoodRepositoryImpl, вкинув туда готовый SpoonacularApi»
-        return FoodRepositoryImpl(api)
+        return FoodRepositoryImpl(api, barcodeApi)
     }
 }

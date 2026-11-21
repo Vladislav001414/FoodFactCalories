@@ -17,18 +17,18 @@ fun NavController.navigateToFoodDetailsGraph(){
 
 fun NavGraphBuilder.foodDetailsGraph(navController: NavController){
     composable(
-        route = "food-details/{foodId}?imageUrl={imageUrl}",
+        route = "food-details/{foodId}?imageUrl={imageUrl}?type={type}?barcode={barcode}",
         arguments = listOf(
             navArgument("foodId") { type = NavType.IntType },
             navArgument("imageUrl") { type = NavType.StringType },
+            navArgument("type") {type = NavType.StringType},
+            navArgument("barcode") {type = NavType.StringType}
         )
     ) {
         val viewModel: FoodDetailsScreenVM = hiltViewModel()
         val foodItem by viewModel.foodItem.collectAsState()
-        val imageUrl = viewModel.imageUrl.toString()
         FoodDetailsScreen(
             foodItem,
-            imageUrl,
             onBack = { navController.popBackStack() },
             onAdded = {
                 navController.navigate("diary") { popUpTo("diary") { inclusive = false } }

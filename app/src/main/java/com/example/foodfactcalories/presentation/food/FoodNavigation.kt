@@ -1,5 +1,6 @@
 package com.example.foodfactcalories.presentation.food
 
+import android.util.Log
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.res.painterResource
@@ -27,7 +28,7 @@ fun NavGraphBuilder.foodGraph(navController: NavController){
             isLoading = isLoading,
             onOpenFood = {
                 id, imageUrl ->
-                navController.navigate("food-details/$id?imageUrl=$imageUrl")
+                navController.navigate("food-details/$id?imageUrl=$imageUrl?type=foodApi?barcode= ")
             },
             onScan = { navController.navigate("barcode-scanner") },
             onRecipes = { navController.navigate("recipes") }

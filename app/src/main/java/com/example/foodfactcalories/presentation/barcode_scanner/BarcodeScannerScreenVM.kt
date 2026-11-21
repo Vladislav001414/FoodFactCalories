@@ -1,0 +1,48 @@
+package com.example.foodfactcalories.presentation.barcode_scanner
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.foodfactcalories.domain.layer.FoodRepository
+import com.example.foodfactcalories.domain.layer.ScannerEvent
+import dagger.hilt.android.lifecycle.HiltViewModel
+import jakarta.inject.Inject
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+
+@HiltViewModel
+class BarcodeScannerScreenVM @Inject constructor(
+    val repository: FoodRepository
+): ViewModel() {
+
+    private val _uiState = MutableStateFlow(BarcodeScannerUiState())
+    val uiState: StateFlow<BarcodeScannerUiState> = _uiState.asStateFlow()
+
+    // Одноразовые события для UI (переход на экран или показ Snackbar)
+    private val _events = Channel<ScannerEvent>()
+    val events = _events.receiveAsFlow()
+
+    fun onBarcodeScanned(barcode: String) {
+        // Защита от спама запросами, пока камера наведена на код
+        if (_uiState.value.isLoading) return
+
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoading = true) }
+
+            repository.getBarcodeFoodInfo(barcode)
+                .onSuccess {
+                    _uiState.update { it.copy(isLoading = false) }
+                    _events.send(ScannerEvent.NavigateToDetails(barcode))
+                }
+                .onFailure {
+                    _uiState.update { it.copy(isLoading = false) }
+                    _events.send(ScannerEvent.ShowNotFoundMessage("Товар со штрихкодом $barcode не найден"))
+                }
+        }
+    }
+}
+

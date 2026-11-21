@@ -1,0 +1,52 @@
+package com.example.foodfactcalories.presentation.barcode_scanner
+
+import android.util.Log
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavController
+import androidx.navigation.NavGraphBuilder
+import androidx.navigation.compose.composable
+import com.example.foodfactcalories.domain.layer.ScannerEvent
+
+fun NavController.navigateToBarcodeGraph(){
+    this.navigate("barcode-scanner")
+}
+
+fun NavGraphBuilder.barcodeGraph(navController: NavController){
+
+    composable("barcode-scanner") {
+        val viewModel: BarcodeScannerScreenVM = hiltViewModel()
+        val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+        val snackbarHostState = remember { SnackbarHostState() }
+
+        // Ловим одноразовые события навигации и ошибок прямо в графе
+        LaunchedEffect(Unit) {
+            viewModel.events.collect { event ->
+                when (event) {
+                    is ScannerEvent.NavigateToDetails -> {
+                        navController.navigate("food-details/${0}?imageUrl=''?type=barcodeApi?barcode=${event.barcode}")
+                    }
+                    is ScannerEvent.ShowNotFoundMessage -> {
+                        Log.d("MyLog", event.message)
+                        snackbarHostState.showSnackbar(event.message)
+                    }
+                }
+            }
+        }
+
+        BarcodeScannerScreen(
+            isLoading = uiState.isLoading,
+            snackbarHostState = snackbarHostState,
+            onBarcodeScanned = { barcode ->
+                viewModel.onBarcodeScanned(barcode)
+            },
+            onBackClick = {
+                navController.popBackStack()
+            }
+        )
+    }
+}

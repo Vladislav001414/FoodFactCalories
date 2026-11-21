@@ -43,7 +43,7 @@ import com.example.foodfactcalories.presentation.components.SectionTitle
 import kotlin.ranges.rangeTo
 
 @Composable
-fun FoodDetailsScreen(foodItem: FoodItem?, imageUrl: String, onBack: () -> Unit, onAdded: () -> Unit, onSliderValueChange: (weight: Int) -> Unit) {
+fun FoodDetailsScreen(foodItem: FoodItem?, onBack: () -> Unit, onAdded: () -> Unit, onSliderValueChange: (weight: Int) -> Unit) {
     val grams = foodItem?.weight?.toFloat() ?: 100F
     val calories = foodItem?.calories ?: 0F
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).padding(20.dp)) {
@@ -51,7 +51,7 @@ fun FoodDetailsScreen(foodItem: FoodItem?, imageUrl: String, onBack: () -> Unit,
         Spacer(Modifier.height(10.dp))
         Box(Modifier.fillMaxWidth().height(150.dp).clip(RoundedCornerShape(26.dp)).background(MaterialTheme.colorScheme.primaryContainer), contentAlignment = Alignment.Center) {
             AsyncImage(
-                model = imageUrl,
+                model = foodItem?.image,
                 contentDescription = foodItem?.title ?: "",
                 contentScale = ContentScale.Fit,
                 modifier = Modifier.fillMaxSize(),
@@ -80,11 +80,10 @@ fun FoodDetailsScreen(foodItem: FoodItem?, imageUrl: String, onBack: () -> Unit,
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) { Text("Protein"); Text("${(foodItem?.protein ?: 0)} g") }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) { Text("Carbs"); Text("${(foodItem?.carbs ?: 0)} g") }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) { Text("Fat"); Text("${(foodItem?.fat ?: 0)} g") }
-                Text("Sample values for UI preview; connect a real food source before release.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
         Spacer(Modifier.weight(1f))
-        Button(onClick = onAdded, modifier = Modifier.fillMaxWidth().height(54.dp), shape = RoundedCornerShape(16.dp)) {
+        Button(onClick = onAdded, modifier = Modifier.fillMaxWidth().height(54.dp).weight(1f), shape = RoundedCornerShape(16.dp)) {
             Icon(painterResource(R.drawable.round_check_24), null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.add_to_diary))
         }
     }

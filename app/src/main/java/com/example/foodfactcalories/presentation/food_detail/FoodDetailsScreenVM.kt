@@ -22,13 +22,22 @@ class FoodDetailsScreenVM @Inject constructor(
 
     private val foodId: Int = checkNotNull(savedStateHandle["foodId"])
     val imageUrl: String = checkNotNull(savedStateHandle["imageUrl"])
+
+    val type: String = checkNotNull(savedStateHandle["type"])
+
+    val barcode: String = checkNotNull(savedStateHandle["barcode"])
     private var baseFoodItem: FoodItem? = null
     private val _foodItem = MutableStateFlow<FoodItem?>(null)
     val foodItem: StateFlow<FoodItem?> = _foodItem
 
 
     init {
-        getFoodInfo(foodId)
+        if (type == "foodApi") {
+            getFoodInfo(foodId)
+        }
+        else {
+            getBarcodeFoodInfo(barcode)
+        }
     }
     fun getFoodInfo(id: Int){
         viewModelScope.launch {
@@ -36,7 +45,21 @@ class FoodDetailsScreenVM @Inject constructor(
             // Вызываем наш метод из репозитория, который летит в Spoonacular
             val result = repository.getFoodInfo(id)
             baseFoodItem = result
+
+            _foodItem.value = result?.copy(
+                image = imageUrl
+            )
             // При открытии экрана сразу считаем на стартовый вес (например, 100 г)
+            recalculateNutrients(weight = 100)
+        }
+    }
+
+    fun getBarcodeFoodInfo(barcode: String){
+        viewModelScope.launch {
+            val result = repository.getCachedProductByBarcode(barcode)
+
+            baseFoodItem = result
+
             recalculateNutrients(weight = 100)
         }
     }

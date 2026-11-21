@@ -1,9 +1,8 @@
 package com.example.foodfactcalories.data.mappers
 
-import androidx.compose.ui.Modifier
+import com.example.foodfactcalories.data.remote.dto.BarcodeFoodInfo
 import com.example.foodfactcalories.data.remote.dto.FoodInformationResponseDto
 import com.example.foodfactcalories.domain.model.FoodItem
-import kotlin.collections.emptyList
 
 fun FoodInformationResponseDto.toDomainFoodItem(): FoodItem {
     // Безопасно достаем список нутриентов, если его нет — берем пустой список
@@ -19,11 +18,29 @@ fun FoodInformationResponseDto.toDomainFoodItem(): FoodItem {
         // Собираем чистую модель приложения, округляя Double (например, 452.5) до целого Int (453 ккал)
     return FoodItem(
         title = this.name,
+        null,
         weight = weightPerServings?.weight?: 0,
         calories = caloriesItem?.amount ?: 0.0,
         protein = proteinItem?.amount ?: 0.0,
         fat = fatItem?.amount ?: 0.0,
         carbs = carbsItem?.amount ?: 0.0,
 
+    )
+}
+fun BarcodeFoodInfo.toDomainBarcodeFoodItem(): FoodItem {
+    val fullName = if (!brands.isNullOrBlank() && !productName.isNullOrBlank()) {
+        "$productName ($brands)"
+    } else {
+        productName ?: "Неизвестный продукт"
+    }
+
+    return FoodItem(
+        title = fullName,
+        image = imageFrontUrl,
+        weight = 100,
+        calories = nutriments?.calories100g ?: 0.0,
+        protein = nutriments?.proteins100g ?: 0.0,
+        fat = nutriments?.fat100g ?: 0.0,
+        carbs = nutriments?.carbs100g ?: 0.0
     )
 }
