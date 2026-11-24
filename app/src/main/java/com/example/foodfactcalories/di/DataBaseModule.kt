@@ -1,0 +1,36 @@
+package com.example.foodfactcalories.di
+
+import android.content.Context
+import androidx.room3.Room
+import com.example.foodfactcalories.data.local.dao.FoodDao
+import com.example.foodfactcalories.data.local.database.AppDatabase
+import dagger.Module
+import dagger.Provides
+import dagger.hilt.InstallIn
+import dagger.hilt.android.qualifiers.ApplicationContext
+import dagger.hilt.components.SingletonComponent
+import jakarta.inject.Singleton
+
+@Module
+@InstallIn(SingletonComponent::class)
+object DataBaseModule {
+
+    @Provides
+    @Singleton
+    fun provideAppDatabase(
+        @ApplicationContext context: Context
+    ): AppDatabase {
+        return Room.databaseBuilder(
+            context,
+            AppDatabase::class.java,
+            AppDatabase.DATABASE_NAME
+        )
+            .fallbackToDestructiveMigration()
+            .build()
+    }
+
+    @Provides
+    fun provideFoodDao(database: AppDatabase): FoodDao {
+        return database.foodDao()
+    }
+}

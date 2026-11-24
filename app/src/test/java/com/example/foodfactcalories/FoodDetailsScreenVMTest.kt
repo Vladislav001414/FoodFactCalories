@@ -1,8 +1,7 @@
 package com.example.foodfactcalories
 
-import androidx.lifecycle.ViewModel
 import app.cash.turbine.test
-import com.example.foodfactcalories.domain.layer.FoodRepository
+import com.example.foodfactcalories.domain.repository.FoodRepository
 import com.example.foodfactcalories.domain.model.FoodItem
 import com.example.foodfactcalories.presentation.food_detail.FoodDetailsScreenVM
 import io.mockk.coEvery
@@ -14,7 +13,6 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
-import okhttp3.Dispatcher
 import org.junit.After
 import org.junit.Before
 import org.junit.Test

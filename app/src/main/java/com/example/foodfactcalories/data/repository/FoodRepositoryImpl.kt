@@ -1,11 +1,10 @@
 package com.example.foodfactcalories.data.repository
 
-import android.util.Log
 import com.example.foodfactcalories.data.mappers.toDomainBarcodeFoodItem
 import com.example.foodfactcalories.data.mappers.toDomainFoodItem
 import com.example.foodfactcalories.data.remote.OpenFoodFactsApi
 import com.example.foodfactcalories.data.remote.SpoonacularApi
-import com.example.foodfactcalories.domain.layer.FoodRepository
+import com.example.foodfactcalories.domain.repository.FoodRepository
 import com.example.foodfactcalories.domain.model.FoodItem
 
 import com.example.foodfactcalories.domain.model.MainFoodItem
@@ -14,11 +13,7 @@ import kotlin.collections.set
 
 class FoodRepositoryImpl(
     private val api: SpoonacularApi,
-    private val barcodeApi: OpenFoodFactsApi
 ) : FoodRepository {
-
-    private val cachedBarcodeProducts = mutableMapOf<String, FoodItem>()
-
     override suspend fun getFoodList(): List<MainFoodItem> {
         return try {
             // Вызываем наш обновленный метод. Передаем дефолтный запрос, например "apple"
@@ -54,23 +49,4 @@ class FoodRepositoryImpl(
             null
         }
     }
-
-    override suspend fun getBarcodeFoodInfo(barcode: String): Result<Unit> {
-        return try {
-            val response = barcodeApi.getProductByBarcode(barcode)
-            if (response.status == "success" && response.product != null) {
-                cachedBarcodeProducts[barcode] = response.product.toDomainBarcodeFoodItem()
-                Result.success(Unit)
-            } else {
-                Result.failure(NoSuchElementException("Товар не найден в базе"))
-            }
-        } catch (e: Exception) {
-            Result.failure(e)
-        }
-    }
-
-    override suspend fun getCachedProductByBarcode(barcode: String): FoodItem? {
-        return cachedBarcodeProducts[barcode]
-    }
-
 }

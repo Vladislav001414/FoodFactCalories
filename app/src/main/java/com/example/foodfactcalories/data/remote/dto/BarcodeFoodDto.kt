@@ -4,7 +4,7 @@ import com.google.gson.annotations.SerializedName
 
 data class BarcodeFoodDto(
     val code: String? = null,
-    val status: String = "",
+    val status: String? = null,
     val product: BarcodeFoodInfo? = null
 )
 

@@ -34,12 +34,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import coil3.compose.AsyncImage
 import com.example.foodfactcalories.R
+import com.example.foodfactcalories.domain.model.DiaryFoodItem
+import com.example.foodfactcalories.domain.model.DiaryMainFoodItem
+import com.example.foodfactcalories.domain.model.FoodItem
+import com.example.foodfactcalories.domain.model.MealType
 import com.example.foodfactcalories.presentation.components.ScreenColumn
 import com.example.foodfactcalories.presentation.components.SectionTitle
 import com.example.foodfactcalories.ui.theme.CarbsColor
@@ -47,7 +53,7 @@ import com.example.foodfactcalories.ui.theme.FatColor
 import com.example.foodfactcalories.ui.theme.ProteinColor
 
 @Composable
-fun DiaryScreen(onAddFood: () -> Unit) {
+fun DiaryScreen(foodsList: List<DiaryFoodItem>, onAddFood: (MealType?) -> Unit) {
     val days = listOf("M\n20", "T\n21", "W\n22", "T\n23", "F\n24", "S\n25", "S\n26")
     var selectedDay by remember { mutableIntStateOf(6) }
     ScreenColumn {
@@ -83,17 +89,21 @@ fun DiaryScreen(onAddFood: () -> Unit) {
         Spacer(Modifier.height(18.dp))
         MacroSummary()
         Spacer(Modifier.height(22.dp))
-        SectionTitle(stringResource(R.string.food_diary), "＋ Add", onAddFood)
+        SectionTitle(stringResource(R.string.food_diary), "＋ Add", onTrailing = { onAddFood(null) })
         Spacer(Modifier.height(8.dp))
         LazyColumn(
             modifier = Modifier.weight(1f, fill = false),
             verticalArrangement = Arrangement.spacedBy(10.dp),
             contentPadding = PaddingValues(bottom = 20.dp)
         ) {
-            item { MealCard(stringResource(R.string.breakfast), "8:30 AM", 420, listOf("Oatmeal with berries" to 280, "Eggs and toast" to 140), onAddFood) }
-            item { MealCard(stringResource(R.string.lunch), "12:45 PM", 560, listOf("Chicken salad" to 360, "Greek yogurt" to 200), onAddFood) }
-            item { MealCard(stringResource(R.string.snacks), "3:15 PM", 180, listOf("Banana" to 105, "Almonds" to 75), onAddFood) }
-            item { MealCard(stringResource(R.string.dinner), "Not added yet", 0, emptyList(), onAddFood) }
+            item { MealCard(stringResource(R.string.breakfast), "8:30 AM", 420, foodsList.toMainFoodItems(
+                MealType.BREAKFAST), onAdd = {onAddFood(MealType.BREAKFAST)}) }
+            item { MealCard(stringResource(R.string.lunch), "12:45 PM", 560, foodsList.toMainFoodItems(
+                MealType.LUNCH), onAdd = {onAddFood(MealType.LUNCH)}) }
+            item { MealCard(stringResource(R.string.snacks), "3:15 PM", 180, foodsList.toMainFoodItems(
+                MealType.SNACK), onAdd = {onAddFood(MealType.SNACK)}) }
+            item { MealCard(stringResource(R.string.dinner), "Not added yet", 0, foodsList.toMainFoodItems(
+                MealType.DINNER), onAdd = {onAddFood(MealType.DINNER)}) }
         }
     }
 }
@@ -151,7 +161,7 @@ private fun MacroCard(name: String, current: String, target: String, color: andr
 }
 
 @Composable
-private fun MealCard(title: String, time: String, total: Int, foods: List<Pair<String, Int>>, onAdd: () -> Unit) {
+private fun MealCard(title: String, time: String, total: Int, foods: List<DiaryMainFoodItem>, onAdd: () -> Unit) {
     Card(shape = RoundedCornerShape(20.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
         Column(Modifier.fillMaxWidth().padding(15.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -162,13 +172,20 @@ private fun MealCard(title: String, time: String, total: Int, foods: List<Pair<S
                 Text("$total kcal", fontWeight = FontWeight.SemiBold)
                 IconButton(onClick = onAdd) { Icon(painterResource(R.drawable.round_add_24), contentDescription = "Add food", tint = MaterialTheme.colorScheme.primary) }
             }
-            foods.forEach { (name, kcal) ->
+            foods.forEach { item ->
                 Row(Modifier.fillMaxWidth().padding(top = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.size(34.dp).clip(RoundedCornerShape(10.dp)).background(MaterialTheme.colorScheme.surfaceVariant), contentAlignment = Alignment.Center) {
-                        Icon(painterResource(R.drawable.round_restaurant_24), null, modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary)
+                        AsyncImage(
+                            model = item.image,
+                            contentDescription = item.title,
+                            contentScale = ContentScale.Fit,
+                            placeholder = painterResource(R.drawable.round_restaurant_24),
+                            error = painterResource(R.drawable.round_restaurant_24),
+                            modifier = Modifier.size(18.dp)
+                        )
                     }
-                    Text(name, Modifier.weight(1f).padding(start = 10.dp), style = MaterialTheme.typography.bodyMedium)
-                    Text("$kcal kcal", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+                    Text(item.title, Modifier.weight(1f).padding(start = 10.dp), style = MaterialTheme.typography.bodyMedium)
+                    Text("${item.calories} kcal", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
                 }
             }
             if (foods.isEmpty()) {

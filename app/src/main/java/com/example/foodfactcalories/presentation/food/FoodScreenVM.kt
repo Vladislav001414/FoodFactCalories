@@ -1,11 +1,11 @@
 package com.example.foodfactcalories.presentation.food
 
-import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.foodfactcalories.domain.layer.FoodRepository
-import com.example.foodfactcalories.domain.model.FoodItem
+import com.example.foodfactcalories.data.cache.SelectedFoodCache
+import com.example.foodfactcalories.domain.repository.FoodRepository
 import com.example.foodfactcalories.domain.model.MainFoodItem
+import com.example.foodfactcalories.domain.model.SelectedFoodPayload
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -15,7 +15,8 @@ import javax.inject.Inject
 
 @HiltViewModel
 class FoodScreenVM @Inject constructor(
-    private val repository: FoodRepository
+    private val repository: FoodRepository,
+    private val selectedFoodCache: SelectedFoodCache
 ): ViewModel() {
 
     // Состояние экрана: список продуктов, который мы покажем в Compose
@@ -42,6 +43,10 @@ class FoodScreenVM @Inject constructor(
             _foodList.value = result
             _isLoading.value = false
         }
+    }
+
+    fun saveSelectedProduct(id: Int, image: String){
+        selectedFoodCache.save(SelectedFoodPayload.ApiProduct(foodId = id, imageUrl = image))
     }
 
 }

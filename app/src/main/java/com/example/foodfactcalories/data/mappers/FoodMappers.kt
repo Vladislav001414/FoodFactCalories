@@ -1,8 +1,12 @@
 package com.example.foodfactcalories.data.mappers
 
+import com.example.foodfactcalories.data.local.entities.FoodEntity
 import com.example.foodfactcalories.data.remote.dto.BarcodeFoodInfo
 import com.example.foodfactcalories.data.remote.dto.FoodInformationResponseDto
+import com.example.foodfactcalories.domain.model.DiaryFoodItem
 import com.example.foodfactcalories.domain.model.FoodItem
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 
 fun FoodInformationResponseDto.toDomainFoodItem(): FoodItem {
     // Безопасно достаем список нутриентов, если его нет — берем пустой список
@@ -43,4 +47,20 @@ fun BarcodeFoodInfo.toDomainBarcodeFoodItem(): FoodItem {
         fat = nutriments?.fat100g ?: 0.0,
         carbs = nutriments?.carbs100g ?: 0.0
     )
+}
+
+fun List<FoodEntity>.mapToDiaryFoodList(): List<DiaryFoodItem> {
+    return this.map { item ->
+        DiaryFoodItem(
+            id = item.id ?: 0,
+            title = item.foodName,
+            image = item.imageUrl,
+            weight = item.weight,
+            mealType = item.mealType,
+            calories = item.kcal,
+            protein = item.protein,
+            fat = item.fat,
+            carbs = item.carbohydrates
+        )
+    }
 }

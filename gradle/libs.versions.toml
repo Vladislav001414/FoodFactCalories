@@ -1,5 +1,5 @@
 [versions]
-agp = "9.4.1"
+agp = "9.5.2"
 coreKtx = "1.19.1"
 junit = "4.13.2"
 junitVersion = "1.3.0"
@@ -26,6 +26,9 @@ cameraLifecycle = "1.7.0-rc02"
 cameraView = "1.7.0-rc02"
 barcodeScanning = "17.3.0"
 accompanistPermissions = "0.37.3"
+room3Runtime = "3.0.3"
+roomCommon = "2.8.5"
+places = "6.1.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -61,6 +64,11 @@ androidx-camera-lifecycle = { group = "androidx.camera", name = "camera-lifecycl
 androidx-camera-view = { group = "androidx.camera", name = "camera-view", version.ref = "cameraView" }
 barcode-scanning = { group = "com.google.mlkit", name = "barcode-scanning", version.ref = "barcodeScanning" }
 accompanist-permissions = { group = "com.google.accompanist", name = "accompanist-permissions", version.ref = "accompanistPermissions" }
+androidx-room3-runtime = { group = "androidx.room3", name = "room3-runtime", version.ref = "room3Runtime" }
+room-compiler = { group = "androidx.room3", name = "room3-compiler", version.ref = "room3Runtime" }
+room-common = { group = "androidx.room3", name = "room3-common", version.ref = "room3Runtime" }
+androidx-room-common = { group = "androidx.room", name = "room-common", version.ref = "roomCommon" }
+places = { group = "com.google.android.libraries.places", name = "places", version.ref = "places" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

@@ -2,8 +2,10 @@ package com.example.foodfactcalories.presentation.barcode_scanner
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.foodfactcalories.domain.layer.FoodRepository
-import com.example.foodfactcalories.domain.layer.ScannerEvent
+import com.example.foodfactcalories.data.cache.SelectedFoodCache
+import com.example.foodfactcalories.domain.model.SelectedFoodPayload
+import com.example.foodfactcalories.domain.repository.BarcodeRepository
+import com.example.foodfactcalories.domain.repository.FoodRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import jakarta.inject.Inject
 import kotlinx.coroutines.channels.Channel
@@ -16,7 +18,8 @@ import kotlinx.coroutines.launch
 
 @HiltViewModel
 class BarcodeScannerScreenVM @Inject constructor(
-    val repository: FoodRepository
+    val repository: BarcodeRepository,
+    val selectedFoodCache: SelectedFoodCache
 ): ViewModel() {
 
     private val _uiState = MutableStateFlow(BarcodeScannerUiState())
@@ -34,8 +37,9 @@ class BarcodeScannerScreenVM @Inject constructor(
             _uiState.update { it.copy(isLoading = true) }
 
             repository.getBarcodeFoodInfo(barcode)
-                .onSuccess {
+                .onSuccess { foodItem ->
                     _uiState.update { it.copy(isLoading = false) }
+                    selectedFoodCache.save(SelectedFoodPayload.ScannedBarcode(barcode, foodItem))
                     _events.send(ScannerEvent.NavigateToDetails(barcode))
                 }
                 .onFailure {

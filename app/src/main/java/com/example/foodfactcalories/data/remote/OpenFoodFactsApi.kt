@@ -13,5 +13,4 @@ interface OpenFoodFactsApi {
         @Path("barcode") barcode: String,
         @Query("fields") fields: String = "product_name,brands,image_front_url,nutriments"
     ): BarcodeFoodDto
-
 }

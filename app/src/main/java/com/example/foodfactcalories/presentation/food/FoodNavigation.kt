@@ -28,7 +28,8 @@ fun NavGraphBuilder.foodGraph(navController: NavController){
             isLoading = isLoading,
             onOpenFood = {
                 id, imageUrl ->
-                navController.navigate("food-details/$id?imageUrl=$imageUrl?type=foodApi?barcode= ")
+                viewModel.saveSelectedProduct(id, imageUrl)
+                navController.navigate("food-details/foodApi")
             },
             onScan = { navController.navigate("barcode-scanner") },
             onRecipes = { navController.navigate("recipes") }

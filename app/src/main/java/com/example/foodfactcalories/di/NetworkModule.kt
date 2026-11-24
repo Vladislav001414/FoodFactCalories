@@ -3,8 +3,10 @@ package com.example.foodfactcalories.di
 import com.example.foodfactcalories.BuildConfig
 import com.example.foodfactcalories.data.remote.OpenFoodFactsApi
 import com.example.foodfactcalories.data.remote.SpoonacularApi
+import com.example.foodfactcalories.data.repository.BarcodeRepositoryImpl
 import com.example.foodfactcalories.data.repository.FoodRepositoryImpl
-import com.example.foodfactcalories.domain.layer.FoodRepository
+import com.example.foodfactcalories.domain.repository.BarcodeRepository
+import com.example.foodfactcalories.domain.repository.FoodRepository
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -81,15 +83,15 @@ object NetworkModule {
             .create(OpenFoodFactsApi::class.java)
     }
 
-
-
-
+    @Provides
+    @Singleton
+    fun provideFoodRepository(api: SpoonacularApi): FoodRepository {
+        return FoodRepositoryImpl(api)
+    }
 
     @Provides
     @Singleton
-    fun provideFoodRepository(api: SpoonacularApi, barcodeApi: OpenFoodFactsApi): FoodRepository {
-        // Говорим Hilt: «Когда кто-то (например ViewModel) попросит интерфейс FoodRepository,
-        // создай и отдай ему класс FoodRepositoryImpl, вкинув туда готовый SpoonacularApi»
-        return FoodRepositoryImpl(api, barcodeApi)
+    fun provideBarcodeRepository(barcodeApi: OpenFoodFactsApi): BarcodeRepository {
+        return BarcodeRepositoryImpl(barcodeApi, )
     }
 }
