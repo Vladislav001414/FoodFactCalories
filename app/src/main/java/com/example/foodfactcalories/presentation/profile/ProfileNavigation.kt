@@ -16,10 +16,34 @@ fun NavGraphBuilder.profileGraph(navController: NavController){
     composable("profile") {
 
         val viewModel: ProfileScreenVM = hiltViewModel()
-        val stateText by viewModel.uiState.collectAsState()
-        ProfileScreen(
-            onSettings = { navController.navigate("settings")
+        val uiState by viewModel.uiState.collectAsState()
+
+        when(val state = uiState){
+            is ProfileScreenUiState.IsLoading -> {
+
             }
-        )
+            is ProfileScreenUiState.Success -> {
+                ProfileScreen(
+                    targetsNutrients = state.targetsNutrients,
+                    personalDetails = state.personalDetails,
+                    waterDetails = state.waterDetails,
+                    inputs = state.inputs,
+                    onSaveProfileItem = { profileItem ->
+                        viewModel.onItemSelected(profileItem)
+                    },
+                    onSaveProfileInput = { profileInput ->
+                        viewModel.onInputsChanged(profileInput)
+                    },
+                    onSaveAllProfileData = {
+                        viewModel.onSaveClicked()
+                    },
+                    onSettings = { navController.navigate("settings")
+                    }
+                )
+            }
+            is ProfileScreenUiState.Error -> {
+
+            }
+        }
     }
 }

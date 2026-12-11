@@ -1,8 +1,8 @@
 package com.example.foodfactcalories.presentation.food_detail
 
+import android.annotation.SuppressLint
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -11,22 +11,64 @@ import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
-import androidx.navigation.NavType
 import androidx.navigation.compose.composable
-import androidx.navigation.navArgument
+import com.example.foodfactcalories.domain.model.MealType
+import com.example.foodfactcalories.domain.model.SelectedFoodPayload
+import kotlinx.serialization.Serializable
 
 
-fun NavController.navigateToFoodDetailsGraph(){
-    this.navigate("food-details/{foodId}?imageUrl={imageUrl}")
+@SuppressLint("MissingKeepAnnotation")
+@Serializable
+enum class FoodSource {
+    API_PRODUCT,
+    SCANNED_BARCODE,
+    DIARY_EDIT,
 }
 
-fun NavGraphBuilder.foodDetailsGraph(navController: NavController) {
-    composable(
-        route = "food-details/{type}", // Заменил лишние '?' на '&' для корректного query-параметра
-        arguments = listOf(
-            navArgument("type") { type = NavType.StringType },
+@Serializable
+data class FoodDetailRoute(
+    val source: FoodSource,
+    val foodId: Int? = null,        // для ApiProduct
+    val imageUrl: String? = null,   // для ApiProduct
+    val barcode: String? = null,    // для ScannedBarcode
+    val diaryItemId: Int? = null,  // id записи в Room для DiaryEditFood
+    val dateIso: String? = null,
+    val mealType: MealType? = null,
+)
+
+fun NavController.navigateToFoodDetail(
+    payload: SelectedFoodPayload,
+    dateIso: String? = null,
+    mealType: MealType? = null,
+) {
+    val route = when (payload) {
+        is SelectedFoodPayload.ApiProduct -> FoodDetailRoute(
+            source = FoodSource.API_PRODUCT,
+            foodId = payload.foodId,
+            imageUrl = payload.imageUrl,
+            dateIso = dateIso,
+            mealType = mealType,
         )
-    ) {
+        is SelectedFoodPayload.ScannedBarcode -> FoodDetailRoute(
+            source = FoodSource.SCANNED_BARCODE,
+            barcode = payload.barcode,
+            dateIso = dateIso,
+            mealType = mealType,
+        )
+        is SelectedFoodPayload.DiaryEditFood -> FoodDetailRoute(
+            source = FoodSource.DIARY_EDIT,
+            diaryItemId = payload.id,
+            dateIso = dateIso,
+            mealType = mealType,
+        )
+    }
+    navigate(route)
+}
+
+
+
+fun NavGraphBuilder.foodDetailsGraph(navController: NavController) {
+    composable<FoodDetailRoute> {
         val viewModel: FoodDetailsScreenVM = hiltViewModel()
         val uiState by viewModel.uiState.collectAsState()
 
@@ -41,8 +83,11 @@ fun NavGraphBuilder.foodDetailsGraph(navController: NavController) {
                     foodItem = state.currentFood, // Передаем готовый объект (не null!)
                     onBack = { navController.popBackStack() },
                     onAdded = {
-                        viewModel.addFoodToDiary()
-                        navController.navigate("diary") { popUpTo("diary") { inclusive = false } }
+                        viewModel.saveFoodDetails()
+                        val popped = navController.popBackStack("diary", inclusive = false)
+                        if (!popped) {
+                            navController.popBackStack()
+                        }
                     },
                     onSliderValueChange = { weight ->
                         viewModel.onSliderValueChange(weight)

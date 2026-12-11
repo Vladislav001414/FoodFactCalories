@@ -39,8 +39,7 @@ class BarcodeScannerScreenVM @Inject constructor(
             repository.getBarcodeFoodInfo(barcode)
                 .onSuccess { foodItem ->
                     _uiState.update { it.copy(isLoading = false) }
-                    selectedFoodCache.save(SelectedFoodPayload.ScannedBarcode(barcode, foodItem))
-                    _events.send(ScannerEvent.NavigateToDetails(barcode))
+                    _events.send(ScannerEvent.NavigateToDetails(barcode, foodItem))
                 }
                 .onFailure {
                     _uiState.update { it.copy(isLoading = false) }

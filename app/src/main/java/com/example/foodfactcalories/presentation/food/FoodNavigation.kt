@@ -1,24 +1,40 @@
 package com.example.foodfactcalories.presentation.food
 
-import android.util.Log
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.ui.res.painterResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
-import com.example.foodfactcalories.R
-import com.example.foodfactcalories.presentation.destination.SimpleDestinationScreen
+import androidx.navigation.toRoute
+import com.example.foodfactcalories.domain.model.MealType
+import com.example.foodfactcalories.domain.model.SelectedFoodPayload
+import com.example.foodfactcalories.presentation.food_detail.navigateToFoodDetail
+import kotlinx.serialization.Serializable
+import java.time.LocalDate
 
 
-fun NavController.navigateToFoodGraph(){
-    this.navigate("food")
+@Serializable
+data class FoodRoute(
+    val dateIso: String? = null,
+    val mealType: MealType? = null,
+)
+
+
+fun NavController.navigateToFoodGraph(date: LocalDate?, mealType: MealType?){
+    navigate(
+        FoodRoute(
+            dateIso = date?.toString(),
+            mealType = mealType,
+        )
+    )
 }
 
 fun NavGraphBuilder.foodGraph(navController: NavController){
 
-    composable("food") {
+    composable<FoodRoute> {backStackEntry ->
+        // 1. Достаём объект маршрута с переданными dateIso и mealType
+        val route = backStackEntry.toRoute<FoodRoute>()
         val viewModel: FoodScreenVM = hiltViewModel()
         val foodList by viewModel.foodList.collectAsState()
         val isLoading by viewModel.isLoading.collectAsState()
@@ -28,8 +44,7 @@ fun NavGraphBuilder.foodGraph(navController: NavController){
             isLoading = isLoading,
             onOpenFood = {
                 id, imageUrl ->
-                viewModel.saveSelectedProduct(id, imageUrl)
-                navController.navigate("food-details/foodApi")
+                navController.navigateToFoodDetail(mealType = route.mealType, dateIso = route.dateIso ,payload = SelectedFoodPayload.ApiProduct(id, imageUrl))
             },
             onScan = { navController.navigate("barcode-scanner") },
             onRecipes = { navController.navigate("recipes") }

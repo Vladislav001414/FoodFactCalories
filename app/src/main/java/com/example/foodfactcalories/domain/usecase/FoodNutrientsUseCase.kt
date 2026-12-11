@@ -6,8 +6,8 @@ import java.math.RoundingMode
 import kotlin.Int
 
 class FoodNutrientsUseCase@Inject constructor() {
-    operator fun invoke(nutrientPer100g: Double, weightInGrams: Int): Double {
-        val rawValue = (nutrientPer100g * weightInGrams) / 100.0
+    operator fun invoke(originalNutrient: Double, originalWeight: Int, weightInGrams: Int): Double {
+        val rawValue = (originalNutrient * weightInGrams) / originalWeight
         return BigDecimal.valueOf(rawValue)
             .setScale(2, RoundingMode.HALF_UP)
             .toDouble()

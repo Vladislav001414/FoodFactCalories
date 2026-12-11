@@ -1,8 +1,14 @@
 package com.example.foodfactcalories.presentation.diary
 
+import androidx.room3.PrimaryKey
+import com.example.foodfactcalories.data.local.entities.FoodEntity
 import com.example.foodfactcalories.domain.model.DiaryFoodItem
 import com.example.foodfactcalories.domain.model.DiaryMainFoodItem
+import com.example.foodfactcalories.domain.model.FoodItem
 import com.example.foodfactcalories.domain.model.MealType
+import java.time.LocalDate
+import java.time.LocalTime
+import kotlin.String
 
 fun List<DiaryFoodItem>.toMainFoodItems(targetMealType: MealType): List<DiaryMainFoodItem> {
     return this
@@ -16,3 +22,18 @@ fun List<DiaryFoodItem>.toMainFoodItems(targetMealType: MealType): List<DiaryMai
             )
         }
 }
+
+fun DiaryFoodItem.toFoodItem(): FoodItem{
+    val item = FoodItem(
+                title = this.title,
+                image = this.image,
+                weight = this.weight,
+                calories = this.calories,
+                protein = this.protein,
+                fat = this.fat,
+                carbs = this.carbs
+            )
+    return item
+}
+
+

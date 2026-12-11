@@ -8,6 +8,9 @@ sealed interface SelectedFoodPayload {
 
     data class ScannedBarcode(
         val barcode: String,
-        val foodItem: FoodItem
     ) : SelectedFoodPayload
+
+    data class DiaryEditFood(
+        val id: Int?,
+    ): SelectedFoodPayload
 }

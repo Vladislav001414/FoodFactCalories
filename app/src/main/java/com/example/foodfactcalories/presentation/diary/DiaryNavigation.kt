@@ -13,6 +13,9 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
+import com.example.foodfactcalories.domain.model.SelectedFoodPayload
+import com.example.foodfactcalories.presentation.food.navigateToFoodGraph
+import com.example.foodfactcalories.presentation.food_detail.navigateToFoodDetail
 
 
 fun NavController.navigateToDairyGraph(){
@@ -26,21 +29,28 @@ fun NavGraphBuilder.dairyGraph(navController: NavController){
 
 
         when(val state = uiState){
-            is DiaryScannerUiState.IsLoading -> {
+            is DiaryScreenUiState.IsLoading -> {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     CircularProgressIndicator()
                 }
             }
-            is DiaryScannerUiState.Success -> {
+            is DiaryScreenUiState.Success -> {
                 DiaryScreen(
-                    state.foodsList,
-                    onAddFood = { mealType ->
+                    state.foodList,
+                    state.nutrientStatistic,
+                    onAddFood = { mealType, date ->
                         viewModel.selectCurrentMeal(mealType)
-                        navController.navigate("food")
+                        navController.navigateToFoodGraph(date, mealType)
+                    },
+                    onEditFood = { id ->
+                        navController.navigateToFoodDetail(payload = SelectedFoodPayload.DiaryEditFood(id))
+                    },
+                    onDateSelected = { date ->
+                        viewModel.onDateSelected(date)
                     }
                 )
             }
-            is DiaryScannerUiState.Error -> {
+            is DiaryScreenUiState.Error -> {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Text(text = stringResource(state.resId))
                 }

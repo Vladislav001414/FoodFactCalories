@@ -10,6 +10,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
+import com.example.foodfactcalories.domain.model.SelectedFoodPayload
+import com.example.foodfactcalories.presentation.food_detail.navigateToFoodDetail
 
 fun NavController.navigateToBarcodeGraph(){
     this.navigate("barcode-scanner")
@@ -27,10 +29,14 @@ fun NavGraphBuilder.barcodeGraph(navController: NavController){
             viewModel.events.collect { event ->
                 when (event) {
                     is ScannerEvent.NavigateToDetails -> {
-                        navController.navigate("food-details/barcodeApi")
+                        navController.navigateToFoodDetail(
+                            payload =
+                            SelectedFoodPayload.ScannedBarcode(
+                                barcode = event.barcode,
+                            )
+                        )
                     }
                     is ScannerEvent.ShowNotFoundMessage -> {
-                        Log.d("MyLog", event.message)
                         snackbarHostState.showSnackbar(event.message)
                     }
                 }

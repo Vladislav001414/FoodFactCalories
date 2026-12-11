@@ -1,89 +1,597 @@
 package com.example.foodfactcalories.presentation.statistic
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.foodfactcalories.R
 import com.example.foodfactcalories.presentation.components.PageTitle
-import com.example.foodfactcalories.presentation.components.ScreenColumn
+import com.example.foodfactcalories.presentation.components.PersonalScreenColumn
 import com.example.foodfactcalories.presentation.components.SectionTitle
+import kotlin.math.roundToInt
+
+private data class WaterLogEntry(
+    val id: Int,
+    val volumeMl: Int,
+    val timeLabel: String
+)
+
+private data class DayItem(
+    val dayShortRes: Int,
+    val dayNumber: String
+)
 
 @Composable
 fun StatisticsScreen() {
-    ScreenColumn {
-        Spacer(Modifier.height(22.dp))
-        PageTitle(stringResource(R.string.statistics_title), "A look at your habits over time")
-        Spacer(Modifier.height(20.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            StatHighlight("1,940", "Avg. kcal", Modifier.weight(1f))
-            StatHighlight("86%", "Goal met", Modifier.weight(1f))
-            StatHighlight("−0.4 kg", "This week", Modifier.weight(1f))
+    val dailyGoalMl = 2200
+    val presets = listOf(100, 250, 500, 750, 1000)
+
+    val weekDays = remember {
+        listOf(
+            DayItem(R.string.day_mon_short, "27"),
+            DayItem(R.string.day_tue_short, "28"),
+            DayItem(R.string.day_wed_short, "29"),
+            DayItem(R.string.day_thu_short, "30"),
+            DayItem(R.string.day_fri_short, "1"),
+            DayItem(R.string.day_sat_short, "2"),
+            DayItem(R.string.day_sun_short, "3")
+        )
+    }
+    var selectedDayIndex by remember { mutableIntStateOf(5) }
+
+    val logs = remember {
+        mutableStateListOf(
+            WaterLogEntry(id = 1, volumeMl = 250, timeLabel = "08:30 AM"),
+            WaterLogEntry(id = 2, volumeMl = 500, timeLabel = "11:15 AM")
+        )
+    }
+    var nextId by remember { mutableIntStateOf(3) }
+    var showCustomDialog by remember { mutableStateOf(false) }
+
+    val consumedMl = logs.sumOf { it.volumeMl }
+    val remainingMl = (dailyGoalMl - consumedMl).coerceAtLeast(0)
+    val progress = (consumedMl.toFloat() / dailyGoalMl.toFloat()).coerceIn(0f, 1f)
+    val percentCompleted = ((consumedMl.toFloat() / dailyGoalMl.toFloat()) * 100).roundToInt()
+
+    fun addWater(amountMl: Int) {
+        if (amountMl <= 0) return
+        logs.add(
+            0,
+            WaterLogEntry(
+                id = nextId++,
+                volumeMl = amountMl,
+                timeLabel = "Just now"
+            )
+        )
+    }
+
+    PersonalScreenColumn {
+        Spacer(Modifier.height(18.dp))
+
+        // Шапка как на экране Your diary
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(R.string.hydration_subtitle),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(Modifier.height(2.dp))
+                PageTitle(title = stringResource(R.string.hydration_title))
+            }
+
+            IconButton(
+                onClick = { selectedDayIndex = 5 },
+                modifier = Modifier
+                    .size(46.dp)
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.primaryContainer)
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.round_calendar_today_24),
+                    contentDescription = stringResource(R.string.select_day),
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
         }
-        Spacer(Modifier.height(22.dp))
-        Card(shape = RoundedCornerShape(22.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
-            Column(Modifier.fillMaxWidth().padding(18.dp)) {
-                SectionTitle(stringResource(R.string.weekly_calories))
-                Spacer(Modifier.height(20.dp))
-                val values = listOf(0.66f, 0.82f, 0.58f, 0.92f, 0.74f, 0.48f, 0.55f)
-                val labels = listOf("M", "T", "W", "T", "F", "S", "S")
-                Row(Modifier.fillMaxWidth().height(150.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.Bottom) {
-                    values.forEachIndexed { index, value ->
-                        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Box(Modifier.width(22.dp).fillMaxHeight(value).clip(RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp))
-                                .background(if (index == 6) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.primary.copy(alpha = .35f)))
-                            Text(labels[index], color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelSmall)
+
+        Spacer(Modifier.height(16.dp))
+
+        // Полоска дней недели как в Your diary
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            weekDays.forEachIndexed { index, item ->
+                val selected = index == selectedDayIndex
+                Column(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(14.dp))
+                        .background(
+                            if (selected) MaterialTheme.colorScheme.primary
+                            else MaterialTheme.colorScheme.background
+                        )
+                        .clickable { selectedDayIndex = index }
+                        .padding(horizontal = 11.dp, vertical = 8.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    Text(
+                        text = stringResource(item.dayShortRes),
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.SemiBold,
+                        color = if (selected) MaterialTheme.colorScheme.onPrimary
+                        else MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                    Text(
+                        text = item.dayNumber,
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold,
+                        color = if (selected) MaterialTheme.colorScheme.onPrimary
+                        else MaterialTheme.colorScheme.onSurface
+                    )
+                }
+            }
+        }
+
+        Spacer(Modifier.height(18.dp))
+
+        // Главная акцентная карточка (аналог карточки Calories с Your diary)
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(24.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.primary
+            )
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(20.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(
+                            text = stringResource(R.string.water_intake),
+                            style = MaterialTheme.typography.titleSmall,
+                            color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.85f)
+                        )
+                        Text(
+                            text = stringResource(R.string.volume_ml_value, consumedMl),
+                            style = MaterialTheme.typography.headlineLarge,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onPrimary
+                        )
+                        Text(
+                            text = stringResource(R.string.of_water_goal, dailyGoalMl),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.85f)
+                        )
+                    }
+
+                    // Круговой прогресс с каплей внутри
+                    Box(
+                        modifier = Modifier.size(84.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        CircularProgressIndicator(
+                            progress = { progress },
+                            modifier = Modifier.size(84.dp),
+                            color = MaterialTheme.colorScheme.onPrimary,
+                            trackColor = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.22f),
+                            strokeWidth = 7.dp,
+                            strokeCap = StrokeCap.Round
+                        )
+                        Icon(
+                            painter = painterResource(R.drawable.round_water_drop_24),
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.onPrimary,
+                            modifier = Modifier.size(30.dp)
+                        )
+                    }
+                }
+
+                LinearProgressIndicator(
+                    progress = { progress },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(6.dp)
+                        .clip(CircleShape),
+                    color = MaterialTheme.colorScheme.onPrimary,
+                    trackColor = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.22f)
+                )
+
+                Text(
+                    text = if (remainingMl > 0) {
+                        stringResource(R.string.water_remaining, remainingMl)
+                    } else {
+                        stringResource(R.string.water_goal_reached)
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontWeight = FontWeight.Medium,
+                    color = MaterialTheme.colorScheme.onPrimary
+                )
+            }
+        }
+
+        Spacer(Modifier.height(20.dp))
+
+        // Быстрое добавление: 100, 250, 500, 750, 1000 и Custom
+        SectionTitle(
+            title = stringResource(R.string.quick_add_water),
+            trailing = if (logs.isNotEmpty()) stringResource(R.string.undo_last) else null,
+            onTrailing = {
+                if (logs.isNotEmpty()) {
+                    logs.removeAt(0)
+                }
+            }
+        )
+
+        Spacer(Modifier.height(10.dp))
+
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                presets.take(3).forEach { amount ->
+                    WaterPresetPill(
+                        label = stringResource(R.string.add_amount_ml, amount),
+                        onClick = { addWater(amount) },
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                presets.drop(3).forEach { amount ->
+                    WaterPresetPill(
+                        label = stringResource(R.string.add_amount_ml, amount),
+                        onClick = { addWater(amount) },
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+
+                WaterPresetPill(
+                    label = stringResource(R.string.custom_amount),
+                    onClick = { showCustomDialog = true },
+                    highlighted = true,
+                    modifier = Modifier.weight(1f)
+                )
+            }
+        }
+
+        Spacer(Modifier.height(20.dp))
+
+        // Сводка в три колонки (как блок Macronutrients на Your diary)
+        Text(
+            text = stringResource(R.string.today_summary),
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.SemiBold
+        )
+
+        Spacer(Modifier.height(10.dp))
+
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(20.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surface
+            ),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.surfaceVariant)
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(16.dp),
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                SummaryMetric(
+                    dotColor = MaterialTheme.colorScheme.primary,
+                    title = stringResource(R.string.completed_label),
+                    value = "$percentCompleted%",
+                    subtitle = stringResource(R.string.of_water_goal, dailyGoalMl),
+                    modifier = Modifier.weight(1f)
+                )
+                SummaryMetric(
+                    dotColor = MaterialTheme.colorScheme.secondary,
+                    title = stringResource(R.string.glasses_label),
+                    value = String.format("%.1f", consumedMl / 250f),
+                    subtitle = stringResource(R.string.volume_ml_value, 250),
+                    modifier = Modifier.weight(1f)
+                )
+                SummaryMetric(
+                    dotColor = MaterialTheme.colorScheme.tertiary,
+                    title = stringResource(R.string.weekly_avg_label),
+                    value = "1950 ml",
+                    subtitle = "88%",
+                    modifier = Modifier.weight(1f)
+                )
+            }
+        }
+
+        Spacer(Modifier.height(20.dp))
+
+        // Журнал выпитой воды (аналог Food diary + Add)
+        SectionTitle(
+            title = stringResource(R.string.water_log_title),
+            trailing = stringResource(R.string.add_plus),
+            onTrailing = { showCustomDialog = true }
+        )
+
+        Spacer(Modifier.height(10.dp))
+
+        if (logs.isEmpty()) {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(18.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = MaterialTheme.colorScheme.surface
+                )
+            ) {
+                Text(
+                    text = stringResource(R.string.empty_water_log),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(16.dp)
+                )
+            }
+        } else {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                logs.forEach { entry ->
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(18.dp),
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.surface
+                        ),
+                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.surfaceVariant)
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 14.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(38.dp)
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(MaterialTheme.colorScheme.primaryContainer),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    painter = painterResource(R.drawable.round_water_drop_24),
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    modifier = Modifier.size(20.dp)
+                                )
+                            }
+
+                            Spacer(Modifier.width(12.dp))
+
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = stringResource(R.string.water_entry_title),
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                Text(
+                                    text = entry.timeLabel,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+
+                            Text(
+                                text = stringResource(R.string.volume_ml_value, entry.volumeMl),
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.primary
+                            )
                         }
                     }
                 }
             }
         }
-        Spacer(Modifier.height(16.dp))
-        Card(shape = RoundedCornerShape(22.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
-            Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                SectionTitle(stringResource(R.string.weight_trend))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Icon(painterResource(R.drawable.round_analytics_24), tint = MaterialTheme.colorScheme.primary, contentDescription = null, modifier = Modifier.size(36.dp))
-                    Spacer(Modifier.width(12.dp))
-                    Column {
-                        Text("65.0 kg", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleLarge)
-                        Text("−0.4 kg over the last 7 days", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
-                    }
-                }
-                Text("Charts currently use sample data. Connect stored diary and weight history to make them real.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+
+        Spacer(Modifier.height(28.dp))
+    }
+
+    if (showCustomDialog) {
+        CustomWaterDialog(
+            onDismiss = { showCustomDialog = false },
+            onConfirm = { customMl ->
+                addWater(customMl)
+                showCustomDialog = false
             }
-        }
+        )
     }
 }
 
 @Composable
-private fun StatHighlight(value: String, label: String, modifier: Modifier = Modifier) {
-    Card(modifier, shape = RoundedCornerShape(18.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
-        Column(Modifier.padding(12.dp)) {
-            Text(value, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
-            Text(label, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.labelSmall)
-        }
+private fun WaterPresetPill(
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    highlighted: Boolean = false
+) {
+    val backgroundColor = if (highlighted) {
+        MaterialTheme.colorScheme.primaryContainer
+    } else {
+        MaterialTheme.colorScheme.surface
     }
+    val borderColor = if (highlighted) {
+        MaterialTheme.colorScheme.primary
+    } else {
+        MaterialTheme.colorScheme.surfaceVariant
+    }
+    val textColor = if (highlighted) {
+        MaterialTheme.colorScheme.onPrimaryContainer
+    } else {
+        MaterialTheme.colorScheme.onSurface
+    }
+
+    Box(
+        modifier = modifier
+            .clip(RoundedCornerShape(14.dp))
+            .background(backgroundColor)
+            .border(1.dp, borderColor, RoundedCornerShape(14.dp))
+            .clickable(onClick = onClick)
+            .padding(vertical = 12.dp, horizontal = 8.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = FontWeight.SemiBold,
+            color = textColor,
+            textAlign = TextAlign.Center,
+            maxLines = 1
+        )
+    }
+}
+
+@Composable
+private fun SummaryMetric(
+    dotColor: androidx.compose.ui.graphics.Color,
+    title: String,
+    value: String,
+    subtitle: String,
+    modifier: Modifier = Modifier
+) {
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .size(8.dp)
+                .background(dotColor, CircleShape)
+        )
+        Text(
+            text = title,
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1
+        )
+        Text(
+            text = value,
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onSurface
+        )
+        Text(
+            text = subtitle,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+    }
+}
+
+@Composable
+private fun CustomWaterDialog(
+    onDismiss: () -> Unit,
+    onConfirm: (Int) -> Unit
+) {
+    var input by remember { mutableStateOf("300") }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = {
+            Text(
+                text = stringResource(R.string.custom_water_dialog_title),
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.SemiBold
+            )
+        },
+        text = {
+            OutlinedTextField(
+                value = input,
+                onValueChange = { value ->
+                    if (value.length <= 4 && value.all(Char::isDigit)) {
+                        input = value
+                    }
+                },
+                label = { Text(stringResource(R.string.custom_water_input_label)) },
+                suffix = { Text(stringResource(R.string.ml_unit)) },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                singleLine = true,
+                shape = RoundedCornerShape(14.dp),
+                modifier = Modifier.fillMaxWidth()
+            )
+        },
+        confirmButton = {
+            TextButton(
+                onClick = {
+                    val amount = input.toIntOrNull() ?: 0
+                    if (amount > 0) onConfirm(amount)
+                }
+            ) {
+                Text(
+                    text = stringResource(R.string.add_action),
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.cancel_action))
+            }
+        }
+    )
 }
