@@ -65,4 +65,104 @@
     <string name="lunch_time">12:45 PM</string>
     <string name="snack_time">3:15 PM</string>
     <string name="dinner_time">7:00 PM</string>
+
+
+    <!-- Nutrition goals -->
+    <string name="daily_nutrition_goals">Daily nutrition goals</string>
+    <string name="nutrition_goals_description">Set your daily calorie and macro targets</string>
+    <string name="daily_calories">Daily calories</string>
+    <string name="calories_target">Calorie target</string>
+    <string name="macronutrients">Macronutrients</string>
+
+    <!-- Units -->
+    <string name="kcal_unit">kcal</string>
+    <string name="grams_unit">g</string>
+
+    <!-- Hint -->
+    <string name="nutrition_goals_hint">You can customize your daily targets at any time.</string>
+
+    <string name="profile_subtitle">Set up your nutrition goals</string>
+
+
+    <string name="cm_unit">cm</string>
+    <string name="kg_unit">kg</string>
+    <string name="label_with_unit">%1$s (%2$s)</string>
+
+    <!-- Activity levels -->
+    <string name="activity_sedentary">Sedentary</string>
+    <string name="activity_lightly_active">Lightly active</string>
+    <string name="activity_moderately_active">Moderately active</string>
+    <string name="activity_very_active">Very active</string>
+
+    <!-- Goals -->
+    <string name="goal_lose_weight">Lose weight</string>
+    <string name="goal_maintain_weight">Maintain weight</string>
+    <string name="goal_gain_weight">Gain weight</string>
+
+        <!-- Tabs -->
+    <string name="tab_body_profile">Body &amp; Goal</string>
+    <string name="tab_nutrition_goals">Nutrition &amp; Water</string>
+
+    <!-- Hydration -->
+    <string name="hydration_goals">Hydration &amp; reminders</string>
+    <string name="hydration_goals_description">Set your daily water goal and reminder frequency</string>
+    <string name="daily_water_target">Daily water target</string>
+    <string name="ml_unit">ml</string>
+    <string name="water_reminders">Water reminders</string>
+    <string name="water_reminders_subtitle">Get gentle notifications to drink water</string>
+    <string name="reminder_frequency">Reminder frequency</string>
+
+    <!-- Intervals -->
+    <string name="interval_1h">Every 1h</string>
+    <string name="interval_1_5h">Every 1.5h</string>
+    <string name="interval_2h">Every 2h</string>
+    <string name="interval_3h">Every 3h</string>
+
+    <string name="error_storage_io">Failed to read or save settings. Please check available storage space on your device.</string>
+    <string name="error_storage_corrupted">Settings file is corrupted. Data has been reset to default values.</string>
+    <string name="error_storage_type_mismatch">Settings compatibility error. Please try saving your data again.</string>
+    <string name="error_unknown">An unexpected error occurred while loading your profile.</string>
+
+
+
+
+
+        <!-- Hydration screen -->
+    <string name="hydration_title">Hydration</string>
+    <string name="hydration_subtitle">Track your daily water intake</string>
+    <string name="water_intake">Water intake</string>
+    <string name="of_water_goal">of %1$d ml</string>
+    <string name="water_remaining">%1$d ml remaining</string>
+    <string name="water_goal_reached">Daily goal reached!</string>
+
+    <!-- Quick add -->
+    <string name="quick_add_water">Quick add</string>
+    <string name="add_amount_ml">+%1$d ml</string>
+    <string name="custom_amount">Custom</string>
+    <string name="custom_water_dialog_title">Add custom amount</string>
+    <string name="custom_water_input_label">Volume (ml)</string>
+    <string name="add_action">Add</string>
+    <string name="cancel_action">Cancel</string>
+    <string name="undo_last">Undo</string>
+
+    <!-- Summary & Log -->
+    <string name="today_summary">Today\'s summary</string>
+    <string name="completed_label">Completed</string>
+    <string name="glasses_label">Glasses (250 ml)</string>
+    <string name="weekly_avg_label">Weekly avg.</string>
+    <string name="water_log_title">Water log</string>
+    <string name="add_plus">+ Add</string>
+    <string name="water_entry_title">Water</string>
+    <string name="volume_ml_value">%1$d ml</string>
+    <string name="empty_water_log">No water logged yet. Tap a preset above to start.</string>
+    <string name="select_day">Select day</string>
+
+    <!-- Days of week short -->
+    <string name="day_mon_short">M</string>
+    <string name="day_tue_short">T</string>
+    <string name="day_wed_short">W</string>
+    <string name="day_thu_short">T</string>
+    <string name="day_fri_short">F</string>
+    <string name="day_sat_short">S</string>
+    <string name="day_sun_short">S</string>
 </resources>
