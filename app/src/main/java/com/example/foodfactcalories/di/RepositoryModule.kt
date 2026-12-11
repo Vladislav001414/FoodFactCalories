@@ -1,7 +1,15 @@
 package com.example.foodfactcalories.di
 
 import com.example.foodfactcalories.data.repository.FoodDiaryRepositoryImpl
+import com.example.foodfactcalories.data.repository.NutrientStatisticRepositoryImpl
+import com.example.foodfactcalories.data.repository.NutrientsDataStoreRepositoryImpl
+import com.example.foodfactcalories.data.repository.PersonalDataStoreRepositoryImpl
+import com.example.foodfactcalories.data.repository.WaterDataStoreRepositoryImpl
 import com.example.foodfactcalories.domain.repository.FoodDiaryRepository
+import com.example.foodfactcalories.domain.repository.NutrientsDataStoreRepository
+import com.example.foodfactcalories.domain.repository.NutrientsStatisticRepository
+import com.example.foodfactcalories.domain.repository.PersonalDataStoreRepository
+import com.example.foodfactcalories.domain.repository.WaterDataStoreRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -18,4 +26,31 @@ abstract class RepositoryModule {
     abstract fun bindFoodDiaryRepository(
         impl: FoodDiaryRepositoryImpl
     ): FoodDiaryRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindNutrientsStatisticRepository(
+        impl: NutrientStatisticRepositoryImpl
+    ): NutrientsStatisticRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindNutrientsDataStoreRepository(
+        impl: NutrientsDataStoreRepositoryImpl
+    ): NutrientsDataStoreRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindPersonalDataStoreRepository(
+        impl: PersonalDataStoreRepositoryImpl
+    ): PersonalDataStoreRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindWaterDataStoreRepository(
+        impl:  WaterDataStoreRepositoryImpl
+    ): WaterDataStoreRepository
+
+
+
 }

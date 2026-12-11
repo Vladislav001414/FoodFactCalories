@@ -23,7 +23,7 @@ fun FoodInformationResponseDto.toDomainFoodItem(): FoodItem {
     return FoodItem(
         title = this.name,
         null,
-        weight = weightPerServings?.weight?: 0,
+        weight = weightPerServings?.weight?: 100,
         calories = caloriesItem?.amount ?: 0.0,
         protein = proteinItem?.amount ?: 0.0,
         fat = fatItem?.amount ?: 0.0,
@@ -52,7 +52,7 @@ fun BarcodeFoodInfo.toDomainBarcodeFoodItem(): FoodItem {
 fun List<FoodEntity>.mapToDiaryFoodList(): List<DiaryFoodItem> {
     return this.map { item ->
         DiaryFoodItem(
-            id = item.id ?: 0,
+            id = item.id,
             title = item.foodName,
             image = item.imageUrl,
             weight = item.weight,
@@ -63,4 +63,18 @@ fun List<FoodEntity>.mapToDiaryFoodList(): List<DiaryFoodItem> {
             carbs = item.carbohydrates
         )
     }
+}
+
+fun FoodEntity.toDiaryFoodItem(): DiaryFoodItem {
+    return DiaryFoodItem(
+            id = this.id,
+            title = this.foodName,
+            image = this.imageUrl,
+            weight = this.weight,
+            mealType = this.mealType,
+            calories = this.kcal,
+            protein = this.protein,
+            fat = this.fat,
+            carbs = this.carbohydrates
+        )
 }

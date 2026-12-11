@@ -9,7 +9,7 @@ import java.time.LocalTime
 
 @Entity(tableName = "foodList")
 data class FoodEntity(
-    @PrimaryKey(autoGenerate = true) val id: Int?,
+    @PrimaryKey(autoGenerate = true) val id: Int = 0,
     val date: LocalDate,
     val time: LocalTime,
     val mealType: MealType,

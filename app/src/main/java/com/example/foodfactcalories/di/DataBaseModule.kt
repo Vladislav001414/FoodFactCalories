@@ -3,6 +3,7 @@ package com.example.foodfactcalories.di
 import android.content.Context
 import androidx.room3.Room
 import com.example.foodfactcalories.data.local.dao.FoodDao
+import com.example.foodfactcalories.data.local.dao.NutrientStatisticDao
 import com.example.foodfactcalories.data.local.database.AppDatabase
 import dagger.Module
 import dagger.Provides
@@ -32,5 +33,10 @@ object DataBaseModule {
     @Provides
     fun provideFoodDao(database: AppDatabase): FoodDao {
         return database.foodDao()
+    }
+
+    @Provides
+    fun provideNutrientsDao(database: AppDatabase): NutrientStatisticDao{
+        return database.nutrientStatisticDao()
     }
 }

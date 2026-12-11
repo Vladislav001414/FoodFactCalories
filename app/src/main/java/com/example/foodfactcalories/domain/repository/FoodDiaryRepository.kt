@@ -7,7 +7,13 @@ import kotlinx.coroutines.flow.Flow
 import java.time.LocalDate
 
 interface FoodDiaryRepository {
-    suspend fun addFoodToDairy(foodItem: FoodItem, mealType: MealType?)
+    suspend fun addFoodToDairy(foodItem: FoodItem, mealType: MealType?, date: LocalDate?)
 
+    suspend fun updateFoodDiary(id: Int, foodItem: FoodItem)
+
+    suspend fun getSingleFoodItem(id: Int): DiaryFoodItem
     fun getFoodToDiary(date: LocalDate): Flow<List<DiaryFoodItem>>
+
+
+
 }
