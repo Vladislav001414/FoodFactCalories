@@ -165,4 +165,10 @@
     <string name="day_fri_short">F</string>
     <string name="day_sat_short">S</string>
     <string name="day_sun_short">S</string>
+
+    <string name="delete_water_entry">Delete entry</string>
+
+    <string name="delete_food">Delete food</string>
+    <string name="kcal_value">%1$d kcal</string>
+    <string name="empty_meal_log">Nothing logged yet. Add your first meal.</string>
 </resources>

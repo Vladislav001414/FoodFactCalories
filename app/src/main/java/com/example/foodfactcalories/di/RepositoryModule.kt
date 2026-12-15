@@ -5,11 +5,15 @@ import com.example.foodfactcalories.data.repository.NutrientStatisticRepositoryI
 import com.example.foodfactcalories.data.repository.NutrientsDataStoreRepositoryImpl
 import com.example.foodfactcalories.data.repository.PersonalDataStoreRepositoryImpl
 import com.example.foodfactcalories.data.repository.WaterDataStoreRepositoryImpl
+import com.example.foodfactcalories.data.repository.WaterRepositoryImpl
+import com.example.foodfactcalories.data.repository.WaterStatisticRepositoryImpl
 import com.example.foodfactcalories.domain.repository.FoodDiaryRepository
 import com.example.foodfactcalories.domain.repository.NutrientsDataStoreRepository
 import com.example.foodfactcalories.domain.repository.NutrientsStatisticRepository
 import com.example.foodfactcalories.domain.repository.PersonalDataStoreRepository
 import com.example.foodfactcalories.domain.repository.WaterDataStoreRepository
+import com.example.foodfactcalories.domain.repository.WaterRepository
+import com.example.foodfactcalories.domain.repository.WaterStatisticRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -51,6 +55,16 @@ abstract class RepositoryModule {
         impl:  WaterDataStoreRepositoryImpl
     ): WaterDataStoreRepository
 
+    @Binds
+    @Singleton
+    abstract fun bindWaterRepository(
+        impl: WaterRepositoryImpl
+    ): WaterRepository
 
+    @Binds
+    @Singleton
+    abstract fun bindWaterStatisticRepository(
+        impl: WaterStatisticRepositoryImpl
+    ): WaterStatisticRepository
 
 }

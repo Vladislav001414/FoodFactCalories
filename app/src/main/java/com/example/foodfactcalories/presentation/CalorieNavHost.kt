@@ -5,13 +5,14 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import com.example.foodfactcalories.presentation.barcode_scanner.barcodeGraph
+import com.example.foodfactcalories.presentation.diary.DiaryRoute
 import com.example.foodfactcalories.presentation.diary.dairyGraph
 import com.example.foodfactcalories.presentation.food.foodGraph
 import com.example.foodfactcalories.presentation.food_detail.foodDetailsGraph
 import com.example.foodfactcalories.presentation.profile.profileGraph
 import com.example.foodfactcalories.presentation.recipes.recipesGraph
 import com.example.foodfactcalories.presentation.settings.settingsGraph
-import com.example.foodfactcalories.presentation.statistic.statisticGraph
+import com.example.foodfactcalories.presentation.water_statistic.statisticGraph
 
 @Composable
 fun CalorieNavHost(
@@ -22,7 +23,7 @@ fun CalorieNavHost(
 ) {
     NavHost(
         navController = navController,
-        startDestination = "diary",
+        startDestination = DiaryRoute,
         modifier = modifier
     ) {
         // Подключаем дневник (код из этого шага)

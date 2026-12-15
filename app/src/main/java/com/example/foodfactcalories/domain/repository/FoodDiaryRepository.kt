@@ -12,8 +12,8 @@ interface FoodDiaryRepository {
     suspend fun updateFoodDiary(id: Int, foodItem: FoodItem)
 
     suspend fun getSingleFoodItem(id: Int): DiaryFoodItem
+
+    suspend fun deleteFood(id: Int)
     fun getFoodToDiary(date: LocalDate): Flow<List<DiaryFoodItem>>
-
-
 
 }

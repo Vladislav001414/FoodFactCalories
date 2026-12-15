@@ -1,6 +1,7 @@
 package com.example.foodfactcalories.data.local.dao
 
 import androidx.room3.Dao
+import androidx.room3.Delete
 import androidx.room3.Insert
 import androidx.room3.Query
 import androidx.room3.Update
@@ -26,5 +27,8 @@ interface FoodDao {
 
     @Query("UPDATE foodList SET weight = :weight, kcal = :kcal, protein = :protein, fat = :fat, carbohydrates = :carbohydrates WHERE id = :id")
     suspend fun updateDiaryFood(id: Int, weight: Int, kcal: Double, protein: Double, fat: Double, carbohydrates: Double )
+
+    @Query("DELETE FROM foodList WHERE id = :id")
+    suspend fun deleteFood(id: Int)
 
 }

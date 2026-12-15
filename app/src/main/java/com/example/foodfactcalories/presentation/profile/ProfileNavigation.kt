@@ -6,14 +6,19 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
+import kotlinx.serialization.Serializable
+
+
+@Serializable
+data object ProfileRoute
 
 fun NavController.navigateToProfileGraph(){
-    this.navigate("profile")
+    this.navigate(ProfileRoute)
 }
 
 fun NavGraphBuilder.profileGraph(navController: NavController){
 
-    composable("profile") {
+    composable<ProfileRoute>() {
 
         val viewModel: ProfileScreenVM = hiltViewModel()
         val uiState by viewModel.uiState.collectAsState()

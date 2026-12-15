@@ -19,22 +19,24 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
-import androidx.navigation.NavOptionsBuilder
+import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.foodfactcalories.presentation.CalorieNavHost
+import com.example.foodfactcalories.presentation.diary.DiaryRoute
 import com.example.foodfactcalories.presentation.food.FoodRoute
+import com.example.foodfactcalories.presentation.profile.ProfileRoute
+import com.example.foodfactcalories.presentation.water_statistic.WaterStatisticsRoute
 import com.example.foodfactcalories.ui.theme.FoodFactCaloriesTheme
 import dagger.hilt.android.AndroidEntryPoint
 
 
 private sealed class Tab(val route: Any, val labelRes: Int, val iconRes: Int) {
-    data object Diary : Tab("diary", R.string.tab_diary, R.drawable.round_home_24)
+    data object Diary : Tab(DiaryRoute, R.string.tab_diary, R.drawable.round_home_24)
     data object Food : Tab(FoodRoute(), R.string.tab_food, R.drawable.round_restaurant_24)
-    data object Statistics : Tab("statistics", R.string.tab_statistics, R.drawable.round_bar_chart_24)
-    data object Profile : Tab("profile", R.string.tab_profile, R.drawable.round_person_24)
+    data object Statistics : Tab(WaterStatisticsRoute, R.string.tab_statistics, R.drawable.round_bar_chart_24)
+    data object Profile : Tab(ProfileRoute, R.string.tab_profile, R.drawable.round_person_24)
 }
 private val tabs = listOf(Tab.Diary, Tab.Food, Tab.Statistics, Tab.Profile)
 @AndroidEntryPoint
@@ -58,7 +60,11 @@ private fun CalorieApp(darkTheme: Boolean, onThemeChange: (Boolean) -> Unit) {
     val navController = rememberNavController()
     val backStack by navController.currentBackStackEntryAsState()
     val currentDestination = backStack?.destination
-    val showBottomBar = tabs.any { tab -> currentDestination?.matches(tab.route) == true }
+
+    val showBottomBar = tabs.any { tab -> currentDestination?.hasRoute(tab.route::class) == true }
+
+// Внутри NavigationBar:
+
 
     Scaffold(
         bottomBar = {
@@ -67,16 +73,12 @@ private fun CalorieApp(darkTheme: Boolean, onThemeChange: (Boolean) -> Unit) {
                 NavigationBar(containerColor = MaterialTheme.colorScheme.surface) {
                     tabs.forEach { tab ->
                         NavigationBarItem(
-                            selected = currentDestination?.matches(tab.route) == true,
+                            selected = currentDestination?.hasRoute(tab.route::class) == true,
                             onClick = {
-                                val navOptions: NavOptionsBuilder.() -> Unit = {
-                                    popUpTo(navController.graph.startDestinationId) { saveState = true }
+                                navController.navigate(tab.route) { // <-- больше не путается со String!
+                                    popUpTo(navController.graph.findStartDestination().id) { saveState = true }
                                     launchSingleTop = true
                                     restoreState = true
-                                }
-                                when (val route = tab.route) {
-                                    is String -> navController.navigate(route, navOptions)
-                                    else -> navController.navigate(route, navOptions)
                                 }
                             },
                             icon = { Icon(painterResource(tab.iconRes), contentDescription = null) },
@@ -94,11 +96,6 @@ private fun CalorieApp(darkTheme: Boolean, onThemeChange: (Boolean) -> Unit) {
             modifier = Modifier.padding(padding)
         )
     }
-}
-
-private fun NavDestination.matches(route: Any): Boolean = when (route) {
-    is String -> this.route == route
-    else -> hasRoute(route::class)
 }
 
 

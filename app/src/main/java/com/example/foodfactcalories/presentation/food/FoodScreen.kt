@@ -64,7 +64,7 @@ fun FoodScreen(
 
     var query by remember { mutableStateOf("") }
     var selectedFilter by remember { mutableStateOf("All food") }
-    val filters = listOf("All food", "Recent", "Favorites")
+    val filters = listOf("All food", "Scanned")
     //val filtered = foodList.filter { it.name.contains(query, ignoreCase = true) }
     ScreenColumn {
         Spacer(Modifier.height(22.dp))

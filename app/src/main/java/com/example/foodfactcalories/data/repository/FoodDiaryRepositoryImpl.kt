@@ -47,6 +47,10 @@ class FoodDiaryRepositoryImpl @Inject constructor(
         return foodDao.getSingleFoodItem(id).toDiaryFoodItem()
     }
 
+    override suspend fun deleteFood(id: Int) {
+        foodDao.deleteFood(id)
+    }
+
     override fun getFoodToDiary(date: LocalDate): Flow<List<DiaryFoodItem>> {
         return foodDao.observeDiaryFoodToDate(date).map{ entities ->
             entities.mapToDiaryFoodList()

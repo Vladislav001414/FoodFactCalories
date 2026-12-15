@@ -1,4 +1,4 @@
-package com.example.foodfactcalories.presentation.diary
+package com.example.foodfactcalories.presentation.components
 
 import androidx.compose.runtime.Immutable
 import java.time.DayOfWeek
@@ -16,16 +16,16 @@ private val DayOfWeek.shortLetter: String
     }
 
 @Immutable
-data class DiaryDayUi(
+data class CalendarDayUi(
     val date: LocalDate,
     val label: String,
 )
 
-fun recentDays(count: Int = 7): List<DiaryDayUi> {
+fun recentDays(count: Int = 7): List<CalendarDayUi> {
     val today = LocalDate.now()
     return (count - 1 downTo 0).map { offset ->
         val date = today.minusDays(offset.toLong())
-        DiaryDayUi(
+        CalendarDayUi(
             date = date,
             label = "${date.dayOfWeek.shortLetter}\n${date.dayOfMonth}",
         )

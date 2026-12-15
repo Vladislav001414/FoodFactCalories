@@ -1,9 +1,11 @@
-package com.example.foodfactcalories.presentation.statistic
+package com.example.foodfactcalories.presentation.water_statistic
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -30,8 +32,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -46,9 +48,14 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.foodfactcalories.R
+import com.example.foodfactcalories.domain.model.WaterItem
+import com.example.foodfactcalories.domain.model.WaterStatistic
+import com.example.foodfactcalories.presentation.components.DayChip
 import com.example.foodfactcalories.presentation.components.PageTitle
 import com.example.foodfactcalories.presentation.components.PersonalScreenColumn
 import com.example.foodfactcalories.presentation.components.SectionTitle
+import com.example.foodfactcalories.presentation.components.recentDays
+import java.time.LocalDate
 import kotlin.math.roundToInt
 
 private data class WaterLogEntry(
@@ -63,8 +70,9 @@ private data class DayItem(
 )
 
 @Composable
-fun StatisticsScreen() {
-    val dailyGoalMl = 2200
+fun WaterStatisticsScreen(waterList: List<WaterItem>, waterStatistic: WaterStatistic, onAddWater: (volume: Int) -> Unit, onDeleteWater: (id: Int) -> Unit, onDateSelected: (date: LocalDate) -> Unit) {
+    val dailyGoalMl = waterStatistic.targetWater
+    val days = remember { recentDays() }
     val presets = listOf(100, 250, 500, 750, 1000)
 
     val weekDays = remember {
@@ -80,30 +88,16 @@ fun StatisticsScreen() {
     }
     var selectedDayIndex by remember { mutableIntStateOf(5) }
 
-    val logs = remember {
-        mutableStateListOf(
-            WaterLogEntry(id = 1, volumeMl = 250, timeLabel = "08:30 AM"),
-            WaterLogEntry(id = 2, volumeMl = 500, timeLabel = "11:15 AM")
-        )
-    }
-    var nextId by remember { mutableIntStateOf(3) }
     var showCustomDialog by remember { mutableStateOf(false) }
 
-    val consumedMl = logs.sumOf { it.volumeMl }
+    val consumedMl = waterStatistic.currentWater
     val remainingMl = (dailyGoalMl - consumedMl).coerceAtLeast(0)
     val progress = (consumedMl.toFloat() / dailyGoalMl.toFloat()).coerceIn(0f, 1f)
     val percentCompleted = ((consumedMl.toFloat() / dailyGoalMl.toFloat()) * 100).roundToInt()
 
     fun addWater(amountMl: Int) {
         if (amountMl <= 0) return
-        logs.add(
-            0,
-            WaterLogEntry(
-                id = nextId++,
-                volumeMl = amountMl,
-                timeLabel = "Just now"
-            )
-        )
+        onAddWater(amountMl)
     }
 
     PersonalScreenColumn {
@@ -145,39 +139,21 @@ fun StatisticsScreen() {
         // Полоска дней недели как в Your diary
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            weekDays.forEachIndexed { index, item ->
-                val selected = index == selectedDayIndex
-                Column(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(
-                            if (selected) MaterialTheme.colorScheme.primary
-                            else MaterialTheme.colorScheme.background
-                        )
-                        .clickable { selectedDayIndex = index }
-                        .padding(horizontal = 11.dp, vertical = 8.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    Text(
-                        text = stringResource(item.dayShortRes),
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        color = if (selected) MaterialTheme.colorScheme.onPrimary
-                        else MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Text(
-                        text = item.dayNumber,
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = FontWeight.Bold,
-                        color = if (selected) MaterialTheme.colorScheme.onPrimary
-                        else MaterialTheme.colorScheme.onSurface
+            days.forEach { day ->
+                key(day.date) {
+                    DayChip(
+                        label = day.label,
+                        selected = day.date == waterStatistic.date,
+                        onClick = { onDateSelected(day.date) },
+                        modifier = Modifier.weight(1f),
                     )
                 }
             }
         }
+
+        Spacer(Modifier.height(14.dp))
 
         Spacer(Modifier.height(18.dp))
 
@@ -269,10 +245,10 @@ fun StatisticsScreen() {
         // Быстрое добавление: 100, 250, 500, 750, 1000 и Custom
         SectionTitle(
             title = stringResource(R.string.quick_add_water),
-            trailing = if (logs.isNotEmpty()) stringResource(R.string.undo_last) else null,
+            trailing = if (waterList.isNotEmpty()) stringResource(R.string.undo_last) else null,
             onTrailing = {
-                if (logs.isNotEmpty()) {
-                    logs.removeAt(0)
+                if (waterList.isNotEmpty()) {
+                    TODO()
                 }
             }
         )
@@ -374,7 +350,7 @@ fun StatisticsScreen() {
 
         Spacer(Modifier.height(10.dp))
 
-        if (logs.isEmpty()) {
+        if (waterList.isEmpty()) {
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = RoundedCornerShape(18.dp),
@@ -391,60 +367,8 @@ fun StatisticsScreen() {
             }
         } else {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                logs.forEach { entry ->
-                    Card(
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(18.dp),
-                        colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.surface
-                        ),
-                        border = BorderStroke(1.dp, MaterialTheme.colorScheme.surfaceVariant)
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(horizontal = 16.dp, vertical = 14.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Box(
-                                modifier = Modifier
-                                    .size(38.dp)
-                                    .clip(RoundedCornerShape(12.dp))
-                                    .background(MaterialTheme.colorScheme.primaryContainer),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Icon(
-                                    painter = painterResource(R.drawable.round_water_drop_24),
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                                    modifier = Modifier.size(20.dp)
-                                )
-                            }
-
-                            Spacer(Modifier.width(12.dp))
-
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = stringResource(R.string.water_entry_title),
-                                    style = MaterialTheme.typography.titleSmall,
-                                    fontWeight = FontWeight.SemiBold,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                                Text(
-                                    text = entry.timeLabel,
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
-                            }
-
-                            Text(
-                                text = stringResource(R.string.volume_ml_value, entry.volumeMl),
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                        }
-                    }
+                waterList.forEach { entry ->
+                    WaterLogEntryCard(entry = entry, onDelete = { onDeleteWater(entry.id) })
                 }
             }
         }
@@ -463,6 +387,114 @@ fun StatisticsScreen() {
     }
 }
 
+
+
+
+
+@Composable
+internal fun WaterLogEntryCard(
+    entry: WaterItem,
+    onDelete: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val deleteInteractionSource = remember { MutableInteractionSource() }
+    val isDeletePressed by deleteInteractionSource.collectIsPressedAsState()
+
+    val deleteContainerColor = if (isDeletePressed) {
+        MaterialTheme.colorScheme.error.copy(alpha = 0.14f)
+    } else {
+        MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.75f)
+    }
+
+    val deleteIconTint = if (isDeletePressed) {
+        MaterialTheme.colorScheme.error
+    } else {
+        MaterialTheme.colorScheme.onSurfaceVariant
+    }
+
+    val formattedTime = remember(entry.time) {
+        entry.time.toString()
+    }
+
+    Card(
+        modifier = modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(20.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = MaterialTheme.colorScheme.surface
+        ),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.surfaceVariant)
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(MaterialTheme.colorScheme.primaryContainer),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.round_water_drop_24),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                    modifier = Modifier.size(20.dp)
+                )
+            }
+
+            Spacer(Modifier.width(12.dp))
+
+            Column(
+                modifier = Modifier.weight(1f),
+                verticalArrangement = Arrangement.spacedBy(2.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.water_entry_title),
+                    style = MaterialTheme.typography.titleSmall,
+                    fontWeight = FontWeight.SemiBold,
+                    color = MaterialTheme.colorScheme.onSurface
+                )
+                Text(
+                    text = formattedTime,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+
+            Text(
+                text = stringResource(R.string.volume_ml_value, entry.volume),
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary
+            )
+
+            Spacer(Modifier.width(10.dp))
+
+            Box(
+                modifier = Modifier
+                    .size(38.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(deleteContainerColor)
+                    .clickable(
+                        interactionSource = deleteInteractionSource,
+                        indication = null,
+                        onClick = onDelete
+                    ),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.round_delete_outline_24),
+                    contentDescription = stringResource(R.string.delete_water_entry),
+                    tint = deleteIconTint,
+                    modifier = Modifier.size(19.dp)
+                )
+            }
+        }
+    }
+}
 @Composable
 private fun WaterPresetPill(
     label: String,

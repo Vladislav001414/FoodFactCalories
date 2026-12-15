@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import java.time.LocalDate
 import javax.inject.Inject
 
@@ -55,7 +56,11 @@ class DiaryScreenVM @Inject constructor(
         }
     }
 
-
+    fun onDeleteFood(id: Int) {
+        viewModelScope.launch {
+            foodDiaryRepository.deleteFood(id)
+        }
+    }
 
 
     // Вся логика преобразования вынесена в чистую приватную функцию

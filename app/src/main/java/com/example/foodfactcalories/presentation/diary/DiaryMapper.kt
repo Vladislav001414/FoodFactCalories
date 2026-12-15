@@ -9,6 +9,7 @@ import com.example.foodfactcalories.domain.model.MealType
 import java.time.LocalDate
 import java.time.LocalTime
 import kotlin.String
+import kotlin.math.roundToInt
 
 fun List<DiaryFoodItem>.toMainFoodItems(targetMealType: MealType): List<DiaryMainFoodItem> {
     return this
@@ -18,7 +19,7 @@ fun List<DiaryFoodItem>.toMainFoodItems(targetMealType: MealType): List<DiaryMai
                 id = item.id, // Если в DiaryFoodItem появится свой id, лучше использовать его
                 title = item.title,
                 image = item.image.orEmpty(), // Заменяем null на ""
-                calories = item.calories
+                calories = item.calories.roundToInt()
             )
         }
 }

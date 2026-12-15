@@ -14,6 +14,7 @@ import androidx.navigation.NavGraphBuilder
 import androidx.navigation.compose.composable
 import com.example.foodfactcalories.domain.model.MealType
 import com.example.foodfactcalories.domain.model.SelectedFoodPayload
+import com.example.foodfactcalories.presentation.diary.DiaryRoute
 import kotlinx.serialization.Serializable
 
 
@@ -84,7 +85,7 @@ fun NavGraphBuilder.foodDetailsGraph(navController: NavController) {
                     onBack = { navController.popBackStack() },
                     onAdded = {
                         viewModel.saveFoodDetails()
-                        val popped = navController.popBackStack("diary", inclusive = false)
+                        val popped = navController.popBackStack(DiaryRoute, inclusive = false)
                         if (!popped) {
                             navController.popBackStack()
                         }

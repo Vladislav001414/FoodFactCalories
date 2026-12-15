@@ -18,12 +18,16 @@ import com.example.foodfactcalories.presentation.food.navigateToFoodGraph
 import com.example.foodfactcalories.presentation.food_detail.navigateToFoodDetail
 
 
+@kotlinx.serialization.Serializable
+data object DiaryRoute
+
+
 fun NavController.navigateToDairyGraph(){
-    this.navigate("dairy")
+    this.navigate(DiaryRoute)
 }
 
 fun NavGraphBuilder.dairyGraph(navController: NavController){
-    composable("diary") {
+    composable<DiaryRoute>() {
         val viewModel: DiaryScreenVM = hiltViewModel()
         val uiState by viewModel.uiState.collectAsState()
 
@@ -44,6 +48,9 @@ fun NavGraphBuilder.dairyGraph(navController: NavController){
                     },
                     onEditFood = { id ->
                         navController.navigateToFoodDetail(payload = SelectedFoodPayload.DiaryEditFood(id))
+                    },
+                    onDeleteFood = { id ->
+                        viewModel.onDeleteFood(id)
                     },
                     onDateSelected = { date ->
                         viewModel.onDateSelected(date)

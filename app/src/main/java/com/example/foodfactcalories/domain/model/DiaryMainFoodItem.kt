@@ -4,5 +4,5 @@ data class DiaryMainFoodItem(
     val id: Int,
     val title: String,
     val image: String,
-    val calories: Double
+    val calories: Int
 )

@@ -2,6 +2,7 @@ package com.example.foodfactcalories.data.mappers
 
 import com.example.foodfactcalories.data.local.datastore.WaterDetailsPrefs
 import com.example.foodfactcalories.domain.model.WaterDetails
+import com.example.foodfactcalories.domain.model.WaterStatistic
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
