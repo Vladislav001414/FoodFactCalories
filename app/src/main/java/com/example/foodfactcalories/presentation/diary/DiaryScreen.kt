@@ -43,9 +43,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.example.foodfactcalories.R
-import com.example.foodfactcalories.domain.model.DiaryFoodItem
 import com.example.foodfactcalories.domain.model.DiaryMainFoodItem
 import com.example.foodfactcalories.domain.model.MealType
+import com.example.foodfactcalories.domain.model.MealTypeStatistic
 import com.example.foodfactcalories.domain.model.NutrientStatistic
 import com.example.foodfactcalories.presentation.components.DayChip
 import com.example.foodfactcalories.presentation.components.ScreenColumn
@@ -58,8 +58,9 @@ import java.time.LocalDate
 
 @Composable
 fun DiaryScreen(
-    foodsList: List<DiaryFoodItem>,
+    foodsList: List<DiaryMainFoodItem>,
     nutrientStatistic: NutrientStatistic,
+    mealTypeStatistic: MealTypeStatistic,
     onAddFood: (mealType: MealType?, date: LocalDate) -> Unit,
     onEditFood: (id: Int?) -> Unit,
     onDeleteFood: (id: Int) -> Unit,
@@ -153,8 +154,8 @@ fun DiaryScreen(
                 MealCard(
                     title = stringResource(R.string.breakfast),
                     time = "8:30 AM",
-                    total = 420,
-                    foods = foodsList.toMainFoodItems(MealType.BREAKFAST),
+                    total = mealTypeStatistic.breakfastKcal,
+                    foods = foodsList.filter{ it.mealType == MealType.BREAKFAST},
                     onAdd = { onAddFood(MealType.BREAKFAST, nutrientStatistic.date) },
                     onEdit = { id -> onEditFood(id) },
                     onDelete = { id -> onDeleteFood(id) }
@@ -165,8 +166,8 @@ fun DiaryScreen(
                 MealCard(
                     title = stringResource(R.string.lunch),
                     time = "12:45 PM",
-                    total = 560,
-                    foods = foodsList.toMainFoodItems(MealType.LUNCH),
+                    total = mealTypeStatistic.lunchKcal,
+                    foods = foodsList.filter { it.mealType == MealType.LUNCH },
                     onAdd = { onAddFood(MealType.LUNCH, nutrientStatistic.date) },
                     onEdit = { id -> onEditFood(id) },
                     onDelete = { id -> onDeleteFood(id) }
@@ -177,8 +178,8 @@ fun DiaryScreen(
                 MealCard(
                     title = stringResource(R.string.snacks),
                     time = "3:15 PM",
-                    total = 180,
-                    foods = foodsList.toMainFoodItems(MealType.SNACK),
+                    total = mealTypeStatistic.snacksKcal,
+                    foods = foodsList.filter { it.mealType == MealType.SNACK },
                     onAdd = { onAddFood(MealType.SNACK, nutrientStatistic.date) },
                     onEdit = { id -> onEditFood(id) },
                     onDelete = { id -> onDeleteFood(id) }
@@ -189,8 +190,8 @@ fun DiaryScreen(
                 MealCard(
                     title = stringResource(R.string.dinner),
                     time = "Not added yet",
-                    total = 0,
-                    foods = foodsList.toMainFoodItems(MealType.DINNER),
+                    total = mealTypeStatistic.dinnerKcal,
+                    foods = foodsList.filter { it.mealType == MealType.DINNER },
                     onAdd = { onAddFood(MealType.DINNER, nutrientStatistic.date) },
                     onEdit = { id -> onEditFood(id) },
                     onDelete = { id -> onDeleteFood(id) }

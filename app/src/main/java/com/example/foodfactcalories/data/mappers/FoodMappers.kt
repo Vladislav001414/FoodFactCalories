@@ -4,7 +4,10 @@ import com.example.foodfactcalories.data.local.entities.FoodEntity
 import com.example.foodfactcalories.data.remote.dto.BarcodeFoodInfo
 import com.example.foodfactcalories.data.remote.dto.FoodInformationResponseDto
 import com.example.foodfactcalories.domain.model.DiaryFoodItem
+import com.example.foodfactcalories.domain.model.DiaryMainFoodItem
 import com.example.foodfactcalories.domain.model.FoodItem
+import com.example.foodfactcalories.domain.model.MealType
+import com.example.foodfactcalories.domain.model.MealTypeStatistic
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -49,32 +52,30 @@ fun BarcodeFoodInfo.toDomainBarcodeFoodItem(): FoodItem {
     )
 }
 
-fun List<FoodEntity>.mapToDiaryFoodList(): List<DiaryFoodItem> {
+fun List<FoodEntity>.mapToDiaryMainFoodList(): List<DiaryMainFoodItem> {
     return this.map { item ->
-        DiaryFoodItem(
+        DiaryMainFoodItem(
             id = item.id,
             title = item.foodName,
-            image = item.imageUrl,
-            weight = item.weight,
+            image = item.imageUrl.orEmpty(),
+            calories = item.kcal.toInt(),
             mealType = item.mealType,
-            calories = item.kcal,
-            protein = item.protein,
-            fat = item.fat,
-            carbs = item.carbohydrates
         )
     }
 }
 
-fun FoodEntity.toDiaryFoodItem(): DiaryFoodItem {
-    return DiaryFoodItem(
-            id = this.id,
+fun FoodEntity.toFoodItem(): FoodItem {
+    return FoodItem(
             title = this.foodName,
             image = this.imageUrl,
             weight = this.weight,
-            mealType = this.mealType,
             calories = this.kcal,
             protein = this.protein,
             fat = this.fat,
             carbs = this.carbohydrates
         )
+}
+
+fun List<FoodEntity>.toMealTypeStatistic(mealType: MealType): Int{
+    return this.filter { it.mealType == mealType }.sumOf { it.kcal }.toInt()
 }

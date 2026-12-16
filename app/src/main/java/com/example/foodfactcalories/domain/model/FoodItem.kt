@@ -1,7 +1,5 @@
 package com.example.foodfactcalories.domain.model
 
-import androidx.compose.ui.text.font.FontWeight
-
 data class FoodItem(
     val title: String,
     val image: String?,

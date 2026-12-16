@@ -37,11 +37,13 @@ class DiaryScreenVM @Inject constructor(
         .flatMapLatest { date ->
             combine(
                 foodDiaryRepository.getFoodToDiary(date),
-                nutrientsStatisticRepository.getNutrientsStatistic(date)
-            ) { foodList, statistic ->
+                nutrientsStatisticRepository.getNutrientsStatistic(date),
+                nutrientsStatisticRepository.getMealTypeStatistic(date)
+            ) { foodList, nutrientStatistic, mealTypeStatistic ->
                 DiaryScreenUiState.Success(
                     foodList = foodList,
-                    nutrientStatistic = statistic
+                    nutrientStatistic = nutrientStatistic,
+                    mealTypeStatistic = mealTypeStatistic
                 )
             }
         }

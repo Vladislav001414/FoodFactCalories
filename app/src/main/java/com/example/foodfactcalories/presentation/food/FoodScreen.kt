@@ -1,6 +1,5 @@
 package com.example.foodfactcalories.presentation.food
 
-import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -9,7 +8,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -21,6 +19,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -40,31 +39,31 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import com.example.foodfactcalories.R
-import com.example.foodfactcalories.domain.model.FoodItem
-import com.example.foodfactcalories.domain.model.MainFoodItem
+import com.example.foodfactcalories.domain.model.FoodKey
 import com.example.foodfactcalories.presentation.components.PageTitle
 import com.example.foodfactcalories.presentation.components.ScreenColumn
 import com.example.foodfactcalories.presentation.components.SectionTitle
 
 
-
-
 @Composable
 fun FoodScreen(
-    foodList: List<MainFoodItem>,
-    isLoading: Boolean,
-    onOpenFood: (id: Int, imageUrl: String) -> Unit,
+    uiState: FoodScreenUiState,
+    onOpenFood: (key: FoodKey, imageUrl: String) -> Unit,
     onScan: () -> Unit,
     onRecipes: () -> Unit,
+    onSelectTab: (FoodTab) -> Unit,
+    onRetry: () -> Unit
+
 ) {
 
 
     var query by remember { mutableStateOf("") }
-    var selectedFilter by remember { mutableStateOf("All food") }
-    val filters = listOf("All food", "Scanned")
+    val filters = listOf(FoodTab.API, FoodTab.SCANNED)
+    val selectedTab = (uiState as? FoodScreenUiState.Success)?.selectedTab ?: FoodTab.API
     //val filtered = foodList.filter { it.name.contains(query, ignoreCase = true) }
     ScreenColumn {
         Spacer(Modifier.height(22.dp))
@@ -82,9 +81,11 @@ fun FoodScreen(
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             filters.forEach { filter ->
                 FilterChip(
-                    selected = selectedFilter == filter,
-                    onClick = { selectedFilter = filter },
-                    label = { Text(filter) }
+                    selected = selectedTab == filter,
+                    onClick = {
+                        onSelectTab(filter)
+                    },
+                    label = { Text(filter.tabName) }
                 )
             }
         }
@@ -112,33 +113,124 @@ fun FoodScreen(
             }
         }
         Spacer(Modifier.height(18.dp))
-        SectionTitle("Suggested for you")
+        SectionTitle(
+            title = when (selectedTab) {
+                FoodTab.SCANNED -> "Scanned products"
+                else -> "Suggested for you"
+            }
+        )
         Spacer(Modifier.height(8.dp))
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp), contentPadding = PaddingValues(bottom = 20.dp)) {
-            items(foodList) { item ->
-                Card(modifier = Modifier.fillMaxWidth().clickable { onOpenFood(item.id, item.image) }, shape = RoundedCornerShape(18.dp),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
-                    Row(Modifier.fillMaxWidth().padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Box(Modifier.size(48.dp).clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceVariant), contentAlignment = Alignment.Center) {
-                            AsyncImage(
-                                model = item.image,
-                                contentDescription = item.name,
-                                contentScale = ContentScale.Fit,
-                                placeholder = painterResource(R.drawable.round_restaurant_24),
-                                error = painterResource(R.drawable.round_restaurant_24),
-                            )
-                        }
-                        Column(Modifier.weight(1f).padding(start = 12.dp)) {
-                            Text(item.name, fontWeight = FontWeight.SemiBold)
-//                            Text(item.category.apiSegment, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                        Column(horizontalAlignment = Alignment.End) {
-                            Text("${item.id}", fontWeight = FontWeight.Bold)
-                            Text("kcal", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                        IconButton(onClick = { onOpenFood(item.id, item.image) }) { Icon(painterResource(R.drawable.round_add_24), contentDescription = "Add") }
+
+        when (uiState) {
+            is FoodScreenUiState.IsLoading -> {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    CircularProgressIndicator()
+                }
+            }
+
+            is FoodScreenUiState.Error -> {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center,
+                ) {
+                    Text(
+                        text = uiState.message,
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    Button(onClick = onRetry) {
+                        Text("Retry")
                     }
                 }
+            }
+
+            is FoodScreenUiState.Success -> {
+                LazyColumn(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                    contentPadding = PaddingValues(bottom = 20.dp),
+                ) {
+                    items(
+                        items = uiState.currentList,
+                        key = { item ->
+                            when (val k = item.key) {
+                                is FoodKey.ApiKey -> "api_${k.id}"
+                                is FoodKey.ScannedKey -> "scanned_${k.barcode}"
+                            }
+                        },
+                    ) { item ->
+                        FoodProductCard(
+                            name = item.name,
+                            imageUrl = item.image,
+                            onClick = { onOpenFood(item.key, item.image) },
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+@Composable
+fun FoodProductCard(
+    name: String,
+    imageUrl: String?,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Card(
+        modifier = modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(18.dp))
+            .clickable(onClick = onClick),
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Box(
+                modifier = Modifier
+                    .size(48.dp)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(MaterialTheme.colorScheme.surfaceVariant),
+                contentAlignment = Alignment.Center,
+            ) {
+                AsyncImage(
+                    model = imageUrl,
+                    contentDescription = name,
+                    contentScale = ContentScale.Fit,
+                    placeholder = painterResource(R.drawable.round_restaurant_24),
+                    error = painterResource(R.drawable.round_restaurant_24),
+                )
+            }
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(horizontal = 12.dp),
+            ) {
+                Text(
+                    text = name,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            IconButton(onClick = onClick) {
+                Icon(
+                    painter = painterResource(R.drawable.round_add_24),
+                    contentDescription = "Add",
+                )
             }
         }
     }

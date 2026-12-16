@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room3.Room
 import com.example.foodfactcalories.data.local.dao.FoodDao
 import com.example.foodfactcalories.data.local.dao.NutrientStatisticDao
+import com.example.foodfactcalories.data.local.dao.ScannedFoodDao
 import com.example.foodfactcalories.data.local.dao.WaterDao
 import com.example.foodfactcalories.data.local.dao.WaterStatisticDao
 import com.example.foodfactcalories.data.local.database.AppDatabase
@@ -49,5 +50,10 @@ object DataBaseModule {
     @Provides
     fun provideWaterStatisticDao(database: AppDatabase): WaterStatisticDao {
         return database.waterStatisticDao()
+    }
+
+    @Provides
+    fun provideScannedFoodDao(database: AppDatabase): ScannedFoodDao {
+        return database.scannedFoodDao()
     }
 }

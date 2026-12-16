@@ -1,6 +1,7 @@
 package com.example.foodfactcalories.di
 
 import com.example.foodfactcalories.BuildConfig
+import com.example.foodfactcalories.data.local.dao.ScannedFoodDao
 import com.example.foodfactcalories.data.remote.OpenFoodFactsApi
 import com.example.foodfactcalories.data.remote.SpoonacularApi
 import com.example.foodfactcalories.data.repository.BarcodeRepositoryImpl
@@ -91,7 +92,7 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideBarcodeRepository(barcodeApi: OpenFoodFactsApi): BarcodeRepository {
-        return BarcodeRepositoryImpl(barcodeApi, )
+    fun provideBarcodeRepository(barcodeApi: OpenFoodFactsApi, scannedFoodDao: ScannedFoodDao): BarcodeRepository {
+        return BarcodeRepositoryImpl(barcodeApi, scannedFoodDao)
     }
 }

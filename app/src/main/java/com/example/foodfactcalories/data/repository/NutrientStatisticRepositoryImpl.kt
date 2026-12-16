@@ -4,7 +4,10 @@ import com.example.foodfactcalories.data.local.dao.FoodDao
 import com.example.foodfactcalories.data.local.dao.NutrientStatisticDao
 import com.example.foodfactcalories.data.local.datastore.NutrientsDataStore
 import com.example.foodfactcalories.data.local.entities.NutrientStatisticEntity
+import com.example.foodfactcalories.data.mappers.toMealTypeStatistic
 import com.example.foodfactcalories.data.mappers.toTargetsDomain
+import com.example.foodfactcalories.domain.model.MealType
+import com.example.foodfactcalories.domain.model.MealTypeStatistic
 import com.example.foodfactcalories.domain.model.NutrientStatistic
 import com.example.foodfactcalories.domain.repository.NutrientsStatisticRepository
 import com.example.foodfactcalories.domain.util.SystemTimeProvider
@@ -12,6 +15,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
 import java.time.LocalDate
 import javax.inject.Inject
@@ -51,6 +55,17 @@ class NutrientStatisticRepositoryImpl @Inject constructor(
         }
     }
 
+    override fun getMealTypeStatistic(date: LocalDate): Flow<MealTypeStatistic> {
+        return foodDao.observeDiaryFoodToDate(date).map{ foodList ->
+            MealTypeStatistic(
+                breakfastKcal = foodList.toMealTypeStatistic(MealType.BREAKFAST),
+                lunchKcal = foodList.toMealTypeStatistic(MealType.LUNCH),
+                snacksKcal = foodList.toMealTypeStatistic(MealType.SNACK),
+                dinnerKcal = foodList.toMealTypeStatistic(MealType.DINNER)
+            )
+        }
+    }
+
     private suspend fun ensureStatisticExists(date: LocalDate) {
         val existing = nutrientStatisticDao.getNutrientStatistic(date)
         if (existing == null) {
@@ -68,4 +83,6 @@ class NutrientStatisticRepositoryImpl @Inject constructor(
             )
         }
     }
+
+
 }

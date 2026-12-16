@@ -2,9 +2,9 @@ package com.example.foodfactcalories.data.repository
 
 import com.example.foodfactcalories.data.local.dao.FoodDao
 import com.example.foodfactcalories.data.local.entities.FoodEntity
-import com.example.foodfactcalories.data.mappers.mapToDiaryFoodList
-import com.example.foodfactcalories.data.mappers.toDiaryFoodItem
-import com.example.foodfactcalories.domain.model.DiaryFoodItem
+import com.example.foodfactcalories.data.mappers.mapToDiaryMainFoodList
+import com.example.foodfactcalories.data.mappers.toFoodItem
+import com.example.foodfactcalories.domain.model.DiaryMainFoodItem
 import com.example.foodfactcalories.domain.model.FoodItem
 import com.example.foodfactcalories.domain.model.MealType
 import com.example.foodfactcalories.domain.repository.FoodDiaryRepository
@@ -43,17 +43,17 @@ class FoodDiaryRepositoryImpl @Inject constructor(
         foodDao.updateDiaryFood(id, foodItem.weight, foodItem.calories, foodItem.protein, foodItem.fat, foodItem.carbs )
     }
 
-    override suspend fun getSingleFoodItem(id: Int): DiaryFoodItem {
-        return foodDao.getSingleFoodItem(id).toDiaryFoodItem()
+    override suspend fun getSingleFoodItem(id: Int): FoodItem {
+        return foodDao.getSingleFoodItem(id).toFoodItem()
     }
 
     override suspend fun deleteFood(id: Int) {
         foodDao.deleteFood(id)
     }
 
-    override fun getFoodToDiary(date: LocalDate): Flow<List<DiaryFoodItem>> {
+    override fun getFoodToDiary(date: LocalDate): Flow<List<DiaryMainFoodItem>> {
         return foodDao.observeDiaryFoodToDate(date).map{ entities ->
-            entities.mapToDiaryFoodList()
+            entities.mapToDiaryMainFoodList()
         }
     }
 }

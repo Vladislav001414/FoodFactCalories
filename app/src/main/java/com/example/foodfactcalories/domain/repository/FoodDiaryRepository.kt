@@ -1,6 +1,7 @@
 package com.example.foodfactcalories.domain.repository
 
 import com.example.foodfactcalories.domain.model.DiaryFoodItem
+import com.example.foodfactcalories.domain.model.DiaryMainFoodItem
 import com.example.foodfactcalories.domain.model.FoodItem
 import com.example.foodfactcalories.domain.model.MealType
 import kotlinx.coroutines.flow.Flow
@@ -11,9 +12,9 @@ interface FoodDiaryRepository {
 
     suspend fun updateFoodDiary(id: Int, foodItem: FoodItem)
 
-    suspend fun getSingleFoodItem(id: Int): DiaryFoodItem
+    suspend fun getSingleFoodItem(id: Int): FoodItem
 
     suspend fun deleteFood(id: Int)
-    fun getFoodToDiary(date: LocalDate): Flow<List<DiaryFoodItem>>
+    fun getFoodToDiary(date: LocalDate): Flow<List<DiaryMainFoodItem>>
 
 }

@@ -1,15 +1,11 @@
 package com.example.foodfactcalories.data.repository
 
-import com.example.foodfactcalories.data.mappers.toDomainBarcodeFoodItem
 import com.example.foodfactcalories.data.mappers.toDomainFoodItem
-import com.example.foodfactcalories.data.remote.OpenFoodFactsApi
 import com.example.foodfactcalories.data.remote.SpoonacularApi
-import com.example.foodfactcalories.domain.repository.FoodRepository
 import com.example.foodfactcalories.domain.model.FoodItem
-
+import com.example.foodfactcalories.domain.model.FoodKey
 import com.example.foodfactcalories.domain.model.MainFoodItem
-import kotlin.collections.emptyList
-import kotlin.collections.set
+import com.example.foodfactcalories.domain.repository.FoodRepository
 
 class FoodRepositoryImpl(
     private val api: SpoonacularApi,
@@ -25,7 +21,7 @@ class FoodRepositoryImpl(
             response.results.map { dto ->
                 val imageUrl = "https://img.spoonacular.com/ingredients_250x250/${dto.image}"
                 MainFoodItem(
-                    id = dto.id,
+                    key = FoodKey.ApiKey(dto.id),
                     name = dto.title,
                     imageUrl
                 )

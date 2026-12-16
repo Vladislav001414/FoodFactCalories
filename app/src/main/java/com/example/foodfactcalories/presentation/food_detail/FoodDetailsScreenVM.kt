@@ -9,7 +9,6 @@ import com.example.foodfactcalories.domain.repository.BarcodeRepository
 import com.example.foodfactcalories.domain.repository.FoodDiaryRepository
 import com.example.foodfactcalories.domain.repository.FoodRepository
 import com.example.foodfactcalories.domain.usecase.FoodNutrientsUseCase
-import com.example.foodfactcalories.presentation.diary.toFoodItem
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -96,6 +95,7 @@ class FoodDetailsScreenVM @Inject constructor(
     fun getBarcodeFoodInfo(barcode: String){
         viewModelScope.launch {
 
+
             barcodeRepository.getBarcodeFoodInfo(barcode)
                 .onSuccess { item ->
                     _uiState.value = FoodDetailsUiState.Success(
@@ -113,7 +113,7 @@ class FoodDetailsScreenVM @Inject constructor(
     fun openFoodEditor(id: Int){
         viewModelScope.launch {
 
-            val item = foodDiaryRepository.getSingleFoodItem(id).toFoodItem()
+            val item = foodDiaryRepository.getSingleFoodItem(id)
             _uiState.value = FoodDetailsUiState.Success(
                 baseFood = item,
                 currentFood = item

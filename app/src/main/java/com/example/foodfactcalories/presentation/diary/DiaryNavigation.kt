@@ -42,6 +42,7 @@ fun NavGraphBuilder.dairyGraph(navController: NavController){
                 DiaryScreen(
                     state.foodList,
                     state.nutrientStatistic,
+                    state.mealTypeStatistic,
                     onAddFood = { mealType, date ->
                         viewModel.selectCurrentMeal(mealType)
                         navController.navigateToFoodGraph(date, mealType)
