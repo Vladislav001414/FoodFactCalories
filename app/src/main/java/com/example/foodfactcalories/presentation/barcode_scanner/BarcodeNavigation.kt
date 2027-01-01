@@ -30,8 +30,7 @@ fun NavGraphBuilder.barcodeGraph(navController: NavController){
                 when (event) {
                     is ScannerEvent.NavigateToDetails -> {
                         navController.navigateToFoodDetail(
-                            payload =
-                            SelectedFoodPayload.ScannedBarcode(
+                            payload = SelectedFoodPayload.ScannedBarcode(
                                 barcode = event.barcode,
                             )
                         )
