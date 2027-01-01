@@ -6,7 +6,7 @@ import com.example.foodfactcalories.data.mappers.toWaterItemList
 import com.example.foodfactcalories.domain.model.WaterItem
 import com.example.foodfactcalories.domain.repository.WaterRepository
 import com.example.foodfactcalories.domain.util.TimeProvider
-import jakarta.inject.Inject
+import javax.inject.Inject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import java.time.LocalDate
@@ -16,7 +16,7 @@ class WaterRepositoryImpl @Inject constructor(
     private val waterDao: WaterDao,
     private val timeProvider: TimeProvider
 ): WaterRepository {
-    override suspend fun addNewWaterVolume(volume: Int, date: LocalDate) {
+    override suspend fun addNewWaterVolume(volume: Double, date: LocalDate) {
         val item = WaterEntity(
             date = date,
             time = timeProvider.currentTime(),
@@ -27,6 +27,10 @@ class WaterRepositoryImpl @Inject constructor(
 
     override suspend fun deleteWater(id: Int) {
         waterDao.deleteWater(id)
+    }
+
+    override suspend fun updateWater(id: Int, volume: Double) {
+        waterDao.updateWater(id = id, volume = volume)
     }
 
     override fun observeWaterItem(date: LocalDate): Flow<List<WaterItem>> {

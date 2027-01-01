@@ -1,7 +1,7 @@
 package com.example.foodfactcalories.domain.usecase
 
 import com.example.foodfactcalories.domain.model.MealType
-import jakarta.inject.Inject
+import javax.inject.Inject
 import java.time.LocalTime
 
 
@@ -12,7 +12,7 @@ class DetermineMealTypeUseCase@Inject constructor() {
         return when (hour) {
             in 5..10 -> MealType.BREAKFAST
             in 11..15 -> MealType.LUNCH
-            in 17..21 -> MealType.DINNER
+            in 16..21 -> MealType.DINNER
             else -> MealType.SNACK
         }
     }

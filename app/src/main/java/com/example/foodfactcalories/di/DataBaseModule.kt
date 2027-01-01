@@ -2,6 +2,7 @@ package com.example.foodfactcalories.di
 
 import android.content.Context
 import androidx.room3.Room
+import com.example.foodfactcalories.data.local.dao.CachedProductDao
 import com.example.foodfactcalories.data.local.dao.FoodDao
 import com.example.foodfactcalories.data.local.dao.NutrientStatisticDao
 import com.example.foodfactcalories.data.local.dao.ScannedFoodDao
@@ -55,5 +56,10 @@ object DataBaseModule {
     @Provides
     fun provideScannedFoodDao(database: AppDatabase): ScannedFoodDao {
         return database.scannedFoodDao()
+    }
+
+    @Provides
+    fun provideCachedProductDao(database: AppDatabase): CachedProductDao {
+        return database.cachedProductDao()
     }
 }

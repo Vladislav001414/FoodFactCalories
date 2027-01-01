@@ -18,6 +18,9 @@ interface WaterDao {
    @Query("DELETE FROM waterList WHERE id = :id")
    suspend fun deleteWater(id: Int)
 
+   @Query("UPDATE waterList SET volume = :volume WHERE id = :id")
+   suspend fun updateWater(id: Int, volume: Double)
+
    @Query("SELECT * FROM waterList WHERE date = :date ORDER BY time DESC")
    fun observeWaterData(date: LocalDate): Flow<List<WaterEntity>>
 

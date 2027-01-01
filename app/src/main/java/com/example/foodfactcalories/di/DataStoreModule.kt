@@ -9,6 +9,7 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.preferencesDataStoreFile
 import com.example.foodfactcalories.data.local.datastore.NutrientsDataStore
 import com.example.foodfactcalories.data.local.datastore.PersonalDetailsDataStore
+import com.example.foodfactcalories.data.local.datastore.SettingsDataStore
 import com.example.foodfactcalories.data.local.datastore.WaterDetailsDataStore
 import dagger.Module
 import dagger.Provides
@@ -27,7 +28,6 @@ object DataStoreModule {
         @ApplicationContext context: Context
     ): DataStore<Preferences> {
 
-        // PreferenceDataStoreFactory — официальный способ создать DataStore без привязки к делегату Context
         return PreferenceDataStoreFactory.create(
             corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
             produceFile = { context.preferencesDataStoreFile("Settings") }
@@ -54,6 +54,14 @@ object DataStoreModule {
         dataStore: DataStore<Preferences>
     ): PersonalDetailsDataStore {
         return PersonalDetailsDataStore(dataStore)
+    }
+
+    @Provides
+    @Singleton
+    fun provideSettingsDataStore(
+        dataStore: DataStore<Preferences>
+    ): SettingsDataStore {
+        return SettingsDataStore(dataStore)
     }
 
 }

@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Navigation -->
+    <string name="tab_diary">Günlük</string>
+    <string name="tab_food">Yiyecek</string>
+    <string name="tab_statistics">İstatistik</string>
+    <string name="tab_profile">Profil</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="add_action">Ekle</string>
+    <string name="add_plus">+ Ekle</string>
+    <string name="edit_action">Düzenle</string>
+    <string name="cancel_action">İptal</string>
+    <string name="action_retry">Tekrar dene</string>
+    <string name="undo_last">Geri al</string>
+    <string name="back">Geri</string>
+    <string name="select_day">Gün seç</string>
+    <string name="completed_label">Tamamlandı</string>
+    <string name="select_date">Tarih seç</string>
+    <string name="choose_action">Seç</string>
+
+    <!-- Accessibility (Content Descriptions) -->
+    <string name="cd_back">Geri</string>
+    <string name="cd_flash">Flaş</string>
+    <string name="cd_gallery">Galeri</string>
+
+    <!-- Units & Formatting -->
+    <string name="unit_kcal">kcal</string>
+    <string name="unit_g">g</string>
+    <string name="unit_oz">oz</string>
+    <string name="unit_floz">fl oz</string>
+    <string name="unit_ml">ml</string>
+    <string name="unit_cm">cm</string>
+    <string name="unit_kg">kg</string>
+    <string name="unit_lb">lb</string>
+    <string name="unit_ft">ft</string>
+    <string name="unit_in">in</string>
+    <string name="label_with_unit">%1$s (%2$s)</string>
+    <string name="kcal_value">%1$d kcal</string>
+    <string name="of_target">hedef %1$s %2$s</string>
+    <string name="of_target_kcal">hedef %1$d kcal</string>
+    <string name="meal_time_range">%1$02d:00 – %2$02d:00</string>
+
+    <!-- Days of Week -->
+    <string name="day_mon_short">Pt</string>
+    <string name="day_tue_short">Sa</string>
+    <string name="day_wed_short">Ça</string>
+    <string name="day_thu_short">Pe</string>
+    <string name="day_fri_short">Cu</string>
+    <string name="day_sat_short">Ct</string>
+    <string name="day_sun_short">Pz</string>
+
+    <!-- Diary & Overview Screen -->
+    <string name="greeting">Tünaydın</string>
+    <string name="your_diary">Günlüğün</string>
+    <string name="food_diary">Beslenme günlüğü</string>
+    <string name="calories">Kalori</string>
+    <string name="calories_remaining">%1$d kcal kaldı</string>
+    <string name="macronutrients">Makro besinler</string>
+    <string name="protein">Protein</string>
+    <string name="carbs">Karbonhidrat</string>
+    <string name="fat">Yağ</string>
+    <string name="breakfast">Kahvaltı</string>
+    <string name="lunch">Öğle yemeği</string>
+    <string name="dinner">Akşam yemeği</string>
+    <string name="snacks">Atıştırmalıklar</string>
+    <string name="empty_meal_log">Henüz kayıt yok. İlk öğününü ekle.</string>
+    <string name="delete_food">Yiyeceği sil</string>
+
+    <!-- Food Library & Search -->
+    <string name="food_library_title">Yiyecek kütüphanesi</string>
+    <string name="food_library_subtitle">Ürün bul veya yeni ekle</string>
+    <string name="add_food">Yiyecek ekle</string>
+    <string name="search_food">Yiyecek ara</string>
+    <string name="search_online">İnternette ara</string>
+    <string name="searching_online">İnternette aranıyor…</string>
+    <string name="scan_barcode">Barkod tara</string>
+    <string name="scanned">Taranan</string>
+    <string name="scanned_products">Taranan ürünler</string>
+    <string name="all_food">Tümü</string>
+    <string name="no_products_yet">Henüz ürün yok</string>
+    <string name="nothing_found_for">\"%1$s\" için sonuç bulunamadı</string>
+
+    <!-- Food Details Screen -->
+    <string name="plain_food_details">Sade · Yiyecek ayrıntıları</string>
+    <string name="portion_size">Porsiyon miktarı</string>
+    <string name="add_to_diary">Günlüğe ekle</string>
+
+    <!-- Barcode Scanner Screen -->
+    <string name="scanner_title">Barkod tara</string>
+    <string name="scanner_hint">Barkodu çerçeveye hizala</string>
+    <string name="scanner_flash_on">Flaş açık</string>
+    <string name="scanner_flash_off">Flaş kapalı</string>
+    <string name="scanner_gallery">Galeri</string>
+    <string name="scanner_permission_title">Kamera izni gerekli</string>
+    <string name="scanner_permission_grant">İzin ver</string>
+
+    <!-- Hydration & Water Tracking -->
+    <string name="hydration_title">Su tüketimi</string>
+    <string name="hydration_subtitle">Günlük su tüketimini takip et</string>
+    <string name="water_intake">İçilen su</string>
+    <string name="water_remaining">%1$s %2$s kaldı</string>
+    <string name="goal_reached">Günlük hedefe ulaşıldı!</string>
+    <string name="quick_add_water">Hızlı ekle</string>
+    <string name="add_amount">+%1$s %2$s</string>
+    <string name="custom_amount">Özel</string>
+    <string name="custom_water_dialog_title">Özel miktar ekle</string>
+    <string name="custom_water_input_label">Hacim (%1$s)</string>
+    <string name="today_summary">Bugünün özeti</string>
+    <string name="glasses_label">Bardak (%1$s%2$s)</string>
+    <string name="weekly_avg_label">Haftalık ort.</string>
+    <string name="water_log_title">Su kaydı</string>
+    <string name="water_entry_title">Su</string>
+    <string name="empty_water_log">Henüz kayıt yok. Başlamak için yukarıdan bir miktar seç.</string>
+    <string name="delete_water_entry">Kaydı sil</string>
+    <string name="intakes_label">İçme sayısı</string>
+    <string name="intakes_subtitle">bugün toplam</string>
+    <string name="volume_value">her biri</string>
+    <string name="avg_intake_label">Ort. miktar</string>
+    <string name="avg_intake_subtitle">içme başına</string>
+
+    <!-- Water Reminders & Notifications -->
+    <string name="hydration_goals">Su ve hatırlatıcılar</string>
+    <string name="hydration_goals_description">Günlük su hedefini ve hatırlatma sıklığını ayarla</string>
+    <string name="daily_water_target">Günlük su hedefi</string>
+    <string name="water_reminders">Su hatırlatıcıları</string>
+    <string name="water_reminders_subtitle">Su içmen için nazik bildirimler al</string>
+    <string name="reminder_frequency">Hatırlatma sıklığı</string>
+    <string name="water_interval_1h">Her saat</string>
+    <string name="water_interval_1_5h">1,5 saatte bir</string>
+    <string name="water_interval_2h">2 saatte bir</string>
+    <string name="water_interval_3h">3 saatte bir</string>
+    <string name="water_channel_name">Su hatırlatıcıları</string>
+    <string name="water_channel_desc">Su içmeyi hatırlatan düzenli bildirimler</string>
+    <string name="water_reminder_title">Su içme zamanı!</string>
+    <string name="water_reminder_text">Günlük hedefine ulaşmak için su iç.</string>
+
+    <!-- Profile & Nutrition Goals -->
+    <string name="profile_title">Profilin</string>
+    <string name="profile_subtitle">Beslenme hedeflerini ayarla</string>
+    <string name="tab_body_profile">Vücut ve hedef</string>
+    <string name="tab_nutrition_goals">Beslenme ve su</string>
+    <string name="personal_details">Kişisel bilgiler</string>
+    <string name="height">Boy</string>
+    <string name="current_weight">Mevcut kilo</string>
+    <string name="target_weight">Hedef kilo</string>
+    <string name="age">Yaş</string>
+    <string name="activity_level">Aktivite düzeyi</string>
+    <string name="activity_sedentary">Hareketsiz</string>
+    <string name="activity_lightly_active">Az aktif</string>
+    <string name="activity_moderately_active">Orta derecede aktif</string>
+    <string name="activity_very_active">Çok aktif</string>
+    <string name="goal_type">Hedefin</string>
+    <string name="goal_lose_weight">Kilo vermek</string>
+    <string name="goal_maintain_weight">Kiloyu korumak</string>
+    <string name="goal_gain_weight">Kilo almak</string>
+    <string name="daily_nutrition_goals">Günlük beslenme hedefleri</string>
+    <string name="nutrition_goals_description">Günlük kalori ve makro hedeflerini belirle</string>
+    <string name="daily_calories">Günlük kalori</string>
+    <string name="calories_target">Kalori hedefi</string>
+    <string name="nutrition_goals_hint">Günlük hedeflerini istediğin zaman değiştirebilirsin.</string>
+    <string name="save_profile">Profili kaydet</string>
+
+    <!-- Settings & Appearance -->
+    <string name="settings">Ayarlar</string>
+    <string name="appearance">Görünüm</string>
+    <string name="theme_mode">Tema</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Açık</string>
+    <string name="theme_dark">Koyu</string>
+    <string name="units">Birimler</string>
+    <string name="units_metric_short">Metrik (kg, cm, ml)</string>
+    <string name="units_imperial_short">İngiliz (lb, ft, fl oz)</string>
+    <string name="language">Dil</string>
+    <string name="language_system">Sistem varsayılanı</string>
+
+    <!-- Errors & Empty States -->
+    <string name="error_no_internet">İnternet bağlantısı yok. Ağını kontrol et</string>
+    <string name="error_server">Sunucu hatası. Daha sonra tekrar dene</string>
+    <string name="error_api_limit">Günlük arama sınırına ulaşıldı. Yarın tekrar dene</string>
+    <string name="error_product_not_found">Ürün ayrıntıları bulunamadı</string>
+    <string name="product_not_found">%1$s barkodlu ürün bulunamadı</string>
+    <string name="error_storage_io">Ayarlar okunamadı veya kaydedilemedi. Cihazda boş alan olduğunu kontrol et.</string>
+    <string name="error_storage_corrupted">Ayar dosyası bozuk. Varsayılan değerler geri yüklendi.</string>
+    <string name="error_storage_type_mismatch">Ayar uyumluluk hatası. Verilerini yeniden kaydetmeyi dene.</string>
+    <string name="error_unknown">Bir şeyler ters gitti. Tekrar dene</string>
+
+</resources>

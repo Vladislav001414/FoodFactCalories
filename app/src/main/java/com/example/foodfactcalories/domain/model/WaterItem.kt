@@ -7,5 +7,5 @@ data class WaterItem(
     val id: Int,
     val date: LocalDate,
     val time: LocalTime,
-    val volume: Int
+    val volume: Double
 )

@@ -15,15 +15,21 @@ import androidx.compose.ui.unit.dp
 import com.example.foodfactcalories.R
 import com.example.foodfactcalories.domain.model.ActivityOption
 import com.example.foodfactcalories.domain.model.GoalOption
+import com.example.foodfactcalories.domain.model.UnitSystem
 import com.example.foodfactcalories.presentation.components.ProfileField
 import com.example.foodfactcalories.presentation.components.SectionCard
 import com.example.foodfactcalories.presentation.components.SelectablePill
-import com.example.foodfactcalories.presentation.components.labelRes
+import com.example.foodfactcalories.presentation.util.kgLbResId
 
 @Composable
 fun PersonalSettingsSection(
+    unit: UnitSystem,
     height: String,
+    heightFt: String,
+    heightInches: String,
     onHeightChange: (String) -> Unit,
+    onHeightFeetChange: (String) -> Unit,
+    onHeightInchesChange: (String) -> Unit,
     age: String,
     onAgeChange: (String) -> Unit,
     weight: String,
@@ -35,31 +41,71 @@ fun PersonalSettingsSection(
     activity: ActivityOption,
     onActivityChange: (ActivityOption) -> Unit
 ) {
+
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
         SectionCard(title = stringResource(R.string.personal_details)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                ProfileField(
-                    value = height,
-                    onValueChange = onHeightChange,
-                    label = stringResource(
-                        R.string.label_with_unit,
-                        stringResource(R.string.height),
-                        stringResource(R.string.cm_unit)
-                    ),
-                    keyboardType = KeyboardType.Number,
-                    modifier = Modifier.weight(1f)
-                )
+            if (unit == UnitSystem.METRIC) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    ProfileField(
+                        value = height,
+                        onValueChange = onHeightChange,
+                        label = stringResource(
+                            R.string.label_with_unit,
+                            stringResource(R.string.height),
+                            stringResource(R.string.unit_cm)
+                        ),
+                        keyboardType = KeyboardType.Number,
+                        modifier = Modifier.weight(1f)
+                    )
+                    ProfileField(
+                        value = age,
+                        onValueChange = onAgeChange,
+                        label = stringResource(R.string.age),
+                        keyboardType = KeyboardType.Number,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            } else {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    ProfileField(
+                        value = heightFt,
+                        onValueChange = onHeightFeetChange,
+                        label = stringResource(
+                            R.string.label_with_unit,
+                            stringResource(R.string.height),
+                            stringResource(R.string.unit_ft)
+                        ),
+                        keyboardType = KeyboardType.Number,
+                        modifier = Modifier.weight(1f)
+                    )
+                    ProfileField(
+                        value = heightInches,
+                        onValueChange = onHeightInchesChange,
+                        label = stringResource(
+                            R.string.label_with_unit,
+                            stringResource(R.string.height),
+                            stringResource(R.string.unit_in)
+                        ),
+                        keyboardType = KeyboardType.Number,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
                 ProfileField(
                     value = age,
                     onValueChange = onAgeChange,
                     label = stringResource(R.string.age),
                     keyboardType = KeyboardType.Number,
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.fillMaxWidth()
                 )
             }
+
+
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -71,7 +117,7 @@ fun PersonalSettingsSection(
                     label = stringResource(
                         R.string.label_with_unit,
                         stringResource(R.string.current_weight),
-                        stringResource(R.string.kg_unit)
+                        stringResource(kgLbResId(unit = unit))
                     ),
                     keyboardType = KeyboardType.Decimal,
                     modifier = Modifier.weight(1f)
@@ -82,7 +128,7 @@ fun PersonalSettingsSection(
                     label = stringResource(
                         R.string.label_with_unit,
                         stringResource(R.string.target_weight),
-                        stringResource(R.string.kg_unit)
+                        stringResource(kgLbResId(unit = unit))
                     ),
                     keyboardType = KeyboardType.Decimal,
                     modifier = Modifier.weight(1f)
@@ -103,7 +149,7 @@ fun PersonalSettingsSection(
                 ) {
                     GoalOption.entries.forEach { option ->
                         SelectablePill(
-                            text = stringResource(option.labelRes()),
+                            text = stringResource(option.titleResId),
                             selected = goal == option,
                             onClick = { onGoalChange(option) },
                             modifier = Modifier.weight(1f)
@@ -122,7 +168,7 @@ fun PersonalSettingsSection(
                     ) {
                         rowItems.forEach { option ->
                             SelectablePill(
-                                text = stringResource(option.labelRes()),
+                                text = stringResource(option.titleResId),
                                 selected = activity == option,
                                 onClick = { onActivityChange(option) },
                                 modifier = Modifier.weight(1f)

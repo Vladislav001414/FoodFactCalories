@@ -6,11 +6,12 @@ data class NutrientStatistic(
     val id: Int,
     val date: LocalDate,
     val currentKcal: Int,
-    val currentProtein: Int,
-    val currentFat: Int,
-    val currentCarbohydrates: Int,
+    val currentProtein: Double,
+    val currentFat: Double,
+    val currentCarbohydrates: Double,
     val targetKcal: Int,
-    val targetProtein: Int,
-    val targetFat: Int,
-    val targetCarbohydrates: Int,
+    val targetProtein: Double,
+    val targetFat: Double,
+    val targetCarbohydrates: Double,
+    val unit: UnitSystem
 )

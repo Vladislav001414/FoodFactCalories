@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Navigation -->
+    <string name="tab_diary">Dziennik</string>
+    <string name="tab_food">Jedzenie</string>
+    <string name="tab_statistics">Statystyki</string>
+    <string name="tab_profile">Profil</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="add_action">Dodaj</string>
+    <string name="add_plus">+ Dodaj</string>
+    <string name="edit_action">Edytuj</string>
+    <string name="cancel_action">Anuluj</string>
+    <string name="action_retry">Ponów</string>
+    <string name="undo_last">Cofnij</string>
+    <string name="back">Wstecz</string>
+    <string name="select_day">Wybierz dzień</string>
+    <string name="completed_label">Ukończono</string>
+    <string name="select_date">Wybierz datę</string>
+    <string name="choose_action">Wybierz</string>
+
+    <!-- Accessibility (Content Descriptions) -->
+    <string name="cd_back">Wstecz</string>
+    <string name="cd_flash">Lampa błyskowa</string>
+    <string name="cd_gallery">Galeria</string>
+
+    <!-- Units & Formatting -->
+    <string name="unit_kcal">kcal</string>
+    <string name="unit_g">g</string>
+    <string name="unit_oz">oz</string>
+    <string name="unit_floz">fl oz</string>
+    <string name="unit_ml">ml</string>
+    <string name="unit_cm">cm</string>
+    <string name="unit_kg">kg</string>
+    <string name="unit_lb">lb</string>
+    <string name="unit_ft">ft</string>
+    <string name="unit_in">in</string>
+    <string name="label_with_unit">%1$s (%2$s)</string>
+    <string name="kcal_value">%1$d kcal</string>
+    <string name="of_target">z %1$s %2$s</string>
+    <string name="of_target_kcal">z %1$d kcal</string>
+    <string name="meal_time_range">%1$02d:00 – %2$02d:00</string>
+
+    <!-- Days of Week -->
+    <string name="day_mon_short">Pn</string>
+    <string name="day_tue_short">Wt</string>
+    <string name="day_wed_short">Śr</string>
+    <string name="day_thu_short">Cz</string>
+    <string name="day_fri_short">Pt</string>
+    <string name="day_sat_short">So</string>
+    <string name="day_sun_short">Nd</string>
+
+    <!-- Diary & Overview Screen -->
+    <string name="greeting">Dzień dobry</string>
+    <string name="your_diary">Twój dziennik</string>
+    <string name="food_diary">Dziennik posiłków</string>
+    <string name="calories">Kalorie</string>
+    <string name="calories_remaining">Pozostało %1$d kcal</string>
+    <string name="macronutrients">Makroskładniki</string>
+    <string name="protein">Białko</string>
+    <string name="carbs">Węglowodany</string>
+    <string name="fat">Tłuszcze</string>
+    <string name="breakfast">Śniadanie</string>
+    <string name="lunch">Obiad</string>
+    <string name="dinner">Kolacja</string>
+    <string name="snacks">Przekąski</string>
+    <string name="empty_meal_log">Brak wpisów. Dodaj pierwszy posiłek.</string>
+    <string name="delete_food">Usuń produkt</string>
+
+    <!-- Food Library & Search -->
+    <string name="food_library_title">Baza produktów</string>
+    <string name="food_library_subtitle">Znajdź produkt lub dodaj nowy</string>
+    <string name="add_food">Dodaj produkt</string>
+    <string name="search_food">Szukaj produktu</string>
+    <string name="search_online">Szukaj w internecie</string>
+    <string name="searching_online">Wyszukiwanie w internecie…</string>
+    <string name="scan_barcode">Skanuj kod kreskowy</string>
+    <string name="scanned">Zeskanowane</string>
+    <string name="scanned_products">Zeskanowane produkty</string>
+    <string name="all_food">Wszystkie produkty</string>
+    <string name="no_products_yet">Brak produktów</string>
+    <string name="nothing_found_for">Brak wyników dla \"%1$s\"</string>
+
+    <!-- Food Details Screen -->
+    <string name="plain_food_details">Prosty · Szczegóły produktu</string>
+    <string name="portion_size">Wielkość porcji</string>
+    <string name="add_to_diary">Dodaj do dziennika</string>
+
+    <!-- Barcode Scanner Screen -->
+    <string name="scanner_title">Skaner kodów</string>
+    <string name="scanner_hint">Umieść kod kreskowy w ramce</string>
+    <string name="scanner_flash_on">Lampa włączona</string>
+    <string name="scanner_flash_off">Lampa wyłączona</string>
+    <string name="scanner_gallery">Galeria</string>
+    <string name="scanner_permission_title">Wymagany dostęp do aparatu</string>
+    <string name="scanner_permission_grant">Zezwól</string>
+
+    <!-- Hydration & Water Tracking -->
+    <string name="hydration_title">Nawodnienie</string>
+    <string name="hydration_subtitle">Śledź dzienne spożycie wody</string>
+    <string name="water_intake">Wypita woda</string>
+    <string name="water_remaining">Pozostało %1$s %2$s</string>
+    <string name="goal_reached">Dzienny cel osiągnięty!</string>
+    <string name="quick_add_water">Szybkie dodawanie</string>
+    <string name="add_amount">+%1$s %2$s</string>
+    <string name="custom_amount">Inna ilość</string>
+    <string name="custom_water_dialog_title">Dodaj własną ilość</string>
+    <string name="custom_water_input_label">Objętość (%1$s)</string>
+    <string name="today_summary">Podsumowanie dnia</string>
+    <string name="glasses_label">Szklanki (%1$s%2$s)</string>
+    <string name="weekly_avg_label">Średnia tygodniowa</string>
+    <string name="water_log_title">Dziennik wody</string>
+    <string name="water_entry_title">Woda</string>
+    <string name="empty_water_log">Brak wpisów. Wybierz jedną z opcji powyżej.</string>
+    <string name="delete_water_entry">Usuń wpis</string>
+    <string name="intakes_label">Porcje</string>
+    <string name="intakes_subtitle">łącznie dzisiaj</string>
+    <string name="volume_value">każda</string>
+    <string name="avg_intake_label">Średnia porcja</string>
+    <string name="avg_intake_subtitle">na jedno picie</string>
+
+    <!-- Water Reminders & Notifications -->
+    <string name="hydration_goals">Nawodnienie i przypomnienia</string>
+    <string name="hydration_goals_description">Ustaw dzienny cel i częstotliwość przypomnień</string>
+    <string name="daily_water_target">Dzienny cel wody</string>
+    <string name="water_reminders">Przypomnienia o wodzie</string>
+    <string name="water_reminders_subtitle">Delikatne powiadomienia o piciu wody</string>
+    <string name="reminder_frequency">Częstotliwość przypomnień</string>
+    <string name="water_interval_1h">Co godzinę</string>
+    <string name="water_interval_1_5h">Co 1,5 godziny</string>
+    <string name="water_interval_2h">Co 2 godziny</string>
+    <string name="water_interval_3h">Co 3 godziny</string>
+    <string name="water_channel_name">Przypomnienia o wodzie</string>
+    <string name="water_channel_desc">Regularne przypomnienia o piciu wody</string>
+    <string name="water_reminder_title">Czas napić się wody!</string>
+    <string name="water_reminder_text">Pij wodę, aby osiągnąć dzienny cel.</string>
+
+    <!-- Profile & Nutrition Goals -->
+    <string name="profile_title">Twój profil</string>
+    <string name="profile_subtitle">Ustaw swoje cele żywieniowe</string>
+    <string name="tab_body_profile">Ciało i cel</string>
+    <string name="tab_nutrition_goals">Dieta i woda</string>
+    <string name="personal_details">Dane osobowe</string>
+    <string name="height">Wzrost</string>
+    <string name="current_weight">Obecna waga</string>
+    <string name="target_weight">Docelowa waga</string>
+    <string name="age">Wiek</string>
+    <string name="activity_level">Poziom aktywności</string>
+    <string name="activity_sedentary">Siedzący</string>
+    <string name="activity_lightly_active">Lekka aktywność</string>
+    <string name="activity_moderately_active">Umiarkowana aktywność</string>
+    <string name="activity_very_active">Duża aktywność</string>
+    <string name="goal_type">Twój cel</string>
+    <string name="goal_lose_weight">Schudnąć</string>
+    <string name="goal_maintain_weight">Utrzymać wagę</string>
+    <string name="goal_gain_weight">Przybrać na wadze</string>
+    <string name="daily_nutrition_goals">Dzienne cele żywieniowe</string>
+    <string name="nutrition_goals_description">Ustaw dzienne cele kalorii i makroskładników</string>
+    <string name="daily_calories">Dzienne kalorie</string>
+    <string name="calories_target">Cel kaloryczny</string>
+    <string name="nutrition_goals_hint">Dzienne cele możesz zmienić w każdej chwili.</string>
+    <string name="save_profile">Zapisz profil</string>
+
+    <!-- Settings & Appearance -->
+    <string name="settings">Ustawienia</string>
+    <string name="appearance">Wygląd</string>
+    <string name="theme_mode">Motyw</string>
+    <string name="theme_system">Systemowy</string>
+    <string name="theme_light">Jasny</string>
+    <string name="theme_dark">Ciemny</string>
+    <string name="units">Jednostki</string>
+    <string name="units_metric_short">Metryczne (kg, cm, ml)</string>
+    <string name="units_imperial_short">Imperialne (lb, ft, fl oz)</string>
+    <string name="language">Język</string>
+    <string name="language_system">Domyślny systemu</string>
+
+    <!-- Errors & Empty States -->
+    <string name="error_no_internet">Brak połączenia z internetem. Sprawdź sieć</string>
+    <string name="error_server">Błąd serwera. Spróbuj później</string>
+    <string name="error_api_limit">Osiągnięto dzienny limit wyszukiwań. Spróbuj jutro</string>
+    <string name="error_product_not_found">Nie znaleziono szczegółów produktu</string>
+    <string name="product_not_found">Nie znaleziono produktu o kodzie %1$s</string>
+    <string name="error_storage_io">Nie udało się odczytać lub zapisać ustawień. Sprawdź wolne miejsce na urządzeniu.</string>
+    <string name="error_storage_corrupted">Plik ustawień jest uszkodzony. Przywrócono wartości domyślne.</string>
+    <string name="error_storage_type_mismatch">Błąd zgodności ustawień. Spróbuj ponownie zapisać dane.</string>
+    <string name="error_unknown">Coś poszło nie tak. Spróbuj ponownie</string>
+
+</resources>

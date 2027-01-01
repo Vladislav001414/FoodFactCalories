@@ -1,6 +1,5 @@
 package com.example.foodfactcalories.presentation.components
 
-import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -26,33 +25,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.example.foodfactcalories.R
-import com.example.foodfactcalories.domain.model.ActivityOption
-import com.example.foodfactcalories.domain.model.GoalOption
-import com.example.foodfactcalories.domain.model.WaterReminderInterval
-
-@StringRes
-fun ActivityOption.labelRes(): Int = when (this) {
-    ActivityOption.SEDENTARY -> R.string.activity_sedentary
-    ActivityOption.LIGHTLY_ACTIVE -> R.string.activity_lightly_active
-    ActivityOption.MODERATELY_ACTIVE -> R.string.activity_moderately_active
-    ActivityOption.VERY_ACTIVE -> R.string.activity_very_active
-}
-
-@StringRes
-fun GoalOption.labelRes(): Int = when (this) {
-    GoalOption.LOSE_WEIGHT -> R.string.goal_lose_weight
-    GoalOption.MAINTAIN_WEIGHT -> R.string.goal_maintain_weight
-    GoalOption.GAIN_WEIGHT -> R.string.goal_gain_weight
-}
-
-@StringRes
-fun WaterReminderInterval.labelRes(): Int = when (this) {
-    WaterReminderInterval.EVERY_1H -> R.string.interval_1h
-    WaterReminderInterval.EVERY_1_5H -> R.string.interval_1_5h
-    WaterReminderInterval.EVERY_2H -> R.string.interval_2h
-    WaterReminderInterval.EVERY_3H -> R.string.interval_3h
-}
 
 @Composable
 internal fun SectionCard(
@@ -145,7 +117,13 @@ internal fun ProfileField(
 ) {
     OutlinedTextField(
         value = value,
-        onValueChange = onValueChange,
+        onValueChange = { newValue ->
+            val normalized = newValue.replace(',', '.')
+
+            if (normalized.matches(Regex("^\\d*(\\.\\d?)?$"))) {
+                onValueChange(normalized)
+            }
+        },
         modifier = modifier,
         label = { Text(label, maxLines = 1) },
         singleLine = true,

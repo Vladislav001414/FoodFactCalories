@@ -42,16 +42,4 @@ fun ScannedFoodEntity.toFoodItem(): FoodItem{
     )
 }
 
-fun FoodItem.toScannedFood(barcode: String): ScannedFood{
-    return ScannedFood(
-        foodName = this.title,
-        weight = this.weight,
-        kcal = this.calories,
-        protein = this.protein,
-        fat = this.fat,
-        carbohydrates = this.carbs,
-        imageUrl = this.image,
-        barcode = barcode
-    )
-}
 

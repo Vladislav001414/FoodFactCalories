@@ -2,6 +2,7 @@ package com.example.foodfactcalories.data.local.datastore
 
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.doublePreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.intPreferencesKey
@@ -10,24 +11,23 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 import java.io.IOException
 
-// 1. Data-модель уровня хранилища (заменяет Domain-модель внутри data/local)
+
 data class NutrientTargetsPrefs(
     val kcal: Int?,
-    val protein: Int?,
-    val fat: Int?,
-    val carbohydrates: Int?
+    val protein: Double?,
+    val fat: Double?,
+    val carbohydrates: Double?
 )
 
-// 2. В конструктор передаем DataStore<Preferences>, а не Context!
 class NutrientsDataStore(
     private val dataStore: DataStore<Preferences>
 ) {
 
     private companion object {
         val KEY_KCAL = intPreferencesKey("target_kcal")
-        val KEY_PROTEIN = intPreferencesKey("target_protein")
-        val KEY_FAT = intPreferencesKey("target_fat")
-        val KEY_CARBS = intPreferencesKey("target_carbs")
+        val KEY_PROTEIN = doublePreferencesKey("target_protein")
+        val KEY_FAT = doublePreferencesKey("target_fat")
+        val KEY_CARBS = doublePreferencesKey("target_carbs")
     }
 
     val targetsFlow: Flow<NutrientTargetsPrefs> = dataStore.data
@@ -39,7 +39,6 @@ class NutrientsDataStore(
             }
         }
         .map { preferences ->
-            // 3. Никаких дефолтных значений (2000.0) здесь — отдаем как есть (может быть null)
             NutrientTargetsPrefs(
                 kcal = preferences[KEY_KCAL],
                 protein = preferences[KEY_PROTEIN],
@@ -50,7 +49,6 @@ class NutrientsDataStore(
 
     suspend fun saveTargets(prefs: NutrientTargetsPrefs) {
         dataStore.edit { preferences ->
-            // Сохраняем только не-null значения (или перезаписываем)
             prefs.kcal?.let { preferences[KEY_KCAL] = it }
             prefs.protein?.let { preferences[KEY_PROTEIN] = it }
             prefs.fat?.let { preferences[KEY_FAT] = it }

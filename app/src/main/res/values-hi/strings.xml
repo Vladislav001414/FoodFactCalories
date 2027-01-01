@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Navigation -->
+    <string name="tab_diary">डायरी</string>
+    <string name="tab_food">भोजन</string>
+    <string name="tab_statistics">आँकड़े</string>
+    <string name="tab_profile">प्रोफ़ाइल</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="add_action">जोड़ें</string>
+    <string name="add_plus">+ जोड़ें</string>
+    <string name="edit_action">बदलें</string>
+    <string name="cancel_action">रद्द करें</string>
+    <string name="action_retry">फिर कोशिश करें</string>
+    <string name="undo_last">पूर्ववत करें</string>
+    <string name="back">वापस</string>
+    <string name="select_day">दिन चुनें</string>
+    <string name="completed_label">पूरा हुआ</string>
+    <string name="select_date">तारीख चुनें</string>
+    <string name="choose_action">चुनें</string>
+
+    <!-- Accessibility (Content Descriptions) -->
+    <string name="cd_back">वापस</string>
+    <string name="cd_flash">फ़्लैश</string>
+    <string name="cd_gallery">गैलरी</string>
+
+    <!-- Units & Formatting -->
+    <string name="unit_kcal">kcal</string>
+    <string name="unit_g">ग्रा</string>
+    <string name="unit_oz">oz</string>
+    <string name="unit_floz">fl oz</string>
+    <string name="unit_ml">मिली</string>
+    <string name="unit_cm">सेमी</string>
+    <string name="unit_kg">किग्रा</string>
+    <string name="unit_lb">lb</string>
+    <string name="unit_ft">ft</string>
+    <string name="unit_in">in</string>
+    <string name="label_with_unit">%1$s (%2$s)</string>
+    <string name="kcal_value">%1$d kcal</string>
+    <string name="of_target">लक्ष्य %1$s %2$s</string>
+    <string name="of_target_kcal">लक्ष्य %1$d kcal</string>
+    <string name="meal_time_range">%1$02d:00 – %2$02d:00</string>
+
+    <!-- Days of Week -->
+    <string name="day_mon_short">सो</string>
+    <string name="day_tue_short">मं</string>
+    <string name="day_wed_short">बु</string>
+    <string name="day_thu_short">गु</string>
+    <string name="day_fri_short">शु</string>
+    <string name="day_sat_short">श</string>
+    <string name="day_sun_short">र</string>
+
+    <!-- Diary & Overview Screen -->
+    <string name="greeting">नमस्कार</string>
+    <string name="your_diary">आपकी डायरी</string>
+    <string name="food_diary">भोजन डायरी</string>
+    <string name="calories">कैलोरी</string>
+    <string name="calories_remaining">%1$d kcal बाकी</string>
+    <string name="macronutrients">मैक्रोन्यूट्रिएंट्स</string>
+    <string name="protein">प्रोटीन</string>
+    <string name="carbs">कार्ब्स</string>
+    <string name="fat">फ़ैट</string>
+    <string name="breakfast">नाश्ता</string>
+    <string name="lunch">दोपहर का खाना</string>
+    <string name="dinner">रात का खाना</string>
+    <string name="snacks">स्नैक्स</string>
+    <string name="empty_meal_log">अभी कुछ दर्ज नहीं है। अपना पहला भोजन जोड़ें।</string>
+    <string name="delete_food">भोजन हटाएँ</string>
+
+    <!-- Food Library & Search -->
+    <string name="food_library_title">भोजन सूची</string>
+    <string name="food_library_subtitle">उत्पाद खोजें या नया जोड़ें</string>
+    <string name="add_food">भोजन जोड़ें</string>
+    <string name="search_food">भोजन खोजें</string>
+    <string name="search_online">ऑनलाइन खोजें</string>
+    <string name="searching_online">ऑनलाइन खोज जारी है…</string>
+    <string name="scan_barcode">बारकोड स्कैन करें</string>
+    <string name="scanned">स्कैन किए गए</string>
+    <string name="scanned_products">स्कैन किए गए उत्पाद</string>
+    <string name="all_food">सभी भोजन</string>
+    <string name="no_products_yet">अभी कोई उत्पाद नहीं</string>
+    <string name="nothing_found_for">\"%1$s\" के लिए कुछ नहीं मिला</string>
+
+    <!-- Food Details Screen -->
+    <string name="plain_food_details">सादा · भोजन का विवरण</string>
+    <string name="portion_size">मात्रा</string>
+    <string name="add_to_diary">डायरी में जोड़ें</string>
+
+    <!-- Barcode Scanner Screen -->
+    <string name="scanner_title">बारकोड स्कैन करें</string>
+    <string name="scanner_hint">बारकोड को फ़्रेम के अंदर रखें</string>
+    <string name="scanner_flash_on">फ़्लैश चालू</string>
+    <string name="scanner_flash_off">फ़्लैश बंद</string>
+    <string name="scanner_gallery">गैलरी</string>
+    <string name="scanner_permission_title">कैमरा अनुमति ज़रूरी है</string>
+    <string name="scanner_permission_grant">अनुमति दें</string>
+
+    <!-- Hydration & Water Tracking -->
+    <string name="hydration_title">हाइड्रेशन</string>
+    <string name="hydration_subtitle">रोज़ पानी पीने का हिसाब रखें</string>
+    <string name="water_intake">पिया गया पानी</string>
+    <string name="water_remaining">%1$s %2$s बाकी</string>
+    <string name="goal_reached">आज का लक्ष्य पूरा!</string>
+    <string name="quick_add_water">झटपट जोड़ें</string>
+    <string name="add_amount">+%1$s %2$s</string>
+    <string name="custom_amount">अन्य</string>
+    <string name="custom_water_dialog_title">अपनी मात्रा जोड़ें</string>
+    <string name="custom_water_input_label">मात्रा (%1$s)</string>
+    <string name="today_summary">आज का सारांश</string>
+    <string name="glasses_label">गिलास (%1$s%2$s)</string>
+    <string name="weekly_avg_label">साप्ताहिक औसत</string>
+    <string name="water_log_title">पानी का रिकॉर्ड</string>
+    <string name="water_entry_title">पानी</string>
+    <string name="empty_water_log">अभी कुछ दर्ज नहीं है। शुरू करने के लिए ऊपर कोई मात्रा चुनें।</string>
+    <string name="delete_water_entry">प्रविष्टि हटाएँ</string>
+    <string name="intakes_label">कितनी बार</string>
+    <string name="intakes_subtitle">आज कुल</string>
+    <string name="volume_value">प्रत्येक</string>
+    <string name="avg_intake_label">औसत मात्रा</string>
+    <string name="avg_intake_subtitle">हर बार</string>
+
+    <!-- Water Reminders & Notifications -->
+    <string name="hydration_goals">पानी और रिमाइंडर</string>
+    <string name="hydration_goals_description">रोज़ का लक्ष्य और रिमाइंडर का अंतराल तय करें</string>
+    <string name="daily_water_target">पानी का दैनिक लक्ष्य</string>
+    <string name="water_reminders">पानी के रिमाइंडर</string>
+    <string name="water_reminders_subtitle">पानी पीने के लिए हल्की सूचनाएँ पाएँ</string>
+    <string name="reminder_frequency">रिमाइंडर का अंतराल</string>
+    <string name="water_interval_1h">हर 1 घंटे</string>
+    <string name="water_interval_1_5h">हर 1.5 घंटे</string>
+    <string name="water_interval_2h">हर 2 घंटे</string>
+    <string name="water_interval_3h">हर 3 घंटे</string>
+    <string name="water_channel_name">पानी के रिमाइंडर</string>
+    <string name="water_channel_desc">पानी पीने की याद दिलाने वाली नियमित सूचनाएँ</string>
+    <string name="water_reminder_title">पानी पीने का समय!</string>
+    <string name="water_reminder_text">आज का लक्ष्य पूरा करने के लिए पानी पिएँ।</string>
+
+    <!-- Profile & Nutrition Goals -->
+    <string name="profile_title">आपकी प्रोफ़ाइल</string>
+    <string name="profile_subtitle">अपने पोषण लक्ष्य तय करें</string>
+    <string name="tab_body_profile">शरीर और लक्ष्य</string>
+    <string name="tab_nutrition_goals">पोषण और पानी</string>
+    <string name="personal_details">व्यक्तिगत जानकारी</string>
+    <string name="height">लंबाई</string>
+    <string name="current_weight">मौजूदा वज़न</string>
+    <string name="target_weight">लक्षित वज़न</string>
+    <string name="age">उम्र</string>
+    <string name="activity_level">गतिविधि स्तर</string>
+    <string name="activity_sedentary">बैठे रहने वाला</string>
+    <string name="activity_lightly_active">हल्का सक्रिय</string>
+    <string name="activity_moderately_active">मध्यम सक्रिय</string>
+    <string name="activity_very_active">बहुत सक्रिय</string>
+    <string name="goal_type">आपका लक्ष्य</string>
+    <string name="goal_lose_weight">वज़न घटाना</string>
+    <string name="goal_maintain_weight">वज़न बनाए रखना</string>
+    <string name="goal_gain_weight">वज़न बढ़ाना</string>
+    <string name="daily_nutrition_goals">दैनिक पोषण लक्ष्य</string>
+    <string name="nutrition_goals_description">रोज़ की कैलोरी और मैक्रो लक्ष्य तय करें</string>
+    <string name="daily_calories">दैनिक कैलोरी</string>
+    <string name="calories_target">कैलोरी लक्ष्य</string>
+    <string name="nutrition_goals_hint">आप अपने लक्ष्य कभी भी बदल सकते हैं।</string>
+    <string name="save_profile">प्रोफ़ाइल सहेजें</string>
+
+    <!-- Settings & Appearance -->
+    <string name="settings">सेटिंग</string>
+    <string name="appearance">दिखावट</string>
+    <string name="theme_mode">थीम</string>
+    <string name="theme_system">सिस्टम</string>
+    <string name="theme_light">लाइट</string>
+    <string name="theme_dark">डार्क</string>
+    <string name="units">इकाइयाँ</string>
+    <string name="units_metric_short">मीट्रिक (किग्रा, सेमी, मिली)</string>
+    <string name="units_imperial_short">इंपीरियल (lb, ft, fl oz)</string>
+    <string name="language">भाषा</string>
+    <string name="language_system">सिस्टम डिफ़ॉल्ट</string>
+
+    <!-- Errors & Empty States -->
+    <string name="error_no_internet">इंटरनेट कनेक्शन नहीं है। अपना नेटवर्क जाँचें</string>
+    <string name="error_server">सर्वर में गड़बड़ी। बाद में कोशिश करें</string>
+    <string name="error_api_limit">आज की खोज सीमा पूरी हो गई। कल कोशिश करें</string>
+    <string name="error_product_not_found">उत्पाद का विवरण नहीं मिला</string>
+    <string name="product_not_found">बारकोड %1$s वाला उत्पाद नहीं मिला</string>
+    <string name="error_storage_io">सेटिंग पढ़ी या सहेजी नहीं जा सकी। डिवाइस में खाली जगह जाँचें।</string>
+    <string name="error_storage_corrupted">सेटिंग फ़ाइल खराब है। डिफ़ॉल्ट मान बहाल कर दिए गए हैं।</string>
+    <string name="error_storage_type_mismatch">सेटिंग संगतता त्रुटि। अपना डेटा दोबारा सहेजें।</string>
+    <string name="error_unknown">कुछ गलत हो गया। फिर कोशिश करें</string>
+
+</resources>

@@ -16,7 +16,7 @@ interface NutrientStatisticDao {
     suspend fun addNutrientStatistic(nutrientStatistic: NutrientStatisticEntity)
 
     @Query("UPDATE nutrientStatistic SET targetKcal = :targetKcal, targetProtein = :targetProtein, targetFat = :targetFat, targetCarbohydrates = :targetCarbohydrates WHERE date = :date")
-    suspend fun updateTargetNutrients(date: LocalDate, targetKcal: Int, targetProtein: Int, targetFat: Int, targetCarbohydrates: Int)
+    suspend fun updateTargetNutrients(date: LocalDate, targetKcal: Int, targetProtein: Double, targetFat: Double, targetCarbohydrates: Double)
 
 
     @Query("SELECT * FROM nutrientStatistic WHERE date = :date LIMIT 1")

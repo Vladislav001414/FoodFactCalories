@@ -6,9 +6,11 @@ import java.time.LocalDate
 
 interface WaterRepository {
 
-    suspend fun addNewWaterVolume(volume: Int, date: LocalDate)
+    suspend fun addNewWaterVolume(volume: Double, date: LocalDate)
 
     suspend fun deleteWater(id: Int)
+
+    suspend fun updateWater(id: Int, volume: Double)
 
     fun observeWaterItem(date: LocalDate): Flow<List<WaterItem>>
 }

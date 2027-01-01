@@ -42,6 +42,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -56,7 +57,6 @@ import com.google.mlkit.vision.common.InputImage
 @OptIn(ExperimentalPermissionsApi::class)
 @Composable
 fun BarcodeScannerScreen(
-    isLoading: Boolean,
     snackbarHostState: SnackbarHostState,
     onBarcodeScanned: (String) -> Unit,
     onBackClick: () -> Unit
@@ -66,7 +66,6 @@ fun BarcodeScannerScreen(
 
     var isFlashOn by remember { mutableStateOf(false) }
 
-    // Лаунчер для галереи
     val galleryLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.GetContent()
     ) { uri: Uri? ->
@@ -80,7 +79,7 @@ fun BarcodeScannerScreen(
                         }
                     }
             } catch (e: Exception) {
-                // Ошибка чтения файла
+
             }
         }
     }
@@ -96,16 +95,12 @@ fun BarcodeScannerScreen(
             .fillMaxSize()
             .background(Color.Black)
     ) {
-
         if (cameraPermissionState.status.isGranted) {
-
-            // 👉 ВОТ ТУТ МЫ ВЫЗЫВАЕМ НАШЕ ПРЕВЬЮ И ПЕРЕДАЕМ СОСТОЯНИЕ ВСПЫШКИ
             CameraPreview(
                 isFlashOn = isFlashOn,
                 onBarcodeScanned = onBarcodeScanned
             )
 
-            // Верхняя панель (Назад + Заголовок)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -123,13 +118,13 @@ fun BarcodeScannerScreen(
                 ) {
                     Icon(
                         painter = painterResource(id = R.drawable.round_arrow_back_ios_24),
-                        contentDescription = "Back",
+                        contentDescription = stringResource(R.string.cd_back),
                         tint = MaterialTheme.colorScheme.onSurface
                     )
                 }
 
                 Text(
-                    text = "Scan Barcode",
+                    text = stringResource(R.string.scanner_title),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                     color = Color.White
@@ -138,7 +133,6 @@ fun BarcodeScannerScreen(
                 Spacer(modifier = Modifier.size(44.dp))
             }
 
-            // Центральная рамка
             Box(
                 modifier = Modifier
                     .size(280.dp, 160.dp)
@@ -150,9 +144,8 @@ fun BarcodeScannerScreen(
                     )
             )
 
-            // Текст-подсказка
             Text(
-                text = "Align barcode inside the frame to scan",
+                text = stringResource(R.string.scanner_hint),
                 style = MaterialTheme.typography.bodyMedium,
                 color = Color.White.copy(alpha = 0.8f),
                 modifier = Modifier
@@ -161,7 +154,6 @@ fun BarcodeScannerScreen(
                 textAlign = TextAlign.Center
             )
 
-            // Нижняя панель с кнопками (Вспышка и Галерея)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -171,28 +163,41 @@ fun BarcodeScannerScreen(
                 horizontalArrangement = Arrangement.Center,
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // Кнопка Вспышки
                 FilledTonalButton(
                     onClick = { isFlashOn = !isFlashOn },
                     shape = RoundedCornerShape(16.dp),
                     colors = ButtonDefaults.filledTonalButtonColors(
-                        containerColor = if (isFlashOn) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surface.copy(alpha = 0.9f),
-                        contentColor = if (isFlashOn) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurface
+                        containerColor = if (isFlashOn) {
+                            MaterialTheme.colorScheme.primary
+                        } else {
+                            MaterialTheme.colorScheme.surface.copy(alpha = 0.9f)
+                        },
+                        contentColor = if (isFlashOn) {
+                            MaterialTheme.colorScheme.onPrimary
+                        } else {
+                            MaterialTheme.colorScheme.onSurface
+                        }
                     ),
                     contentPadding = PaddingValues(horizontal = 20.dp, vertical = 12.dp)
                 ) {
                     Icon(
-                        painter = painterResource( id = if(isFlashOn)R.drawable.round_flash_on_24 else R.drawable.round_flash_off_24),
-                        contentDescription = "Flash",
+                        painter = painterResource(
+                            id = if (isFlashOn) R.drawable.round_flash_on_24 else R.drawable.round_flash_off_24
+                        ),
+                        contentDescription = stringResource(R.string.cd_flash),
                         modifier = Modifier.size(20.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text(text = if (isFlashOn) "Flash On" else "Flash Off", fontWeight = FontWeight.SemiBold)
+                    Text(
+                        text = stringResource(
+                            if (isFlashOn) R.string.scanner_flash_on else R.string.scanner_flash_off
+                        ),
+                        fontWeight = FontWeight.SemiBold
+                    )
                 }
 
                 Spacer(modifier = Modifier.width(16.dp))
 
-                // Кнопка Галереи
                 FilledTonalButton(
                     onClick = { galleryLauncher.launch("image/*") },
                     shape = RoundedCornerShape(16.dp),
@@ -204,16 +209,17 @@ fun BarcodeScannerScreen(
                 ) {
                     Icon(
                         painter = painterResource(id = R.drawable.round_image_24),
-                        contentDescription = "Gallery",
+                        contentDescription = stringResource(R.string.cd_gallery),
                         modifier = Modifier.size(20.dp)
                     )
                     Spacer(modifier = Modifier.width(8.dp))
-                    Text(text = "Gallery", fontWeight = FontWeight.SemiBold)
+                    Text(
+                        text = stringResource(R.string.scanner_gallery),
+                        fontWeight = FontWeight.SemiBold
+                    )
                 }
             }
-
         } else {
-            // Ошибка / Запрос разрешений
             Column(
                 modifier = Modifier
                     .fillMaxSize()
@@ -222,7 +228,8 @@ fun BarcodeScannerScreen(
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 Text(
-                    text = "Camera Permission Required",
+                    text = stringResource(R.string.scanner_permission_title),
+
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                     color = Color.White
@@ -232,7 +239,7 @@ fun BarcodeScannerScreen(
                     onClick = { cameraPermissionState.launchPermissionRequest() },
                     shape = RoundedCornerShape(16.dp)
                 ) {
-                    Text(text = "Grant Permission")
+                    Text(text = stringResource(R.string.scanner_permission_grant))
                 }
             }
         }

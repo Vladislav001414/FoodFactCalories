@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Navigation -->
+    <string name="tab_diary">日记</string>
+    <string name="tab_food">食物</string>
+    <string name="tab_statistics">统计</string>
+    <string name="tab_profile">我的</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="add_action">添加</string>
+    <string name="add_plus">+ 添加</string>
+    <string name="edit_action">编辑</string>
+    <string name="cancel_action">取消</string>
+    <string name="action_retry">重试</string>
+    <string name="undo_last">撤销</string>
+    <string name="back">返回</string>
+    <string name="select_day">选择日期</string>
+    <string name="completed_label">已完成</string>
+    <string name="select_date">选择日期</string>
+    <string name="choose_action">选择</string>
+
+    <!-- Accessibility (Content Descriptions) -->
+    <string name="cd_back">返回</string>
+    <string name="cd_flash">闪光灯</string>
+    <string name="cd_gallery">相册</string>
+
+    <!-- Units & Formatting -->
+    <string name="unit_kcal">千卡</string>
+    <string name="unit_g">克</string>
+    <string name="unit_oz">盎司</string>
+    <string name="unit_floz">液量盎司</string>
+    <string name="unit_ml">毫升</string>
+    <string name="unit_cm">厘米</string>
+    <string name="unit_kg">千克</string>
+    <string name="unit_lb">磅</string>
+    <string name="unit_ft">英尺</string>
+    <string name="unit_in">英寸</string>
+    <string name="label_with_unit">%1$s（%2$s）</string>
+    <string name="kcal_value">%1$d 千卡</string>
+    <string name="of_target">目标 %1$s %2$s</string>
+    <string name="of_target_kcal">目标 %1$d 千卡</string>
+    <string name="meal_time_range">%1$02d:00 – %2$02d:00</string>
+
+    <!-- Days of Week -->
+    <string name="day_mon_short">一</string>
+    <string name="day_tue_short">二</string>
+    <string name="day_wed_short">三</string>
+    <string name="day_thu_short">四</string>
+    <string name="day_fri_short">五</string>
+    <string name="day_sat_short">六</string>
+    <string name="day_sun_short">日</string>
+
+    <!-- Diary & Overview Screen -->
+    <string name="greeting">下午好</string>
+    <string name="your_diary">你的日记</string>
+    <string name="food_diary">饮食日记</string>
+    <string name="calories">热量</string>
+    <string name="calories_remaining">还可摄入 %1$d 千卡</string>
+    <string name="macronutrients">宏量营养素</string>
+    <string name="protein">蛋白质</string>
+    <string name="carbs">碳水</string>
+    <string name="fat">脂肪</string>
+    <string name="breakfast">早餐</string>
+    <string name="lunch">午餐</string>
+    <string name="dinner">晚餐</string>
+    <string name="snacks">加餐</string>
+    <string name="empty_meal_log">还没有记录。添加第一餐吧。</string>
+    <string name="delete_food">删除食物</string>
+
+    <!-- Food Library & Search -->
+    <string name="food_library_title">食物库</string>
+    <string name="food_library_subtitle">查找食品或添加新食品</string>
+    <string name="add_food">添加食物</string>
+    <string name="search_food">搜索食物</string>
+    <string name="search_online">在线搜索</string>
+    <string name="searching_online">正在在线搜索…</string>
+    <string name="scan_barcode">扫描条形码</string>
+    <string name="scanned">已扫描</string>
+    <string name="scanned_products">扫描过的食品</string>
+    <string name="all_food">全部食物</string>
+    <string name="no_products_yet">还没有食品</string>
+    <string name="nothing_found_for">未找到与“%1$s”相关的内容</string>
+
+    <!-- Food Details Screen -->
+    <string name="plain_food_details">基础 · 食物详情</string>
+    <string name="portion_size">份量</string>
+    <string name="add_to_diary">添加到日记</string>
+
+    <!-- Barcode Scanner Screen -->
+    <string name="scanner_title">扫描条形码</string>
+    <string name="scanner_hint">将条形码对准框内</string>
+    <string name="scanner_flash_on">闪光灯开</string>
+    <string name="scanner_flash_off">闪光灯关</string>
+    <string name="scanner_gallery">相册</string>
+    <string name="scanner_permission_title">需要相机权限</string>
+    <string name="scanner_permission_grant">授予权限</string>
+
+    <!-- Hydration & Water Tracking -->
+    <string name="hydration_title">饮水</string>
+    <string name="hydration_subtitle">记录每天的饮水量</string>
+    <string name="water_intake">饮水量</string>
+    <string name="water_remaining">还差 %1$s %2$s</string>
+    <string name="goal_reached">今日目标已达成！</string>
+    <string name="quick_add_water">快速添加</string>
+    <string name="add_amount">+%1$s %2$s</string>
+    <string name="custom_amount">自定义</string>
+    <string name="custom_water_dialog_title">添加自定义水量</string>
+    <string name="custom_water_input_label">水量（%1$s）</string>
+    <string name="today_summary">今日总结</string>
+    <string name="glasses_label">杯数（%1$s%2$s）</string>
+    <string name="weekly_avg_label">周平均</string>
+    <string name="water_log_title">饮水记录</string>
+    <string name="water_entry_title">水</string>
+    <string name="empty_water_log">还没有记录。点击上方选项开始。</string>
+    <string name="delete_water_entry">删除记录</string>
+    <string name="intakes_label">次数</string>
+    <string name="intakes_subtitle">今日总计</string>
+    <string name="volume_value">每次</string>
+    <string name="avg_intake_label">平均饮水量</string>
+    <string name="avg_intake_subtitle">每次</string>
+
+    <!-- Water Reminders & Notifications -->
+    <string name="hydration_goals">饮水与提醒</string>
+    <string name="hydration_goals_description">设置每日饮水目标和提醒频率</string>
+    <string name="daily_water_target">每日饮水目标</string>
+    <string name="water_reminders">喝水提醒</string>
+    <string name="water_reminders_subtitle">接收温馨的喝水通知</string>
+    <string name="reminder_frequency">提醒频率</string>
+    <string name="water_interval_1h">每 1 小时</string>
+    <string name="water_interval_1_5h">每 1.5 小时</string>
+    <string name="water_interval_2h">每 2 小时</string>
+    <string name="water_interval_3h">每 3 小时</string>
+    <string name="water_channel_name">喝水提醒</string>
+    <string name="water_channel_desc">定时提醒你喝水</string>
+    <string name="water_reminder_title">该喝水啦！</string>
+    <string name="water_reminder_text">多喝水，完成今天的目标。</string>
+
+    <!-- Profile & Nutrition Goals -->
+    <string name="profile_title">个人资料</string>
+    <string name="profile_subtitle">设置你的营养目标</string>
+    <string name="tab_body_profile">身体与目标</string>
+    <string name="tab_nutrition_goals">营养与饮水</string>
+    <string name="personal_details">个人信息</string>
+    <string name="height">身高</string>
+    <string name="current_weight">当前体重</string>
+    <string name="target_weight">目标体重</string>
+    <string name="age">年龄</string>
+    <string name="activity_level">活动水平</string>
+    <string name="activity_sedentary">久坐</string>
+    <string name="activity_lightly_active">轻度活动</string>
+    <string name="activity_moderately_active">中度活动</string>
+    <string name="activity_very_active">高度活动</string>
+    <string name="goal_type">你的目标</string>
+    <string name="goal_lose_weight">减重</string>
+    <string name="goal_maintain_weight">保持体重</string>
+    <string name="goal_gain_weight">增重</string>
+    <string name="daily_nutrition_goals">每日营养目标</string>
+    <string name="nutrition_goals_description">设置每日热量和宏量营养素目标</string>
+    <string name="daily_calories">每日热量</string>
+    <string name="calories_target">热量目标</string>
+    <string name="nutrition_goals_hint">你可以随时调整每日目标。</string>
+    <string name="save_profile">保存资料</string>
+
+    <!-- Settings & Appearance -->
+    <string name="settings">设置</string>
+    <string name="appearance">外观</string>
+    <string name="theme_mode">主题</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="units">单位</string>
+    <string name="units_metric_short">公制（千克、厘米、毫升）</string>
+    <string name="units_imperial_short">英制（磅、英尺、液量盎司）</string>
+    <string name="language">语言</string>
+    <string name="language_system">系统默认</string>
+
+    <!-- Errors & Empty States -->
+    <string name="error_no_internet">没有网络连接。请检查网络</string>
+    <string name="error_server">服务器错误。请稍后再试</string>
+    <string name="error_api_limit">今日搜索次数已达上限。请明天再试</string>
+    <string name="error_product_not_found">未找到食品详情</string>
+    <string name="product_not_found">未找到条形码为 %1$s 的食品</string>
+    <string name="error_storage_io">无法读取或保存设置。请检查设备的可用存储空间。</string>
+    <string name="error_storage_corrupted">设置文件已损坏。数据已恢复为默认值。</string>
+    <string name="error_storage_type_mismatch">设置兼容性错误。请尝试重新保存数据。</string>
+    <string name="error_unknown">出了点问题。请重试</string>
+
+</resources>

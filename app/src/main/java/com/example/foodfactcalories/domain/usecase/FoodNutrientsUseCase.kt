@@ -1,6 +1,6 @@
 package com.example.foodfactcalories.domain.usecase
 
-import jakarta.inject.Inject
+import javax.inject.Inject
 import java.math.BigDecimal
 import java.math.RoundingMode
 import kotlin.Int

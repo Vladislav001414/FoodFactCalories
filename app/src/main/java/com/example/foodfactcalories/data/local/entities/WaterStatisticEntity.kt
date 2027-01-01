@@ -8,5 +8,5 @@ import java.time.LocalDate
 data class WaterStatisticEntity(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
     val date: LocalDate,
-    val targetWater: Int,
+    val targetWater: Double,
 )

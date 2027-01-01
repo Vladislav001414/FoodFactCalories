@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Navigation -->
+    <string name="tab_diary">Щоденник</string>
+    <string name="tab_food">Їжа</string>
+    <string name="tab_statistics">Статистика</string>
+    <string name="tab_profile">Профіль</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="add_action">Додати</string>
+    <string name="add_plus">+ Додати</string>
+    <string name="edit_action">Змінити</string>
+    <string name="cancel_action">Скасувати</string>
+    <string name="action_retry">Повторити</string>
+    <string name="undo_last">Відмінити</string>
+    <string name="back">Назад</string>
+    <string name="select_day">Вибрати день</string>
+    <string name="completed_label">Виконано</string>
+    <string name="select_date">Вибрати дату</string>
+    <string name="choose_action">Вибрати</string>
+
+    <!-- Accessibility (Content Descriptions) -->
+    <string name="cd_back">Назад</string>
+    <string name="cd_flash">Спалах</string>
+    <string name="cd_gallery">Галерея</string>
+
+    <!-- Units & Formatting -->
+    <string name="unit_kcal">ккал</string>
+    <string name="unit_g">г</string>
+    <string name="unit_oz">унц.</string>
+    <string name="unit_floz">рідк. унц.</string>
+    <string name="unit_ml">мл</string>
+    <string name="unit_cm">см</string>
+    <string name="unit_kg">кг</string>
+    <string name="unit_lb">фунт</string>
+    <string name="unit_ft">фут</string>
+    <string name="unit_in">дюйм</string>
+    <string name="label_with_unit">%1$s (%2$s)</string>
+    <string name="kcal_value">%1$d ккал</string>
+    <string name="of_target">із %1$s %2$s</string>
+    <string name="of_target_kcal">із %1$d ккал</string>
+    <string name="meal_time_range">%1$02d:00 – %2$02d:00</string>
+
+    <!-- Days of Week -->
+    <string name="day_mon_short">Пн</string>
+    <string name="day_tue_short">Вт</string>
+    <string name="day_wed_short">Ср</string>
+    <string name="day_thu_short">Чт</string>
+    <string name="day_fri_short">Пт</string>
+    <string name="day_sat_short">Сб</string>
+    <string name="day_sun_short">Нд</string>
+
+    <!-- Diary & Overview Screen -->
+    <string name="greeting">Добрий день</string>
+    <string name="your_diary">Ваш щоденник</string>
+    <string name="food_diary">Щоденник харчування</string>
+    <string name="calories">Калорії</string>
+    <string name="calories_remaining">Залишилося %1$d ккал</string>
+    <string name="macronutrients">Макронутрієнти</string>
+    <string name="protein">Білки</string>
+    <string name="carbs">Вуглеводи</string>
+    <string name="fat">Жири</string>
+    <string name="breakfast">Сніданок</string>
+    <string name="lunch">Обід</string>
+    <string name="dinner">Вечеря</string>
+    <string name="snacks">Перекуси</string>
+    <string name="empty_meal_log">Поки немає записів. Додайте перший прийом їжі.</string>
+    <string name="delete_food">Видалити продукт</string>
+
+    <!-- Food Library & Search -->
+    <string name="food_library_title">Каталог продуктів</string>
+    <string name="food_library_subtitle">Знайдіть продукт або додайте новий</string>
+    <string name="add_food">Додати продукт</string>
+    <string name="search_food">Пошук продуктів</string>
+    <string name="search_online">Шукати в інтернеті</string>
+    <string name="searching_online">Пошук в інтернеті…</string>
+    <string name="scan_barcode">Сканувати штрихкод</string>
+    <string name="scanned">Відскановані</string>
+    <string name="scanned_products">Відскановані продукти</string>
+    <string name="all_food">Усі продукти</string>
+    <string name="no_products_yet">Поки немає продуктів</string>
+    <string name="nothing_found_for">За запитом \"%1$s\" нічого не знайдено</string>
+
+    <!-- Food Details Screen -->
+    <string name="plain_food_details">Простий · Про продукт</string>
+    <string name="portion_size">Розмір порції</string>
+    <string name="add_to_diary">Додати в щоденник</string>
+
+    <!-- Barcode Scanner Screen -->
+    <string name="scanner_title">Сканер штрихкодів</string>
+    <string name="scanner_hint">Помістіть штрихкод у рамку</string>
+    <string name="scanner_flash_on">Спалах увімк.</string>
+    <string name="scanner_flash_off">Спалах вимк.</string>
+    <string name="scanner_gallery">Галерея</string>
+    <string name="scanner_permission_title">Потрібен доступ до камери</string>
+    <string name="scanner_permission_grant">Дозволити</string>
+
+    <!-- Hydration & Water Tracking -->
+    <string name="hydration_title">Вода</string>
+    <string name="hydration_subtitle">Стежте за споживанням води за день</string>
+    <string name="water_intake">Випито води</string>
+    <string name="water_remaining">Залишилося %1$s %2$s</string>
+    <string name="goal_reached">Денної цілі досягнуто!</string>
+    <string name="quick_add_water">Швидке додавання</string>
+    <string name="add_amount">+%1$s %2$s</string>
+    <string name="custom_amount">Інше</string>
+    <string name="custom_water_dialog_title">Свій об’єм</string>
+    <string name="custom_water_input_label">Об’єм (%1$s)</string>
+    <string name="today_summary">Підсумки дня</string>
+    <string name="glasses_label">Склянки (%1$s%2$s)</string>
+    <string name="weekly_avg_label">Середнє за тиждень</string>
+    <string name="water_log_title">Журнал води</string>
+    <string name="water_entry_title">Вода</string>
+    <string name="empty_water_log">Записів поки немає. Натисніть один із варіантів вище.</string>
+    <string name="delete_water_entry">Видалити запис</string>
+    <string name="intakes_label">Прийоми</string>
+    <string name="intakes_subtitle">усього за сьогодні</string>
+    <string name="volume_value">кожен</string>
+    <string name="avg_intake_label">Середня порція</string>
+    <string name="avg_intake_subtitle">за один раз</string>
+
+    <!-- Water Reminders & Notifications -->
+    <string name="hydration_goals">Вода та нагадування</string>
+    <string name="hydration_goals_description">Задайте денну норму води та частоту нагадувань</string>
+    <string name="daily_water_target">Денна норма води</string>
+    <string name="water_reminders">Нагадування про воду</string>
+    <string name="water_reminders_subtitle">М’які сповіщення, щоб не забувати пити</string>
+    <string name="reminder_frequency">Частота нагадувань</string>
+    <string name="water_interval_1h">Щогодини</string>
+    <string name="water_interval_1_5h">Кожні 1,5 години</string>
+    <string name="water_interval_2h">Кожні 2 години</string>
+    <string name="water_interval_3h">Кожні 3 години</string>
+    <string name="water_channel_name">Нагадування про воду</string>
+    <string name="water_channel_desc">Регулярні нагадування випити води</string>
+    <string name="water_reminder_title">Час випити води!</string>
+    <string name="water_reminder_text">Пийте воду, щоб виконати денну норму.</string>
+
+    <!-- Profile & Nutrition Goals -->
+    <string name="profile_title">Ваш профіль</string>
+    <string name="profile_subtitle">Налаштуйте цілі харчування</string>
+    <string name="tab_body_profile">Тіло та ціль</string>
+    <string name="tab_nutrition_goals">Харчування та вода</string>
+    <string name="personal_details">Особисті дані</string>
+    <string name="height">Зріст</string>
+    <string name="current_weight">Поточна вага</string>
+    <string name="target_weight">Бажана вага</string>
+    <string name="age">Вік</string>
+    <string name="activity_level">Рівень активності</string>
+    <string name="activity_sedentary">Сидячий</string>
+    <string name="activity_lightly_active">Легка активність</string>
+    <string name="activity_moderately_active">Помірна активність</string>
+    <string name="activity_very_active">Висока активність</string>
+    <string name="goal_type">Ваша ціль</string>
+    <string name="goal_lose_weight">Схуднути</string>
+    <string name="goal_maintain_weight">Зберегти вагу</string>
+    <string name="goal_gain_weight">Набрати вагу</string>
+    <string name="daily_nutrition_goals">Денні цілі харчування</string>
+    <string name="nutrition_goals_description">Задайте денні норми калорій і БЖВ</string>
+    <string name="daily_calories">Калорії на день</string>
+    <string name="calories_target">Ціль за калоріями</string>
+    <string name="nutrition_goals_hint">Денні цілі можна змінити будь-коли.</string>
+    <string name="save_profile">Зберегти профіль</string>
+
+    <!-- Settings & Appearance -->
+    <string name="settings">Налаштування</string>
+    <string name="appearance">Оформлення</string>
+    <string name="theme_mode">Тема</string>
+    <string name="theme_system">Системна</string>
+    <string name="theme_light">Світла</string>
+    <string name="theme_dark">Темна</string>
+    <string name="units">Одиниці вимірювання</string>
+    <string name="units_metric_short">Метричні (кг, см, мл)</string>
+    <string name="units_imperial_short">Імперські (фунт, фут, рідк. унц.)</string>
+    <string name="language">Мова</string>
+    <string name="language_system">Як у системі</string>
+
+    <!-- Errors & Empty States -->
+    <string name="error_no_internet">Немає з’єднання з інтернетом. Перевірте мережу</string>
+    <string name="error_server">Помилка сервера. Спробуйте пізніше</string>
+    <string name="error_api_limit">Денний ліміт пошуку вичерпано. Спробуйте завтра</string>
+    <string name="error_product_not_found">Інформацію про продукт не знайдено</string>
+    <string name="product_not_found">Продукт зі штрихкодом %1$s не знайдено</string>
+    <string name="error_storage_io">Не вдалося прочитати або зберегти налаштування. Перевірте вільне місце на пристрої.</string>
+    <string name="error_storage_corrupted">Файл налаштувань пошкоджено. Відновлено стандартні значення.</string>
+    <string name="error_storage_type_mismatch">Помилка сумісності налаштувань. Спробуйте зберегти дані ще раз.</string>
+    <string name="error_unknown">Щось пішло не так. Спробуйте ще раз</string>
+
+</resources>

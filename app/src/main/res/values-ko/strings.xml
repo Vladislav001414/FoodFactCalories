@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Navigation -->
+    <string name="tab_diary">일기</string>
+    <string name="tab_food">음식</string>
+    <string name="tab_statistics">통계</string>
+    <string name="tab_profile">프로필</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="add_action">추가</string>
+    <string name="add_plus">+ 추가</string>
+    <string name="edit_action">편집</string>
+    <string name="cancel_action">취소</string>
+    <string name="action_retry">다시 시도</string>
+    <string name="undo_last">실행 취소</string>
+    <string name="back">뒤로</string>
+    <string name="select_day">날짜 선택</string>
+    <string name="completed_label">완료</string>
+    <string name="select_date">날짜 선택</string>
+    <string name="choose_action">선택</string>
+
+    <!-- Accessibility (Content Descriptions) -->
+    <string name="cd_back">뒤로</string>
+    <string name="cd_flash">플래시</string>
+    <string name="cd_gallery">갤러리</string>
+
+    <!-- Units & Formatting -->
+    <string name="unit_kcal">kcal</string>
+    <string name="unit_g">g</string>
+    <string name="unit_oz">oz</string>
+    <string name="unit_floz">fl oz</string>
+    <string name="unit_ml">ml</string>
+    <string name="unit_cm">cm</string>
+    <string name="unit_kg">kg</string>
+    <string name="unit_lb">lb</string>
+    <string name="unit_ft">ft</string>
+    <string name="unit_in">in</string>
+    <string name="label_with_unit">%1$s(%2$s)</string>
+    <string name="kcal_value">%1$d kcal</string>
+    <string name="of_target">목표 %1$s %2$s</string>
+    <string name="of_target_kcal">목표 %1$d kcal</string>
+    <string name="meal_time_range">%1$02d:00 – %2$02d:00</string>
+
+    <!-- Days of Week -->
+    <string name="day_mon_short">월</string>
+    <string name="day_tue_short">화</string>
+    <string name="day_wed_short">수</string>
+    <string name="day_thu_short">목</string>
+    <string name="day_fri_short">금</string>
+    <string name="day_sat_short">토</string>
+    <string name="day_sun_short">일</string>
+
+    <!-- Diary & Overview Screen -->
+    <string name="greeting">좋은 오후예요</string>
+    <string name="your_diary">나의 일기</string>
+    <string name="food_diary">식사 일기</string>
+    <string name="calories">칼로리</string>
+    <string name="calories_remaining">%1$d kcal 남음</string>
+    <string name="macronutrients">주요 영양소</string>
+    <string name="protein">단백질</string>
+    <string name="carbs">탄수화물</string>
+    <string name="fat">지방</string>
+    <string name="breakfast">아침</string>
+    <string name="lunch">점심</string>
+    <string name="dinner">저녁</string>
+    <string name="snacks">간식</string>
+    <string name="empty_meal_log">아직 기록이 없어요. 첫 식사를 추가해 보세요.</string>
+    <string name="delete_food">음식 삭제</string>
+
+    <!-- Food Library & Search -->
+    <string name="food_library_title">음식 라이브러리</string>
+    <string name="food_library_subtitle">제품을 찾거나 새로 추가하세요</string>
+    <string name="add_food">음식 추가</string>
+    <string name="search_food">음식 검색</string>
+    <string name="search_online">온라인 검색</string>
+    <string name="searching_online">온라인에서 검색 중…</string>
+    <string name="scan_barcode">바코드 스캔</string>
+    <string name="scanned">스캔함</string>
+    <string name="scanned_products">스캔한 제품</string>
+    <string name="all_food">전체 음식</string>
+    <string name="no_products_yet">아직 제품이 없어요</string>
+    <string name="nothing_found_for">\"%1$s\" 검색 결과가 없어요</string>
+
+    <!-- Food Details Screen -->
+    <string name="plain_food_details">기본 · 음식 정보</string>
+    <string name="portion_size">섭취량</string>
+    <string name="add_to_diary">일기에 추가</string>
+
+    <!-- Barcode Scanner Screen -->
+    <string name="scanner_title">바코드 스캔</string>
+    <string name="scanner_hint">바코드를 프레임 안에 맞추세요</string>
+    <string name="scanner_flash_on">플래시 켜짐</string>
+    <string name="scanner_flash_off">플래시 꺼짐</string>
+    <string name="scanner_gallery">갤러리</string>
+    <string name="scanner_permission_title">카메라 권한 필요</string>
+    <string name="scanner_permission_grant">권한 허용</string>
+
+    <!-- Hydration & Water Tracking -->
+    <string name="hydration_title">수분 섭취</string>
+    <string name="hydration_subtitle">하루 물 섭취량을 기록하세요</string>
+    <string name="water_intake">마신 물</string>
+    <string name="water_remaining">%1$s %2$s 남음</string>
+    <string name="goal_reached">오늘 목표 달성!</string>
+    <string name="quick_add_water">빠른 추가</string>
+    <string name="add_amount">+%1$s %2$s</string>
+    <string name="custom_amount">직접 입력</string>
+    <string name="custom_water_dialog_title">원하는 양 추가</string>
+    <string name="custom_water_input_label">용량(%1$s)</string>
+    <string name="today_summary">오늘 요약</string>
+    <string name="glasses_label">잔(%1$s%2$s)</string>
+    <string name="weekly_avg_label">주간 평균</string>
+    <string name="water_log_title">물 기록</string>
+    <string name="water_entry_title">물</string>
+    <string name="empty_water_log">아직 기록이 없어요. 위의 항목을 눌러 시작하세요.</string>
+    <string name="delete_water_entry">기록 삭제</string>
+    <string name="intakes_label">횟수</string>
+    <string name="intakes_subtitle">오늘 합계</string>
+    <string name="volume_value">각</string>
+    <string name="avg_intake_label">평균 섭취량</string>
+    <string name="avg_intake_subtitle">1회당</string>
+
+    <!-- Water Reminders & Notifications -->
+    <string name="hydration_goals">수분 섭취 및 알림</string>
+    <string name="hydration_goals_description">하루 물 목표와 알림 주기를 설정하세요</string>
+    <string name="daily_water_target">하루 물 목표</string>
+    <string name="water_reminders">물 마시기 알림</string>
+    <string name="water_reminders_subtitle">물 마실 시간을 부드럽게 알려드려요</string>
+    <string name="reminder_frequency">알림 주기</string>
+    <string name="water_interval_1h">1시간마다</string>
+    <string name="water_interval_1_5h">1시간 30분마다</string>
+    <string name="water_interval_2h">2시간마다</string>
+    <string name="water_interval_3h">3시간마다</string>
+    <string name="water_channel_name">물 마시기 알림</string>
+    <string name="water_channel_desc">물 마시기를 주기적으로 알려주는 알림</string>
+    <string name="water_reminder_title">물 마실 시간이에요!</string>
+    <string name="water_reminder_text">오늘 목표를 위해 수분을 보충하세요.</string>
+
+    <!-- Profile & Nutrition Goals -->
+    <string name="profile_title">내 프로필</string>
+    <string name="profile_subtitle">영양 목표를 설정하세요</string>
+    <string name="tab_body_profile">신체 및 목표</string>
+    <string name="tab_nutrition_goals">영양 및 수분</string>
+    <string name="personal_details">개인 정보</string>
+    <string name="height">키</string>
+    <string name="current_weight">현재 체중</string>
+    <string name="target_weight">목표 체중</string>
+    <string name="age">나이</string>
+    <string name="activity_level">활동 수준</string>
+    <string name="activity_sedentary">좌식 생활</string>
+    <string name="activity_lightly_active">가벼운 활동</string>
+    <string name="activity_moderately_active">보통 활동</string>
+    <string name="activity_very_active">많은 활동</string>
+    <string name="goal_type">나의 목표</string>
+    <string name="goal_lose_weight">체중 감량</string>
+    <string name="goal_maintain_weight">체중 유지</string>
+    <string name="goal_gain_weight">체중 증가</string>
+    <string name="daily_nutrition_goals">일일 영양 목표</string>
+    <string name="nutrition_goals_description">하루 칼로리와 영양소 목표를 설정하세요</string>
+    <string name="daily_calories">일일 칼로리</string>
+    <string name="calories_target">칼로리 목표</string>
+    <string name="nutrition_goals_hint">목표는 언제든지 바꿀 수 있어요.</string>
+    <string name="save_profile">프로필 저장</string>
+
+    <!-- Settings & Appearance -->
+    <string name="settings">설정</string>
+    <string name="appearance">화면</string>
+    <string name="theme_mode">테마</string>
+    <string name="theme_system">시스템</string>
+    <string name="theme_light">라이트</string>
+    <string name="theme_dark">다크</string>
+    <string name="units">단위</string>
+    <string name="units_metric_short">미터법(kg, cm, ml)</string>
+    <string name="units_imperial_short">야드파운드법(lb, ft, fl oz)</string>
+    <string name="language">언어</string>
+    <string name="language_system">시스템 기본값</string>
+
+    <!-- Errors & Empty States -->
+    <string name="error_no_internet">인터넷에 연결되어 있지 않아요. 네트워크를 확인하세요</string>
+    <string name="error_server">서버 오류입니다. 나중에 다시 시도하세요</string>
+    <string name="error_api_limit">일일 검색 한도에 도달했어요. 내일 다시 시도하세요</string>
+    <string name="error_product_not_found">제품 정보를 찾을 수 없어요</string>
+    <string name="product_not_found">바코드 %1$s 제품을 찾을 수 없어요</string>
+    <string name="error_storage_io">설정을 읽거나 저장하지 못했어요. 기기의 저장 공간을 확인하세요.</string>
+    <string name="error_storage_corrupted">설정 파일이 손상되어 기본값으로 초기화했어요.</string>
+    <string name="error_storage_type_mismatch">설정 호환성 오류입니다. 데이터를 다시 저장해 보세요.</string>
+    <string name="error_unknown">문제가 발생했어요. 다시 시도하세요</string>
+
+</resources>

@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Navigation -->
+    <string name="tab_diary">اليوميات</string>
+    <string name="tab_food">الطعام</string>
+    <string name="tab_statistics">الإحصائيات</string>
+    <string name="tab_profile">الملف الشخصي</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="add_action">إضافة</string>
+    <string name="add_plus">+ إضافة</string>
+    <string name="edit_action">تعديل</string>
+    <string name="cancel_action">إلغاء</string>
+    <string name="action_retry">إعادة المحاولة</string>
+    <string name="undo_last">تراجع</string>
+    <string name="back">رجوع</string>
+    <string name="select_day">اختر اليوم</string>
+    <string name="completed_label">مكتمل</string>
+    <string name="select_date">اختر التاريخ</string>
+    <string name="choose_action">اختيار</string>
+
+    <!-- Accessibility (Content Descriptions) -->
+    <string name="cd_back">رجوع</string>
+    <string name="cd_flash">الفلاش</string>
+    <string name="cd_gallery">المعرض</string>
+
+    <!-- Units & Formatting -->
+    <string name="unit_kcal">سعرة</string>
+    <string name="unit_g">غ</string>
+    <string name="unit_oz">أونصة</string>
+    <string name="unit_floz">أونصة سائلة</string>
+    <string name="unit_ml">مل</string>
+    <string name="unit_cm">سم</string>
+    <string name="unit_kg">كغ</string>
+    <string name="unit_lb">رطل</string>
+    <string name="unit_ft">قدم</string>
+    <string name="unit_in">بوصة</string>
+    <string name="label_with_unit">%1$s (%2$s)</string>
+    <string name="kcal_value">%1$d سعرة</string>
+    <string name="of_target">من %1$s %2$s</string>
+    <string name="of_target_kcal">من %1$d سعرة</string>
+    <string name="meal_time_range">%1$02d:00 – %2$02d:00</string>
+
+    <!-- Days of Week -->
+    <string name="day_mon_short">ن</string>
+    <string name="day_tue_short">ث</string>
+    <string name="day_wed_short">ر</string>
+    <string name="day_thu_short">خ</string>
+    <string name="day_fri_short">ج</string>
+    <string name="day_sat_short">س</string>
+    <string name="day_sun_short">ح</string>
+
+    <!-- Diary & Overview Screen -->
+    <string name="greeting">مساء الخير</string>
+    <string name="your_diary">يومياتك</string>
+    <string name="food_diary">يوميات الطعام</string>
+    <string name="calories">السعرات</string>
+    <string name="calories_remaining">المتبقي %1$d سعرة</string>
+    <string name="macronutrients">المغذيات الكبرى</string>
+    <string name="protein">البروتين</string>
+    <string name="carbs">الكربوهيدرات</string>
+    <string name="fat">الدهون</string>
+    <string name="breakfast">الفطور</string>
+    <string name="lunch">الغداء</string>
+    <string name="dinner">العشاء</string>
+    <string name="snacks">الوجبات الخفيفة</string>
+    <string name="empty_meal_log">لا توجد سجلات بعد. أضف وجبتك الأولى.</string>
+    <string name="delete_food">حذف الطعام</string>
+
+    <!-- Food Library & Search -->
+    <string name="food_library_title">مكتبة الأطعمة</string>
+    <string name="food_library_subtitle">ابحث عن منتج أو أضف جديدًا</string>
+    <string name="add_food">إضافة طعام</string>
+    <string name="search_food">ابحث عن طعام</string>
+    <string name="search_online">البحث على الإنترنت</string>
+    <string name="searching_online">جارٍ البحث على الإنترنت…</string>
+    <string name="scan_barcode">مسح الباركود</string>
+    <string name="scanned">الممسوحة</string>
+    <string name="scanned_products">المنتجات الممسوحة</string>
+    <string name="all_food">كل الأطعمة</string>
+    <string name="no_products_yet">لا توجد منتجات بعد</string>
+    <string name="nothing_found_for">لا توجد نتائج لـ \"%1$s\"</string>
+
+    <!-- Food Details Screen -->
+    <string name="plain_food_details">أساسي · تفاصيل الطعام</string>
+    <string name="portion_size">حجم الحصة</string>
+    <string name="add_to_diary">أضف إلى اليوميات</string>
+
+    <!-- Barcode Scanner Screen -->
+    <string name="scanner_title">مسح الباركود</string>
+    <string name="scanner_hint">ضع الباركود داخل الإطار</string>
+    <string name="scanner_flash_on">الفلاش مفعّل</string>
+    <string name="scanner_flash_off">الفلاش متوقف</string>
+    <string name="scanner_gallery">المعرض</string>
+    <string name="scanner_permission_title">مطلوب إذن الكاميرا</string>
+    <string name="scanner_permission_grant">منح الإذن</string>
+
+    <!-- Hydration & Water Tracking -->
+    <string name="hydration_title">الترطيب</string>
+    <string name="hydration_subtitle">تابع شربك اليومي للماء</string>
+    <string name="water_intake">الماء المستهلك</string>
+    <string name="water_remaining">المتبقي %1$s %2$s</string>
+    <string name="goal_reached">حققت هدفك اليومي!</string>
+    <string name="quick_add_water">إضافة سريعة</string>
+    <string name="add_amount">+%1$s %2$s</string>
+    <string name="custom_amount">مخصص</string>
+    <string name="custom_water_dialog_title">إضافة كمية مخصصة</string>
+    <string name="custom_water_input_label">الحجم (%1$s)</string>
+    <string name="today_summary">ملخص اليوم</string>
+    <string name="glasses_label">الأكواب (%1$s%2$s)</string>
+    <string name="weekly_avg_label">المتوسط الأسبوعي</string>
+    <string name="water_log_title">سجل الماء</string>
+    <string name="water_entry_title">ماء</string>
+    <string name="empty_water_log">لا يوجد ماء مسجل بعد. اضغط على إحدى الكميات أعلاه.</string>
+    <string name="delete_water_entry">حذف السجل</string>
+    <string name="intakes_label">مرات الشرب</string>
+    <string name="intakes_subtitle">إجمالي اليوم</string>
+    <string name="volume_value">لكل منها</string>
+    <string name="avg_intake_label">متوسط الكمية</string>
+    <string name="avg_intake_subtitle">لكل مرة</string>
+
+    <!-- Water Reminders & Notifications -->
+    <string name="hydration_goals">الترطيب والتذكيرات</string>
+    <string name="hydration_goals_description">حدد هدف الماء اليومي وتكرار التذكير</string>
+    <string name="daily_water_target">هدف الماء اليومي</string>
+    <string name="water_reminders">تذكيرات الماء</string>
+    <string name="water_reminders_subtitle">احصل على إشعارات لطيفة لشرب الماء</string>
+    <string name="reminder_frequency">تكرار التذكير</string>
+    <string name="water_interval_1h">كل ساعة</string>
+    <string name="water_interval_1_5h">كل ساعة ونصف</string>
+    <string name="water_interval_2h">كل ساعتين</string>
+    <string name="water_interval_3h">كل 3 ساعات</string>
+    <string name="water_channel_name">تذكيرات الماء</string>
+    <string name="water_channel_desc">إشعارات دورية تذكرك بشرب الماء</string>
+    <string name="water_reminder_title">حان وقت شرب الماء!</string>
+    <string name="water_reminder_text">اشرب الماء لتحقق هدفك اليومي.</string>
+
+    <!-- Profile & Nutrition Goals -->
+    <string name="profile_title">ملفك الشخصي</string>
+    <string name="profile_subtitle">حدد أهدافك الغذائية</string>
+    <string name="tab_body_profile">الجسم والهدف</string>
+    <string name="tab_nutrition_goals">التغذية والماء</string>
+    <string name="personal_details">البيانات الشخصية</string>
+    <string name="height">الطول</string>
+    <string name="current_weight">الوزن الحالي</string>
+    <string name="target_weight">الوزن المستهدف</string>
+    <string name="age">العمر</string>
+    <string name="activity_level">مستوى النشاط</string>
+    <string name="activity_sedentary">قليل الحركة</string>
+    <string name="activity_lightly_active">نشاط خفيف</string>
+    <string name="activity_moderately_active">نشاط متوسط</string>
+    <string name="activity_very_active">نشاط عالٍ</string>
+    <string name="goal_type">هدفك</string>
+    <string name="goal_lose_weight">إنقاص الوزن</string>
+    <string name="goal_maintain_weight">الحفاظ على الوزن</string>
+    <string name="goal_gain_weight">زيادة الوزن</string>
+    <string name="daily_nutrition_goals">الأهداف الغذائية اليومية</string>
+    <string name="nutrition_goals_description">حدد أهدافك من السعرات والمغذيات</string>
+    <string name="daily_calories">السعرات اليومية</string>
+    <string name="calories_target">هدف السعرات</string>
+    <string name="nutrition_goals_hint">يمكنك تعديل أهدافك اليومية في أي وقت.</string>
+    <string name="save_profile">حفظ الملف</string>
+
+    <!-- Settings & Appearance -->
+    <string name="settings">الإعدادات</string>
+    <string name="appearance">المظهر</string>
+    <string name="theme_mode">السمة</string>
+    <string name="theme_system">النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
+    <string name="units">الوحدات</string>
+    <string name="units_metric_short">متري (كغ، سم، مل)</string>
+    <string name="units_imperial_short">إمبراطوري (رطل، قدم، أونصة سائلة)</string>
+    <string name="language">اللغة</string>
+    <string name="language_system">لغة النظام</string>
+
+    <!-- Errors & Empty States -->
+    <string name="error_no_internet">لا يوجد اتصال بالإنترنت. تحقق من الشبكة</string>
+    <string name="error_server">خطأ في الخادم. حاول لاحقًا</string>
+    <string name="error_api_limit">بلغت حد البحث اليومي. حاول غدًا</string>
+    <string name="error_product_not_found">لم يتم العثور على تفاصيل المنتج</string>
+    <string name="product_not_found">لم يتم العثور على منتج بالباركود %1$s</string>
+    <string name="error_storage_io">تعذّرت قراءة الإعدادات أو حفظها. تحقق من مساحة التخزين المتاحة.</string>
+    <string name="error_storage_corrupted">ملف الإعدادات تالف. تمت استعادة القيم الافتراضية.</string>
+    <string name="error_storage_type_mismatch">خطأ في توافق الإعدادات. حاول حفظ بياناتك مرة أخرى.</string>
+    <string name="error_unknown">حدث خطأ ما. حاول مرة أخرى</string>
+
+</resources>

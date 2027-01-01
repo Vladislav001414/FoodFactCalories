@@ -1,7 +1,9 @@
 package com.example.foodfactcalories.di
 
 import com.example.foodfactcalories.BuildConfig
+import com.example.foodfactcalories.data.local.dao.CachedProductDao
 import com.example.foodfactcalories.data.local.dao.ScannedFoodDao
+import com.example.foodfactcalories.data.local.datastore.SettingsDataStore
 import com.example.foodfactcalories.data.remote.OpenFoodFactsApi
 import com.example.foodfactcalories.data.remote.SpoonacularApi
 import com.example.foodfactcalories.data.repository.BarcodeRepositoryImpl
@@ -20,7 +22,7 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 
 @Module
-@InstallIn(SingletonComponent::class) // Модуль будет жить всё время, пока открыто приложение
+@InstallIn(SingletonComponent::class)
 object NetworkModule {
 
 
@@ -39,7 +41,6 @@ object NetworkModule {
                 val originalRequest = chain.request()
                 val originalUrl = originalRequest.url
 
-                // Автоматически прикрепляем ваш API-ключ из local.properties к КАЖДОМУ запросу в приложении
                 val urlWithKey = originalUrl.newBuilder()
                     .addQueryParameter("apiKey", BuildConfig.SPOONACULAR_API_KEY)
                     .build()
@@ -64,10 +65,9 @@ object NetworkModule {
     @Singleton
     fun provideSpoonacularApi(@Named("SpoonacularApi") okHttpClient: OkHttpClient, converterFactory: Converter.Factory): SpoonacularApi {
         return Retrofit.Builder()
-            // Вот здесь задается ГЛАВНЫЙ базовый URL сервера!
+
             .baseUrl("https://api.spoonacular.com/")
             .client(okHttpClient)
-            // Конвертер Gson автоматически берет текст JSON и превращает в ваши DTO-классы
             .addConverterFactory(converterFactory)
             .build()
             .create(SpoonacularApi::class.java)
@@ -86,13 +86,13 @@ object NetworkModule {
 
     @Provides
     @Singleton
-    fun provideFoodRepository(api: SpoonacularApi): FoodRepository {
-        return FoodRepositoryImpl(api)
+    fun provideFoodRepository(api: SpoonacularApi, cachedProductDao: CachedProductDao, settingsDataStore: SettingsDataStore): FoodRepository {
+        return FoodRepositoryImpl(api, cachedProductDao, settingsDataStore)
     }
 
     @Provides
     @Singleton
-    fun provideBarcodeRepository(barcodeApi: OpenFoodFactsApi, scannedFoodDao: ScannedFoodDao): BarcodeRepository {
-        return BarcodeRepositoryImpl(barcodeApi, scannedFoodDao)
+    fun provideBarcodeRepository(barcodeApi: OpenFoodFactsApi, scannedFoodDao: ScannedFoodDao, settingsDataStore: SettingsDataStore): BarcodeRepository {
+        return BarcodeRepositoryImpl(barcodeApi, scannedFoodDao, settingsDataStore)
     }
 }

@@ -1,5 +1,6 @@
 package com.example.foodfactcalories.presentation.diary
 
+import android.util.Log
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -25,12 +26,13 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -47,10 +49,14 @@ import com.example.foodfactcalories.domain.model.DiaryMainFoodItem
 import com.example.foodfactcalories.domain.model.MealType
 import com.example.foodfactcalories.domain.model.MealTypeStatistic
 import com.example.foodfactcalories.domain.model.NutrientStatistic
+import com.example.foodfactcalories.domain.model.UnitSystem
+import com.example.foodfactcalories.presentation.components.DatePickerButton
 import com.example.foodfactcalories.presentation.components.DayChip
 import com.example.foodfactcalories.presentation.components.ScreenColumn
 import com.example.foodfactcalories.presentation.components.SectionTitle
 import com.example.foodfactcalories.presentation.components.recentDays
+import com.example.foodfactcalories.presentation.util.gramsOzResId
+import com.example.foodfactcalories.presentation.util.gramsToOz
 import com.example.foodfactcalories.ui.theme.CarbsColor
 import com.example.foodfactcalories.ui.theme.FatColor
 import com.example.foodfactcalories.ui.theme.ProteinColor
@@ -61,17 +67,19 @@ fun DiaryScreen(
     foodsList: List<DiaryMainFoodItem>,
     nutrientStatistic: NutrientStatistic,
     mealTypeStatistic: MealTypeStatistic,
+    calendarDate: LocalDate,
     onAddFood: (mealType: MealType?, date: LocalDate) -> Unit,
     onEditFood: (id: Int?) -> Unit,
     onDeleteFood: (id: Int) -> Unit,
-    onDateSelected: (date: LocalDate) -> Unit
+    onDateSelected: (date: LocalDate) -> Unit,
+    onCalendarDateSelected: (date: LocalDate) -> Unit
 ) {
-    val days = remember { recentDays() } // recentDays(8), если нужно 3.12..10.12
+
+    val days = remember(calendarDate) { recentDays(selectedDate = calendarDate) }
 
     ScreenColumn {
         Spacer(Modifier.height(20.dp))
 
-        // Закреплённая шапка
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
@@ -83,27 +91,18 @@ fun DiaryScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Text(
-                    text = "Your diary",
+                    text = stringResource(R.string.your_diary),
                     style = MaterialTheme.typography.headlineMedium,
                     fontWeight = FontWeight.Bold
                 )
             }
-            Surface(
-                shape = CircleShape,
-                color = MaterialTheme.colorScheme.primaryContainer
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.round_calendar_month_24),
-                    contentDescription = null,
-                    modifier = Modifier.padding(12.dp),
-                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                )
-            }
+            DatePickerButton(nutrientStatistic.date, onDateSelected = { date ->
+                onCalendarDateSelected(date)
+            })
         }
 
         Spacer(Modifier.height(18.dp))
 
-        // Закреплённый ряд дат
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -111,7 +110,8 @@ fun DiaryScreen(
             days.forEach { day ->
                 key(day.date) {
                     DayChip(
-                        label = day.label,
+                        dayName = stringResource(day.shortResId),
+                        dayNumber = day.currentDay,
                         selected = day.date == nutrientStatistic.date,
                         onClick = { onDateSelected(day.date) },
                         modifier = Modifier.weight(1f),
@@ -122,7 +122,6 @@ fun DiaryScreen(
 
         Spacer(Modifier.height(14.dp))
 
-        // Всё остальное листается единым списком
         LazyColumn(
             modifier = Modifier
                 .fillMaxWidth()
@@ -145,15 +144,19 @@ fun DiaryScreen(
                 Spacer(Modifier.height(4.dp))
                 SectionTitle(
                     title = stringResource(R.string.food_diary),
-                    trailing = "＋ Add",
+                    trailing = stringResource(R.string.add_plus),
                     onTrailing = { onAddFood(null, nutrientStatistic.date) }
                 )
             }
 
             item(key = "meal_breakfast") {
                 MealCard(
-                    title = stringResource(R.string.breakfast),
-                    time = "8:30 AM",
+                    title = stringResource(MealType.BREAKFAST.titleRes),
+                    time = stringResource(
+                        R.string.meal_time_range,
+                        MealType.BREAKFAST.startHour,
+                        MealType.BREAKFAST.endHour
+                    ),
                     total = mealTypeStatistic.breakfastKcal,
                     foods = foodsList.filter{ it.mealType == MealType.BREAKFAST},
                     onAdd = { onAddFood(MealType.BREAKFAST, nutrientStatistic.date) },
@@ -164,8 +167,12 @@ fun DiaryScreen(
 
             item(key = "meal_lunch") {
                 MealCard(
-                    title = stringResource(R.string.lunch),
-                    time = "12:45 PM",
+                    title = stringResource(MealType.LUNCH.titleRes),
+                    time = stringResource(
+                        R.string.meal_time_range,
+                        MealType.LUNCH.startHour,
+                        MealType.LUNCH.endHour
+                    ),
                     total = mealTypeStatistic.lunchKcal,
                     foods = foodsList.filter { it.mealType == MealType.LUNCH },
                     onAdd = { onAddFood(MealType.LUNCH, nutrientStatistic.date) },
@@ -174,25 +181,33 @@ fun DiaryScreen(
                 )
             }
 
-            item(key = "meal_snacks") {
+            item(key = "meal_dinner") {
                 MealCard(
-                    title = stringResource(R.string.snacks),
-                    time = "3:15 PM",
-                    total = mealTypeStatistic.snacksKcal,
-                    foods = foodsList.filter { it.mealType == MealType.SNACK },
-                    onAdd = { onAddFood(MealType.SNACK, nutrientStatistic.date) },
+                    title = stringResource(MealType.DINNER.titleRes),
+                    time = stringResource(
+                        R.string.meal_time_range,
+                        MealType.DINNER.startHour,
+                        MealType.DINNER.endHour
+                    ),
+                    total = mealTypeStatistic.dinnerKcal,
+                    foods = foodsList.filter { it.mealType == MealType.DINNER },
+                    onAdd = { onAddFood(MealType.DINNER, nutrientStatistic.date) },
                     onEdit = { id -> onEditFood(id) },
                     onDelete = { id -> onDeleteFood(id) }
                 )
             }
 
-            item(key = "meal_dinner") {
+            item(key = "meal_snacks") {
                 MealCard(
-                    title = stringResource(R.string.dinner),
-                    time = "Not added yet",
-                    total = mealTypeStatistic.dinnerKcal,
-                    foods = foodsList.filter { it.mealType == MealType.DINNER },
-                    onAdd = { onAddFood(MealType.DINNER, nutrientStatistic.date) },
+                    title = stringResource(MealType.SNACK.titleRes),
+                    time = stringResource(
+                        R.string.meal_time_range,
+                        MealType.SNACK.startHour,
+                        MealType.SNACK.endHour
+                    ),
+                    total = mealTypeStatistic.snacksKcal,
+                    foods = foodsList.filter { it.mealType == MealType.SNACK },
+                    onAdd = { onAddFood(MealType.SNACK, nutrientStatistic.date) },
                     onEdit = { id -> onEditFood(id) },
                     onDelete = { id -> onDeleteFood(id) }
                 )
@@ -206,6 +221,7 @@ fun DiaryScreen(
 private fun CaloriesCard(currentKcal: Int, targetKcal: Int) {
     val safeTarget = targetKcal.coerceAtLeast(1)
     val progress = (currentKcal.toFloat() / safeTarget.toFloat()).coerceIn(0f, 1f)
+    val remainingKcal = targetKcal - currentKcal
 
     Card(
         shape = RoundedCornerShape(26.dp),
@@ -230,7 +246,7 @@ private fun CaloriesCard(currentKcal: Int, targetKcal: Int) {
                     color = MaterialTheme.colorScheme.onPrimary
                 )
                 Text(
-                    text = "of $targetKcal kcal",
+                    text = stringResource(R.string.of_target_kcal, targetKcal),
                     color = MaterialTheme.colorScheme.onPrimary.copy(alpha = .8f)
                 )
                 Spacer(Modifier.height(14.dp))
@@ -245,7 +261,11 @@ private fun CaloriesCard(currentKcal: Int, targetKcal: Int) {
                 )
                 Spacer(Modifier.height(6.dp))
                 Text(
-                    text = "${targetKcal - currentKcal} kcal remaining",
+                    text = if (remainingKcal > 0) {
+                        stringResource(R.string.calories_remaining, remainingKcal)
+                    } else {
+                        stringResource(R.string.goal_reached)
+                    },
                     color = MaterialTheme.colorScheme.onPrimary,
                     style = MaterialTheme.typography.labelLarge
                 )
@@ -276,26 +296,29 @@ private fun CaloriesCard(currentKcal: Int, targetKcal: Int) {
 @Composable
 private fun MacroSummary(nutrientStatistic: NutrientStatistic) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        SectionTitle(stringResource(R.string.macros))
+        SectionTitle(stringResource(R.string.macronutrients))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             MacroCard(
                 name = stringResource(R.string.protein),
-                current = "${nutrientStatistic.currentProtein}",
-                target = "${nutrientStatistic.targetProtein}",
+                unit = nutrientStatistic.unit,
+                current = gramsToOz(nutrientStatistic.currentProtein, unit = nutrientStatistic.unit),
+                target = gramsToOz(nutrientStatistic.targetProtein, unit = nutrientStatistic.unit),
                 color = ProteinColor,
                 modifier = Modifier.weight(1f)
             )
             MacroCard(
                 name = stringResource(R.string.carbs),
-                current = "${nutrientStatistic.currentCarbohydrates}",
-                target = "${nutrientStatistic.targetCarbohydrates}",
+                unit = nutrientStatistic.unit,
+                current = gramsToOz(nutrientStatistic.currentCarbohydrates, unit = nutrientStatistic.unit),
+                target = gramsToOz(nutrientStatistic.targetCarbohydrates, unit = nutrientStatistic.unit),
                 color = CarbsColor,
                 modifier = Modifier.weight(1f)
             )
             MacroCard(
                 name = stringResource(R.string.fat),
-                current = "${nutrientStatistic.currentFat}",
-                target = "${nutrientStatistic.targetFat}",
+                unit = nutrientStatistic.unit,
+                current = gramsToOz(nutrientStatistic.currentFat, unit = nutrientStatistic.unit),
+                target = gramsToOz(nutrientStatistic.targetFat, unit = nutrientStatistic.unit),
                 color = FatColor,
                 modifier = Modifier.weight(1f)
             )
@@ -306,6 +329,7 @@ private fun MacroSummary(nutrientStatistic: NutrientStatistic) {
 @Composable
 private fun MacroCard(
     name: String,
+    unit: UnitSystem,
     current: String,
     target: String,
     color: androidx.compose.ui.graphics.Color,
@@ -332,12 +356,12 @@ private fun MacroCard(
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
             Text(
-                text = "$current g",
+                text = "$current ${stringResource(gramsOzResId(unit = unit))}",
                 fontWeight = FontWeight.Bold,
                 fontSize = 18.sp
             )
             Text(
-                text = "of $target",
+                text = stringResource(R.string.of_target, target, stringResource(gramsOzResId(unit = unit))),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -368,7 +392,7 @@ private fun MealCard(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            // Шапка приёма пищи
+
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
@@ -419,7 +443,7 @@ private fun MealCard(
                 }
             }
 
-            // Список продуктов внутри приёма пищи
+
             if (foods.isEmpty()) {
                 Text(
                     text = stringResource(R.string.empty_meal_log),
@@ -484,7 +508,7 @@ private fun MealFoodRow(
                 contentScale = ContentScale.Fit,
                 placeholder = painterResource(R.drawable.round_restaurant_24),
                 error = painterResource(R.drawable.round_restaurant_24),
-                modifier = Modifier.size(20.dp)
+                modifier = Modifier.size(32.dp)
             )
         }
 

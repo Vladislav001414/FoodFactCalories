@@ -11,7 +11,9 @@ plugins {
 android {
     namespace = "com.example.foodfactcalories"
     compileSdk {
-        version = release(37)
+        version = release(37) {
+            minorApiLevel = 1
+        }
     }
 
     defaultConfig {
@@ -64,15 +66,20 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.core.splashscreen)
+    implementation(libs.androidx.hilt.common)
     implementation(libs.androidx.hilt.navigation.compose)
+    implementation(libs.androidx.hilt.work)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.material3)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.androidx.room.common)
     implementation(libs.androidx.room3.runtime)
+    implementation(libs.androidx.work.runtime.ktx)
     implementation(libs.places)
     implementation(libs.room.common)
     ksp(libs.room.compiler)
+    ksp(libs.kotlin.metadata)
     implementation(libs.barcode.scanning)
     implementation(libs.hilt.android)
     implementation(libs.retrofit2)
@@ -82,6 +89,7 @@ dependencies {
     implementation(libs.coil.network.okHttp)
     implementation(libs.datastore.preferences)
     ksp(libs.hilt.compiler)
+    ksp(libs.androidx.hilt.compiler)
     testImplementation(libs.junit)
     testImplementation(libs.mockk)
     testImplementation(libs.kotlin.coroutine.test)

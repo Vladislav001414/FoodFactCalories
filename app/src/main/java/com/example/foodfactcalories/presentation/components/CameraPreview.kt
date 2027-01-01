@@ -25,19 +25,17 @@ fun CameraPreview(
 
     val barcodeScanner = remember { BarcodeScanning.getClient() }
 
-    // Создаем контроллер камеры один раз для этого превью
     val cameraController = remember {
         LifecycleCameraController(context).apply {
             bindToLifecycle(lifecycleOwner)
         }
     }
 
-    // Управляем вспышкой без фризов
     LaunchedEffect(isFlashOn) {
         cameraController.enableTorch(isFlashOn)
     }
 
-    // Безопасно выключаем камеру при уничтожении компонента
+
     DisposableEffect(Unit) {
         onDispose {
             cameraController.unbind()
@@ -53,7 +51,7 @@ fun CameraPreview(
             }
         },
         update = { _ ->
-            // Привязываем сканер штрихкодов ML Kit
+
             var isScanned = false
             cameraController.setImageAnalysisAnalyzer(
                 ContextCompat.getMainExecutor(context)

@@ -1,27 +1,33 @@
 package com.example.foodfactcalories
 
+import com.example.foodfactcalories.data.local.dao.CachedProductDao
+import com.example.foodfactcalories.data.local.datastore.SettingsDataStore
 import com.example.foodfactcalories.data.remote.SpoonacularApi
 import com.example.foodfactcalories.data.remote.dto.FoodInformationResponseDto
 import com.example.foodfactcalories.data.remote.dto.FoodNutrientInfo
 import com.example.foodfactcalories.data.remote.dto.FoodNutrientsList
+import com.example.foodfactcalories.data.remote.dto.WeightInfo
 import com.example.foodfactcalories.data.repository.FoodRepositoryImpl
 import io.mockk.coEvery
 import io.mockk.mockk
 import kotlinx.coroutines.test.runTest
-import okio.IOException
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertNotNull
-import kotlin.test.assertNull
+import java.io.IOException
 
 class FoodRepositoryImplTest {
     private val api: SpoonacularApi = mockk()
+    private val cachedProductDao: CachedProductDao = mockk(relaxed = true)
+    private val settingsDataStore: SettingsDataStore = mockk(relaxed = true)
     private lateinit var repository: FoodRepositoryImpl
 
     @Before
-    fun setUp(){
-        repository = FoodRepositoryImpl(api)
+    fun setUp() {
+        coEvery { cachedProductDao.getProductWithNutrients(any()) } returns null
+
+        repository = FoodRepositoryImpl(api, cachedProductDao, settingsDataStore)
     }
 
     @Test
@@ -31,24 +37,27 @@ class FoodRepositoryImplTest {
             nutrition = FoodNutrientsList(
                 nutrients = listOf(
                     FoodNutrientInfo(name = "Calories", amount = 52.0, unit = "kcal")
-                )
-
+                ),
+                weightPerServing = WeightInfo(100)
             )
         )
-        coEvery { api.getFoodInfo(categorySegment = "ingredients", id = 1) } returns fakeDto
+        coEvery { api.getFoodInfo(id = 1, amount = 100, unit = "grams") } returns fakeDto
 
-        val result = repository.getFoodInfo(id=1, category = "ingredients")
+        val result = repository.getFoodInfo(id = 1)
 
-
-        assertNotNull(result)
-        assertEquals("Apple", result?.title)
+        assertTrue(result.isSuccess)
+        val foodItem = result.getOrNull()
+        assertEquals("Apple", foodItem?.title)
+        assertEquals(52.0, foodItem?.calories)
     }
 
     @Test
-    fun `getFoodInfo returns null when api throws an exception`() = runTest {
-        coEvery { api.getFoodInfo(any(), any()) } throws IOException("No Internet")
-        val result = repository.getFoodInfo(id = 1, category = "Ingredients")
+    fun `getFoodInfo returns failure when api throws an exception`() = runTest {
+        coEvery { api.getFoodInfo(any(), any(), any()) } throws IOException("No Internet")
 
-        assertNull(result)
+        val result = repository.getFoodInfo(id = 1)
+
+        assertTrue(result.isFailure)
+        assertTrue(result.exceptionOrNull() is IOException)
     }
 }

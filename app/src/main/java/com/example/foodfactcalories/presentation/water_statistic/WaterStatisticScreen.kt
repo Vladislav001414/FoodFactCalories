@@ -1,5 +1,6 @@
 package com.example.foodfactcalories.presentation.water_statistic
 
+import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -24,7 +25,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -33,7 +33,6 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -48,54 +47,45 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.foodfactcalories.R
+import com.example.foodfactcalories.domain.model.UnitSystem
 import com.example.foodfactcalories.domain.model.WaterItem
 import com.example.foodfactcalories.domain.model.WaterStatistic
+import com.example.foodfactcalories.presentation.components.DatePickerButton
 import com.example.foodfactcalories.presentation.components.DayChip
 import com.example.foodfactcalories.presentation.components.PageTitle
 import com.example.foodfactcalories.presentation.components.PersonalScreenColumn
 import com.example.foodfactcalories.presentation.components.SectionTitle
 import com.example.foodfactcalories.presentation.components.recentDays
+import com.example.foodfactcalories.presentation.util.flOzToMl
+import com.example.foodfactcalories.presentation.util.mlFlOzResId
+import com.example.foodfactcalories.presentation.util.mlToFlOz
+import com.example.foodfactcalories.presentation.util.roundTo
 import java.time.LocalDate
-import kotlin.math.roundToInt
 
-private data class WaterLogEntry(
-    val id: Int,
-    val volumeMl: Int,
-    val timeLabel: String
-)
-
-private data class DayItem(
-    val dayShortRes: Int,
-    val dayNumber: String
-)
 
 @Composable
-fun WaterStatisticsScreen(waterList: List<WaterItem>, waterStatistic: WaterStatistic, onAddWater: (volume: Int) -> Unit, onDeleteWater: (id: Int) -> Unit, onDateSelected: (date: LocalDate) -> Unit) {
+fun WaterStatisticsScreen(
+    waterList: List<WaterItem>,
+    waterStatistic: WaterStatistic,
+    calendarDate: LocalDate,
+    onAddWater: (volume: Double) -> Unit,
+    onUpdateWater: (id: Int, volume: Double) -> Unit,
+    onDeleteWater: (id: Int) -> Unit,
+    onDateSelected: (date: LocalDate) -> Unit,
+    onCalendarDateSelected: (date: LocalDate) -> Unit
+) {
     val dailyGoalMl = waterStatistic.targetWater
-    val days = remember { recentDays() }
-    val presets = listOf(100, 250, 500, 750, 1000)
-
-    val weekDays = remember {
-        listOf(
-            DayItem(R.string.day_mon_short, "27"),
-            DayItem(R.string.day_tue_short, "28"),
-            DayItem(R.string.day_wed_short, "29"),
-            DayItem(R.string.day_thu_short, "30"),
-            DayItem(R.string.day_fri_short, "1"),
-            DayItem(R.string.day_sat_short, "2"),
-            DayItem(R.string.day_sun_short, "3")
-        )
-    }
-    var selectedDayIndex by remember { mutableIntStateOf(5) }
+    val days = remember(calendarDate) { recentDays(selectedDate = calendarDate) }
+    val presets = listOf(100.0, 250.0, 500.0, 750.0, 1000.0)
 
     var showCustomDialog by remember { mutableStateOf(false) }
+    var editingEntry by remember { mutableStateOf<WaterItem?>(null) }
 
     val consumedMl = waterStatistic.currentWater
-    val remainingMl = (dailyGoalMl - consumedMl).coerceAtLeast(0)
+    val remainingMl = (dailyGoalMl - consumedMl).roundTo(1).coerceAtLeast(0.0)
     val progress = (consumedMl.toFloat() / dailyGoalMl.toFloat()).coerceIn(0f, 1f)
-    val percentCompleted = ((consumedMl.toFloat() / dailyGoalMl.toFloat()) * 100).roundToInt()
 
-    fun addWater(amountMl: Int) {
+    fun addWater(amountMl: Double) {
         if (amountMl <= 0) return
         onAddWater(amountMl)
     }
@@ -103,7 +93,6 @@ fun WaterStatisticsScreen(waterList: List<WaterItem>, waterStatistic: WaterStati
     PersonalScreenColumn {
         Spacer(Modifier.height(18.dp))
 
-        // Шапка как на экране Your diary
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
@@ -118,25 +107,13 @@ fun WaterStatisticsScreen(waterList: List<WaterItem>, waterStatistic: WaterStati
                 PageTitle(title = stringResource(R.string.hydration_title))
             }
 
-            IconButton(
-                onClick = { selectedDayIndex = 5 },
-                modifier = Modifier
-                    .size(46.dp)
-                    .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.primaryContainer)
-            ) {
-                Icon(
-                    painter = painterResource(R.drawable.round_calendar_today_24),
-                    contentDescription = stringResource(R.string.select_day),
-                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                    modifier = Modifier.size(20.dp)
-                )
-            }
+            DatePickerButton(waterStatistic.date, onDateSelected = { date ->
+                onCalendarDateSelected(date)
+            })
         }
 
         Spacer(Modifier.height(16.dp))
 
-        // Полоска дней недели как в Your diary
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -144,7 +121,8 @@ fun WaterStatisticsScreen(waterList: List<WaterItem>, waterStatistic: WaterStati
             days.forEach { day ->
                 key(day.date) {
                     DayChip(
-                        label = day.label,
+                        dayName = stringResource(day.shortResId),
+                        dayNumber = day.currentDay,
                         selected = day.date == waterStatistic.date,
                         onClick = { onDateSelected(day.date) },
                         modifier = Modifier.weight(1f),
@@ -155,9 +133,6 @@ fun WaterStatisticsScreen(waterList: List<WaterItem>, waterStatistic: WaterStati
 
         Spacer(Modifier.height(14.dp))
 
-        Spacer(Modifier.height(18.dp))
-
-        // Главная акцентная карточка (аналог карточки Calories с Your diary)
         Card(
             modifier = Modifier.fillMaxWidth(),
             shape = RoundedCornerShape(24.dp),
@@ -183,19 +158,22 @@ fun WaterStatisticsScreen(waterList: List<WaterItem>, waterStatistic: WaterStati
                             color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.85f)
                         )
                         Text(
-                            text = stringResource(R.string.volume_ml_value, consumedMl),
+                            text = mlToFlOz(consumedMl, unit = waterStatistic.unit) +
+                                    stringResource(mlFlOzResId(unit = waterStatistic.unit)),
                             style = MaterialTheme.typography.headlineLarge,
                             fontWeight = FontWeight.Bold,
                             color = MaterialTheme.colorScheme.onPrimary
                         )
                         Text(
-                            text = stringResource(R.string.of_water_goal, dailyGoalMl),
+                            text = stringResource(R.string.of_target,
+                                mlToFlOz(dailyGoalMl, unit = waterStatistic.unit),
+                                stringResource(mlFlOzResId(unit = waterStatistic.unit))
+                            ),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.85f)
                         )
                     }
 
-                    // Круговой прогресс с каплей внутри
                     Box(
                         modifier = Modifier.size(84.dp),
                         contentAlignment = Alignment.Center
@@ -229,9 +207,11 @@ fun WaterStatisticsScreen(waterList: List<WaterItem>, waterStatistic: WaterStati
 
                 Text(
                     text = if (remainingMl > 0) {
-                        stringResource(R.string.water_remaining, remainingMl)
+                        stringResource(R.string.water_remaining,
+                            mlToFlOz(remainingMl, unit = waterStatistic.unit),
+                            stringResource(mlFlOzResId(unit = waterStatistic.unit)))
                     } else {
-                        stringResource(R.string.water_goal_reached)
+                        stringResource(R.string.goal_reached)
                     },
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Medium,
@@ -242,13 +222,12 @@ fun WaterStatisticsScreen(waterList: List<WaterItem>, waterStatistic: WaterStati
 
         Spacer(Modifier.height(20.dp))
 
-        // Быстрое добавление: 100, 250, 500, 750, 1000 и Custom
         SectionTitle(
             title = stringResource(R.string.quick_add_water),
             trailing = if (waterList.isNotEmpty()) stringResource(R.string.undo_last) else null,
             onTrailing = {
                 if (waterList.isNotEmpty()) {
-                    TODO()
+                    onDeleteWater(waterList.first().id)
                 }
             }
         )
@@ -262,7 +241,10 @@ fun WaterStatisticsScreen(waterList: List<WaterItem>, waterStatistic: WaterStati
             ) {
                 presets.take(3).forEach { amount ->
                     WaterPresetPill(
-                        label = stringResource(R.string.add_amount_ml, amount),
+                        label = stringResource(R.string.add_amount,
+                            mlToFlOz(amount, unit = waterStatistic.unit),
+                            stringResource(mlFlOzResId(unit = waterStatistic.unit))
+                        ),
                         onClick = { addWater(amount) },
                         modifier = Modifier.weight(1f)
                     )
@@ -275,7 +257,10 @@ fun WaterStatisticsScreen(waterList: List<WaterItem>, waterStatistic: WaterStati
             ) {
                 presets.drop(3).forEach { amount ->
                     WaterPresetPill(
-                        label = stringResource(R.string.add_amount_ml, amount),
+                        label = stringResource(R.string.add_amount,
+                            mlToFlOz(amount, unit = waterStatistic.unit),
+                            stringResource(mlFlOzResId(unit = waterStatistic.unit))
+                        ),
                         onClick = { addWater(amount) },
                         modifier = Modifier.weight(1f)
                     )
@@ -292,7 +277,6 @@ fun WaterStatisticsScreen(waterList: List<WaterItem>, waterStatistic: WaterStati
 
         Spacer(Modifier.height(20.dp))
 
-        // Сводка в три колонки (как блок Macronutrients на Your diary)
         Text(
             text = stringResource(R.string.today_summary),
             style = MaterialTheme.typography.titleLarge,
@@ -317,23 +301,28 @@ fun WaterStatisticsScreen(waterList: List<WaterItem>, waterStatistic: WaterStati
             ) {
                 SummaryMetric(
                     dotColor = MaterialTheme.colorScheme.primary,
-                    title = stringResource(R.string.completed_label),
-                    value = "$percentCompleted%",
-                    subtitle = stringResource(R.string.of_water_goal, dailyGoalMl),
+                    title = stringResource(R.string.intakes_label),
+                    value = waterStatistic.intakeCount.toString(),
+                    subtitle = stringResource(R.string.intakes_subtitle),
                     modifier = Modifier.weight(1f)
                 )
+
                 SummaryMetric(
                     dotColor = MaterialTheme.colorScheme.secondary,
-                    title = stringResource(R.string.glasses_label),
-                    value = String.format("%.1f", consumedMl / 250f),
-                    subtitle = stringResource(R.string.volume_ml_value, 250),
+                    title = stringResource(R.string.glasses_label,
+                        mlToFlOz(250.0, unit = waterStatistic.unit),
+                        stringResource(mlFlOzResId(waterStatistic.unit)) ),
+                    value = waterStatistic.glassesIntake.toString(),
+                    subtitle = stringResource(R.string.volume_value),
                     modifier = Modifier.weight(1f)
                 )
+
                 SummaryMetric(
                     dotColor = MaterialTheme.colorScheme.tertiary,
-                    title = stringResource(R.string.weekly_avg_label),
-                    value = "1950 ml",
-                    subtitle = "88%",
+                    title = stringResource(R.string.avg_intake_label),
+                    value = mlToFlOz(waterStatistic.avgIntake, unit = waterStatistic.unit) +
+                            stringResource(mlFlOzResId(unit = waterStatistic.unit)),
+                    subtitle = stringResource(R.string.avg_intake_subtitle),
                     modifier = Modifier.weight(1f)
                 )
             }
@@ -341,7 +330,6 @@ fun WaterStatisticsScreen(waterList: List<WaterItem>, waterStatistic: WaterStati
 
         Spacer(Modifier.height(20.dp))
 
-        // Журнал выпитой воды (аналог Food diary + Add)
         SectionTitle(
             title = stringResource(R.string.water_log_title),
             trailing = stringResource(R.string.add_plus),
@@ -368,7 +356,12 @@ fun WaterStatisticsScreen(waterList: List<WaterItem>, waterStatistic: WaterStati
         } else {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 waterList.forEach { entry ->
-                    WaterLogEntryCard(entry = entry, onDelete = { onDeleteWater(entry.id) })
+                    WaterLogEntryCard(
+                        entry = entry,
+                        unit = waterStatistic.unit,
+                        onDelete = { onDeleteWater(entry.id) },
+                        onUpdate = { editingEntry = entry }
+                    )
                 }
             }
         }
@@ -378,10 +371,24 @@ fun WaterStatisticsScreen(waterList: List<WaterItem>, waterStatistic: WaterStati
 
     if (showCustomDialog) {
         CustomWaterDialog(
+            actionLabel = R.string.add_action,
+            unit = waterStatistic.unit,
             onDismiss = { showCustomDialog = false },
             onConfirm = { customMl ->
                 addWater(customMl)
                 showCustomDialog = false
+            }
+        )
+    }
+    editingEntry?.let { entry ->
+        CustomWaterDialog(
+            actionLabel = R.string.edit_action,
+            unit = waterStatistic.unit,
+            waterVolume = mlToFlOz(entry.volume, unit = waterStatistic.unit),
+            onDismiss = { editingEntry = null },
+            onConfirm = { customMl ->
+                onUpdateWater(entry.id, customMl)
+                editingEntry = null
             }
         )
     }
@@ -394,7 +401,9 @@ fun WaterStatisticsScreen(waterList: List<WaterItem>, waterStatistic: WaterStati
 @Composable
 internal fun WaterLogEntryCard(
     entry: WaterItem,
+    unit: UnitSystem,
     onDelete: () -> Unit,
+    onUpdate: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val deleteInteractionSource = remember { MutableInteractionSource() }
@@ -422,7 +431,10 @@ internal fun WaterLogEntryCard(
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface
         ),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.surfaceVariant)
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.surfaceVariant),
+        onClick = {
+            onUpdate()
+        }
     ) {
         Row(
             modifier = Modifier
@@ -465,7 +477,7 @@ internal fun WaterLogEntryCard(
             }
 
             Text(
-                text = stringResource(R.string.volume_ml_value, entry.volume),
+                text = mlToFlOz(entry.volume, unit = unit) + stringResource(mlFlOzResId(unit = unit)),
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.primary
@@ -577,10 +589,19 @@ private fun SummaryMetric(
 
 @Composable
 private fun CustomWaterDialog(
+    @StringRes actionLabel: Int,
+    unit: UnitSystem,
+    waterVolume: String = "",
     onDismiss: () -> Unit,
-    onConfirm: (Int) -> Unit
+    onConfirm: (Double) -> Unit
 ) {
-    var input by remember { mutableStateOf("300") }
+    val currentWaterVolume = when (unit) {
+        UnitSystem.METRIC -> if (waterVolume == "") "300" else waterVolume
+        UnitSystem.IMPERIAL -> if (waterVolume == "") "10" else waterVolume
+    }
+    var input by remember(currentWaterVolume) { mutableStateOf(currentWaterVolume) }
+
+
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -595,13 +616,15 @@ private fun CustomWaterDialog(
             OutlinedTextField(
                 value = input,
                 onValueChange = { value ->
-                    if (value.length <= 4 && value.all(Char::isDigit)) {
+                    val normalized = value.replace(',', '.')
+
+                    if (normalized.matches(Regex("^\\d*(\\.\\d?)?$"))) {
                         input = value
                     }
                 },
-                label = { Text(stringResource(R.string.custom_water_input_label)) },
-                suffix = { Text(stringResource(R.string.ml_unit)) },
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                label = { Text(stringResource(R.string.custom_water_input_label, stringResource(mlFlOzResId(unit = unit)))) },
+                suffix = { Text(stringResource(mlFlOzResId(unit = unit))) },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
                 singleLine = true,
                 shape = RoundedCornerShape(14.dp),
                 modifier = Modifier.fillMaxWidth()
@@ -610,12 +633,13 @@ private fun CustomWaterDialog(
         confirmButton = {
             TextButton(
                 onClick = {
-                    val amount = input.toIntOrNull() ?: 0
+                    val amount = flOzToMl(input.toDoubleOrNull() ?: 0.0, unit = unit)
+
                     if (amount > 0) onConfirm(amount)
                 }
             ) {
                 Text(
-                    text = stringResource(R.string.add_action),
+                    text = stringResource(actionLabel),
                     fontWeight = FontWeight.SemiBold
                 )
             }

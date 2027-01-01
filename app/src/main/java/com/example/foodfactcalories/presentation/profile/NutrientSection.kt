@@ -1,5 +1,9 @@
 package com.example.foodfactcalories.presentation.profile
 
+import android.Manifest
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -28,16 +32,19 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.foodfactcalories.R
+import com.example.foodfactcalories.domain.model.UnitSystem
 import com.example.foodfactcalories.domain.model.WaterReminderInterval
 import com.example.foodfactcalories.presentation.components.SectionCard
 import com.example.foodfactcalories.presentation.components.SelectablePill
-import com.example.foodfactcalories.presentation.components.labelRes
+import com.example.foodfactcalories.presentation.util.gramsOzResId
+import com.example.foodfactcalories.presentation.util.mlFlOzResId
 import com.example.foodfactcalories.ui.theme.CarbsColor
 import com.example.foodfactcalories.ui.theme.FatColor
 import com.example.foodfactcalories.ui.theme.ProteinColor
 
 @Composable
 fun NutrientsSection(
+    unit: UnitSystem,
     calories: String,
     onCaloriesChange: (String) -> Unit,
     protein: String,
@@ -53,8 +60,17 @@ fun NutrientsSection(
     reminderInterval: WaterReminderInterval,
     onReminderIntervalChange: (WaterReminderInterval) -> Unit
 ) {
+
+    val permissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { isGranted ->
+        if (isGranted) {
+            onRemindersEnabledChange(true)
+        }
+    }
+
+
     Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        // Карточка КБЖУ
         SectionCard(
             title = stringResource(R.string.daily_nutrition_goals),
             subtitle = stringResource(R.string.nutrition_goals_description)
@@ -68,14 +84,16 @@ fun NutrientsSection(
                 )
                 OutlinedTextField(
                     value = calories,
-                    onValueChange = { value ->
-                        if (value.length <= 5 && value.all(Char::isDigit)) {
-                            onCaloriesChange(value)
+                    onValueChange = { input ->
+                        val normalized = input.replace(',', '.')
+
+                        if (normalized.matches(Regex("^\\d*(\\.\\d?)?$"))) {
+                            onCaloriesChange(normalized)
                         }
                     },
                     modifier = Modifier.fillMaxWidth(),
                     label = { Text(stringResource(R.string.calories_target)) },
-                    suffix = { Text(stringResource(R.string.kcal_unit)) },
+                    suffix = { Text(stringResource(R.string.unit_kcal)) },
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                     singleLine = true,
                     shape = RoundedCornerShape(14.dp),
@@ -103,6 +121,7 @@ fun NutrientsSection(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     MacroInput(
+                        unit = unit,
                         modifier = Modifier.weight(1f),
                         label = stringResource(R.string.protein),
                         value = protein,
@@ -110,6 +129,7 @@ fun NutrientsSection(
                         onValueChange = onProteinChange
                     )
                     MacroInput(
+                        unit = unit,
                         modifier = Modifier.weight(1f),
                         label = stringResource(R.string.carbs),
                         value = carbs,
@@ -117,6 +137,7 @@ fun NutrientsSection(
                         onValueChange = onCarbsChange
                     )
                     MacroInput(
+                        unit = unit,
                         modifier = Modifier.weight(1f),
                         label = stringResource(R.string.fat),
                         value = fat,
@@ -133,7 +154,6 @@ fun NutrientsSection(
             )
         }
 
-        // Карточка воды и напоминаний
         SectionCard(
             title = stringResource(R.string.hydration_goals),
             subtitle = stringResource(R.string.hydration_goals_description)
@@ -141,13 +161,15 @@ fun NutrientsSection(
             OutlinedTextField(
                 value = waterTargetMl,
                 onValueChange = { input ->
-                    if (input.length <= 5 && input.all(Char::isDigit)) {
-                        onWaterTargetChange(input)
+                    val normalized = input.replace(',', '.')
+
+                    if (normalized.matches(Regex("^\\d*(\\.\\d?)?$"))) {
+                        onWaterTargetChange(normalized)
                     }
                 },
                 modifier = Modifier.fillMaxWidth(),
                 label = { Text(stringResource(R.string.daily_water_target)) },
-                suffix = { Text(stringResource(R.string.ml_unit)) },
+                suffix = { Text(stringResource(mlFlOzResId(unit = unit))) },
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
                 singleLine = true,
                 shape = RoundedCornerShape(14.dp),
@@ -187,7 +209,13 @@ fun NutrientsSection(
 
                 Switch(
                     checked = remindersEnabled,
-                    onCheckedChange = onRemindersEnabledChange,
+                    onCheckedChange = { checked ->
+                        if (checked && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                            permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                        } else {
+                            onRemindersEnabledChange(checked)
+                        }
+                    },
                     colors = SwitchDefaults.colors(
                         checkedThumbColor = MaterialTheme.colorScheme.onPrimary,
                         checkedTrackColor = MaterialTheme.colorScheme.primary
@@ -211,7 +239,7 @@ fun NutrientsSection(
                         ) {
                             rowItems.forEach { interval ->
                                 SelectablePill(
-                                    text = stringResource(interval.labelRes()),
+                                    text = stringResource(interval.titleResId),
                                     selected = reminderInterval == interval,
                                     onClick = { onReminderIntervalChange(interval) },
                                     modifier = Modifier.weight(1f)
@@ -227,6 +255,7 @@ fun NutrientsSection(
 
 @Composable
 private fun MacroInput(
+    unit: UnitSystem,
     modifier: Modifier = Modifier,
     label: String,
     value: String,
@@ -257,13 +286,15 @@ private fun MacroInput(
         OutlinedTextField(
             value = value,
             onValueChange = { input ->
-                if (input.length <= 4 && input.all(Char::isDigit)) {
-                    onValueChange(input)
+                val normalized = input.replace(',', '.')
+
+                if (normalized.matches(Regex("^\\d*(\\.\\d?)?$"))) {
+                    onValueChange(normalized)
                 }
             },
             modifier = Modifier.fillMaxWidth(),
-            suffix = { Text(stringResource(R.string.grams_unit)) },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            suffix = { Text(stringResource(gramsOzResId(unit = unit))) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
             singleLine = true,
             shape = RoundedCornerShape(14.dp),
             colors = OutlinedTextFieldDefaults.colors(
@@ -274,4 +305,5 @@ private fun MacroInput(
             )
         )
     }
+
 }

@@ -1,10 +1,10 @@
 package com.example.foodfactcalories.domain.model
 
 data class PersonalDetails(
-    val height: Int,
+    val height: Double,
     val age: Int,
-    val currentWeight: Int,
-    val targetWeight: Int,
-    val goal: String,
-    val activityLevel: String
+    val currentWeight: Double,
+    val targetWeight: Double,
+    val goal: GoalOption,
+    val activityLevel: ActivityOption
 )

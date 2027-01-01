@@ -1,163 +1,48 @@
 <resources>
-    <string name="app_name">FoodFactCalories</string>
+    <!-- App & Navigation -->
+    <string name="app_name">Kalori</string>
     <string name="tab_diary">Diary</string>
     <string name="tab_food">Food</string>
     <string name="tab_statistics">Statistics</string>
     <string name="tab_profile">Profile</string>
-    <string name="greeting">Good afternoon</string>
-    <string name="today_overview">Today’s overview</string>
-    <string name="calories">Calories</string>
-    <string name="eaten">Eaten</string>
-    <string name="remaining">Remaining</string>
-    <string name="goal">Goal</string>
-    <string name="macros">Macronutrients</string>
-    <string name="protein">Protein</string>
-    <string name="carbs">Carbs</string>
-    <string name="fat">Fat</string>
-    <string name="food_diary">Food diary</string>
-    <string name="breakfast">Breakfast</string>
-    <string name="lunch">Lunch</string>
-    <string name="dinner">Dinner</string>
-    <string name="snacks">Snacks</string>
-    <string name="add_food">Add food</string>
-    <string name="search_food">Search food</string>
-    <string name="scan_barcode">Scan barcode</string>
-    <string name="recent">Recent</string>
-    <string name="favorites">Favorites</string>
-    <string name="all_food">All food</string>
-    <string name="recipes">My recipes</string>
-    <string name="create_recipe">Create recipe</string>
-    <string name="statistics_title">Your progress</string>
-    <string name="weekly_calories">Weekly calories</string>
-    <string name="weight_trend">Weight trend</string>
-    <string name="average_daily">Daily average</string>
-    <string name="profile_title">Your profile</string>
-    <string name="personal_details">Personal details</string>
-    <string name="height">Height</string>
-    <string name="current_weight">Current weight</string>
-    <string name="target_weight">Target weight</string>
-    <string name="age">Age</string>
-    <string name="activity_level">Activity level</string>
-    <string name="goal_type">Your goal</string>
-    <string name="lose_weight">Lose weight</string>
-    <string name="maintain_weight">Maintain weight</string>
-    <string name="gain_weight">Gain weight</string>
-    <string name="save_profile">Save profile</string>
-    <string name="settings">Settings</string>
-    <string name="appearance">Appearance</string>
-    <string name="dark_theme">Dark theme</string>
-    <string name="notifications">Reminders</string>
-    <string name="units">Units</string>
-    <string name="language">Language</string>
-    <string name="light">Light</string>
-    <string name="dark">Dark</string>
-    <string name="system_default">System default</string>
-    <string name="portion_size">Portion size</string>
-    <string name="per_100g">Per 100 g</string>
-    <string name="add_to_diary">Add to diary</string>
-    <string name="food_details">Food details</string>
-    <string name="sample_oatmeal">Oatmeal with berries</string>
-    <string name="sample_eggs">Eggs and toast</string>
-    <string name="sample_salad">Chicken salad</string>
-    <string name="sample_yogurt">Greek yogurt</string>
-    <string name="sample_banana">Banana</string>
-    <string name="breakfast_time">8:30 AM</string>
-    <string name="lunch_time">12:45 PM</string>
-    <string name="snack_time">3:15 PM</string>
-    <string name="dinner_time">7:00 PM</string>
 
-
-    <!-- Nutrition goals -->
-    <string name="daily_nutrition_goals">Daily nutrition goals</string>
-    <string name="nutrition_goals_description">Set your daily calorie and macro targets</string>
-    <string name="daily_calories">Daily calories</string>
-    <string name="calories_target">Calorie target</string>
-    <string name="macronutrients">Macronutrients</string>
-
-    <!-- Units -->
-    <string name="kcal_unit">kcal</string>
-    <string name="grams_unit">g</string>
-
-    <!-- Hint -->
-    <string name="nutrition_goals_hint">You can customize your daily targets at any time.</string>
-
-    <string name="profile_subtitle">Set up your nutrition goals</string>
-
-
-    <string name="cm_unit">cm</string>
-    <string name="kg_unit">kg</string>
-    <string name="label_with_unit">%1$s (%2$s)</string>
-
-    <!-- Activity levels -->
-    <string name="activity_sedentary">Sedentary</string>
-    <string name="activity_lightly_active">Lightly active</string>
-    <string name="activity_moderately_active">Moderately active</string>
-    <string name="activity_very_active">Very active</string>
-
-    <!-- Goals -->
-    <string name="goal_lose_weight">Lose weight</string>
-    <string name="goal_maintain_weight">Maintain weight</string>
-    <string name="goal_gain_weight">Gain weight</string>
-
-        <!-- Tabs -->
-    <string name="tab_body_profile">Body &amp; Goal</string>
-    <string name="tab_nutrition_goals">Nutrition &amp; Water</string>
-
-    <!-- Hydration -->
-    <string name="hydration_goals">Hydration &amp; reminders</string>
-    <string name="hydration_goals_description">Set your daily water goal and reminder frequency</string>
-    <string name="daily_water_target">Daily water target</string>
-    <string name="ml_unit">ml</string>
-    <string name="water_reminders">Water reminders</string>
-    <string name="water_reminders_subtitle">Get gentle notifications to drink water</string>
-    <string name="reminder_frequency">Reminder frequency</string>
-
-    <!-- Intervals -->
-    <string name="interval_1h">Every 1h</string>
-    <string name="interval_1_5h">Every 1.5h</string>
-    <string name="interval_2h">Every 2h</string>
-    <string name="interval_3h">Every 3h</string>
-
-    <string name="error_storage_io">Failed to read or save settings. Please check available storage space on your device.</string>
-    <string name="error_storage_corrupted">Settings file is corrupted. Data has been reset to default values.</string>
-    <string name="error_storage_type_mismatch">Settings compatibility error. Please try saving your data again.</string>
-    <string name="error_unknown">An unexpected error occurred while loading your profile.</string>
-
-
-
-
-
-        <!-- Hydration screen -->
-    <string name="hydration_title">Hydration</string>
-    <string name="hydration_subtitle">Track your daily water intake</string>
-    <string name="water_intake">Water intake</string>
-    <string name="of_water_goal">of %1$d ml</string>
-    <string name="water_remaining">%1$d ml remaining</string>
-    <string name="water_goal_reached">Daily goal reached!</string>
-
-    <!-- Quick add -->
-    <string name="quick_add_water">Quick add</string>
-    <string name="add_amount_ml">+%1$d ml</string>
-    <string name="custom_amount">Custom</string>
-    <string name="custom_water_dialog_title">Add custom amount</string>
-    <string name="custom_water_input_label">Volume (ml)</string>
+    <!-- Common Actions & Labels -->
     <string name="add_action">Add</string>
-    <string name="cancel_action">Cancel</string>
-    <string name="undo_last">Undo</string>
-
-    <!-- Summary & Log -->
-    <string name="today_summary">Today\'s summary</string>
-    <string name="completed_label">Completed</string>
-    <string name="glasses_label">Glasses (250 ml)</string>
-    <string name="weekly_avg_label">Weekly avg.</string>
-    <string name="water_log_title">Water log</string>
     <string name="add_plus">+ Add</string>
-    <string name="water_entry_title">Water</string>
-    <string name="volume_ml_value">%1$d ml</string>
-    <string name="empty_water_log">No water logged yet. Tap a preset above to start.</string>
+    <string name="edit_action">Edit</string>
+    <string name="cancel_action">Cancel</string>
+    <string name="action_retry">Retry</string>
+    <string name="undo_last">Undo</string>
+    <string name="back">Back</string>
     <string name="select_day">Select day</string>
+    <string name="completed_label">Completed</string>
+    <string name="select_date">Select date</string>
+    <string name="choose_action">Select</string>
 
-    <!-- Days of week short -->
+
+    <!-- Accessibility (Content Descriptions) -->
+    <string name="cd_back">Back</string>
+    <string name="cd_flash">Flash</string>
+    <string name="cd_gallery">Gallery</string>
+
+    <!-- Units & Formatting -->
+    <string name="unit_kcal">kcal</string>
+    <string name="unit_g">g</string>
+    <string name="unit_oz">oz</string>
+    <string name="unit_floz">fl.oz</string>
+    <string name="unit_ml">ml</string>
+    <string name="unit_cm">cm</string>
+    <string name="unit_kg">kg</string>
+    <string name="unit_lb">lb</string>
+    <string name="unit_ft">ft</string>
+    <string name="unit_in">in</string>
+    <string name="label_with_unit">%1$s (%2$s)</string>
+    <string name="kcal_value">%1$d kcal</string>
+    <string name="of_target">of %1$s %2$s</string>
+    <string name="of_target_kcal">of %1$d kcal</string>
+    <string name="meal_time_range">%1$02d:00 – %2$02d:00</string>
+
+    <!-- Days of Week -->
     <string name="day_mon_short">M</string>
     <string name="day_tue_short">T</string>
     <string name="day_wed_short">W</string>
@@ -166,9 +51,158 @@
     <string name="day_sat_short">S</string>
     <string name="day_sun_short">S</string>
 
-    <string name="delete_water_entry">Delete entry</string>
-
-    <string name="delete_food">Delete food</string>
-    <string name="kcal_value">%1$d kcal</string>
+    <!-- Diary & Overview Screen -->
+    <string name="greeting">Good afternoon</string>
+    <string name="your_diary">Your diary</string>
+    <string name="food_diary">Food diary</string>
+    <string name="calories">Calories</string>
+    <string name="calories_remaining">%1$d kcal remaining</string>
+    <string name="macronutrients">Macronutrients</string>
+    <string name="protein">Protein</string>
+    <string name="carbs">Carbs</string>
+    <string name="fat">Fat</string>
+    <string name="breakfast">Breakfast</string>
+    <string name="lunch">Lunch</string>
+    <string name="dinner">Dinner</string>
+    <string name="snacks">Snacks</string>
     <string name="empty_meal_log">Nothing logged yet. Add your first meal.</string>
+    <string name="delete_food">Delete food</string>
+
+    <!-- Food Library & Search -->
+    <string name="food_library_title">Food library</string>
+    <string name="food_library_subtitle">Find products or add something new</string>
+    <string name="add_food">Add food</string>
+    <string name="search_food">Search food</string>
+    <string name="search_online">Search online</string>
+    <string name="searching_online">Searching online…</string>
+    <string name="scan_barcode">Scan barcode</string>
+    <string name="scanned">Scanned</string>
+    <string name="scanned_products">Scanned products</string>
+    <string name="all_food">All food</string>
+    <string name="no_products_yet">No products yet</string>
+    <string name="nothing_found_for">Nothing found for \"%1$s\"</string>
+
+    <!-- Food Details Screen -->
+    <string name="plain_food_details">Plain · Food details</string>
+    <string name="portion_size">Portion size</string>
+    <string name="add_to_diary">Add to diary</string>
+
+    <!-- Barcode Scanner Screen -->
+    <string name="scanner_title">Scan Barcode</string>
+    <string name="scanner_hint">Align barcode inside the frame to scan</string>
+    <string name="scanner_flash_on">Flash On</string>
+    <string name="scanner_flash_off">Flash Off</string>
+    <string name="scanner_gallery">Gallery</string>
+    <string name="scanner_permission_title">Camera Permission Required</string>
+    <string name="scanner_permission_grant">Grant Permission</string>
+
+    <!-- Hydration & Water Tracking -->
+    <string name="hydration_title">Hydration</string>
+    <string name="hydration_subtitle">Track your daily water intake</string>
+    <string name="water_intake">Water intake</string>
+    <string name="water_remaining">%1$s %2$s remaining</string>
+    <string name="goal_reached">Daily goal reached!</string>
+    <string name="quick_add_water">Quick add</string>
+    <string name="add_amount">+%1$s %2$s</string>
+    <string name="custom_amount">Custom</string>
+    <string name="custom_water_dialog_title">Add custom amount</string>
+    <string name="custom_water_input_label">Volume (%1$s)</string>
+    <string name="today_summary">Today\'s summary</string>
+    <string name="glasses_label">Glasses (%1$s%2$s)</string>
+    <string name="weekly_avg_label">Weekly avg.</string>
+    <string name="water_log_title">Water log</string>
+    <string name="water_entry_title">Water</string>
+    <string name="empty_water_log">No water logged yet. Tap a preset above to start.</string>
+    <string name="delete_water_entry">Delete entry</string>
+    <string name="intakes_label">Intakes</string>
+    <string name="intakes_subtitle">total today</string>
+    <string name="volume_value">each</string>
+    <string name="avg_intake_label">Avg intake</string>
+    <string name="avg_intake_subtitle">per drink</string>
+
+
+    <!-- Water Reminders & Notifications -->
+    <string name="hydration_goals">Hydration &amp; reminders</string>
+    <string name="hydration_goals_description">Set your daily water goal and reminder frequency</string>
+    <string name="daily_water_target">Daily water target</string>
+    <string name="water_reminders">Water reminders</string>
+    <string name="water_reminders_subtitle">Get gentle notifications to drink water</string>
+    <string name="reminder_frequency">Reminder frequency</string>
+    <string name="water_interval_1h">Every 1 hour</string>
+    <string name="water_interval_1_5h">Every 1.5 hours</string>
+    <string name="water_interval_2h">Every 2 hours</string>
+    <string name="water_interval_3h">Every 3 hours</string>
+    <string name="water_channel_name">Water reminders</string>
+    <string name="water_channel_desc">Periodic notifications reminding you to drink water</string>
+    <string name="water_reminder_title">Time to drink water!</string>
+    <string name="water_reminder_text">Stay hydrated to reach your daily water goal.</string>
+
+
+    <!-- Profile & Nutrition Goals -->
+    <string name="profile_title">Your profile</string>
+    <string name="profile_subtitle">Set up your nutrition goals</string>
+    <string name="tab_body_profile">Body &amp; Goal</string>
+    <string name="tab_nutrition_goals">Nutrition &amp; Water</string>
+    <string name="personal_details">Personal details</string>
+    <string name="height">Height</string>
+    <string name="current_weight">Current weight</string>
+    <string name="target_weight">Target weight</string>
+    <string name="age">Age</string>
+    <string name="activity_level">Activity level</string>
+    <string name="activity_sedentary">Sedentary</string>
+    <string name="activity_lightly_active">Lightly active</string>
+    <string name="activity_moderately_active">Moderately active</string>
+    <string name="activity_very_active">Very active</string>
+    <string name="goal_type">Your goal</string>
+    <string name="goal_lose_weight">Lose weight</string>
+    <string name="goal_maintain_weight">Maintain weight</string>
+    <string name="goal_gain_weight">Gain weight</string>
+    <string name="daily_nutrition_goals">Daily nutrition goals</string>
+    <string name="nutrition_goals_description">Set your daily calorie and macro targets</string>
+    <string name="daily_calories">Daily calories</string>
+    <string name="calories_target">Calorie target</string>
+    <string name="nutrition_goals_hint">You can customize your daily targets at any time.</string>
+    <string name="save_profile">Save profile</string>
+
+    <!-- Settings & Appearance -->
+    <string name="settings">Settings</string>
+    <string name="appearance">Appearance</string>
+    <string name="theme_mode">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="units">Units</string>
+    <string name="units_metric_short">Metric (kg, cm, ml)</string>
+    <string name="units_imperial_short">Imperial (lb, ft, fl.oz)</string>
+    <string name="language">Language</string>
+    <string name="language_system">System default</string>
+
+    <!-- Languages (Non-translatable) -->
+    <string name="language_en" translatable="false">English</string>
+    <string name="language_ru" translatable="false">Русский</string>
+    <string name="language_es" translatable="false">Español</string>
+    <string name="language_de" translatable="false">Deutsch</string>
+    <string name="language_fr" translatable="false">Français</string>
+    <string name="language_pl" translatable="false">Polski</string>
+    <string name="language_uk" translatable="false">Українська</string>
+    <string name="language_pt" translatable="false">Português</string>
+    <string name="language_it" translatable="false">Italiano</string>
+    <string name="language_zh" translatable="false">中文</string>
+    <string name="language_ja" translatable="false">日本語</string>
+    <string name="language_ko" translatable="false">한국어</string>
+    <string name="language_ar" translatable="false">العربية</string>
+    <string name="language_hi" translatable="false">हिन्दी</string>
+    <string name="language_tr" translatable="false">Türkçe</string>
+
+    <!-- Errors & Empty States -->
+    <string name="error_no_internet">No internet connection. Check your network</string>
+    <string name="error_server">Server error. Please try again later</string>
+    <string name="error_api_limit">Daily search limit reached. Try again tomorrow</string>
+    <string name="error_product_not_found">Product details not found</string>
+    <string name="product_not_found">Product with barcode %1$s not found</string>
+    <string name="error_storage_io">Failed to read or save settings. Please check available storage space on your device.</string>
+    <string name="error_storage_corrupted">Settings file is corrupted. Data has been reset to default values.</string>
+    <string name="error_storage_type_mismatch">Settings compatibility error. Please try saving your data again.</string>
+    <string name="error_unknown">Something went wrong. Please try again</string>
 </resources>
+

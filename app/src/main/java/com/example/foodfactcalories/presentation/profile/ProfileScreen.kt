@@ -34,13 +34,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.foodfactcalories.R
-import com.example.foodfactcalories.domain.model.ActivityOption
-import com.example.foodfactcalories.domain.model.GoalOption
 import com.example.foodfactcalories.domain.model.PersonalDetails
 import com.example.foodfactcalories.domain.model.ProfileInputChanged
 import com.example.foodfactcalories.domain.model.ProfileInputs
 import com.example.foodfactcalories.domain.model.ProfileSettingsItem
-import com.example.foodfactcalories.domain.model.TargetsNutrients
+import com.example.foodfactcalories.domain.model.UnitSystem
 import com.example.foodfactcalories.domain.model.WaterDetails
 import com.example.foodfactcalories.domain.model.WaterReminderInterval
 import com.example.foodfactcalories.presentation.components.PageTitle
@@ -48,10 +46,10 @@ import com.example.foodfactcalories.presentation.components.PersonalScreenColumn
 
 @Composable
 fun ProfileScreen(
-    targetsNutrients: TargetsNutrients,
     personalDetails: PersonalDetails,
     waterDetails: WaterDetails,
     inputs: ProfileInputs,
+    unit: UnitSystem,
     onSaveProfileItem: (profileSettingsItem: ProfileSettingsItem) -> Unit,
     onSaveProfileInput: (profileInputChanged: ProfileInputChanged) -> Unit,
     onSaveAllProfileData: () -> Unit,
@@ -67,7 +65,6 @@ fun ProfileScreen(
     PersonalScreenColumn {
         Spacer(Modifier.height(18.dp))
 
-        // Шапка
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
@@ -97,7 +94,6 @@ fun ProfileScreen(
                     subtitle = stringResource(R.string.profile_subtitle)
                 )
             }
-
             IconButton(
                 onClick = onSettings,
                 modifier = Modifier
@@ -115,7 +111,6 @@ fun ProfileScreen(
 
         Spacer(Modifier.height(16.dp))
 
-        // Переключатель вкладок
         ProfileTabSwitcher(
             tabs = tabs,
             selectedIndex = selectedTab,
@@ -124,12 +119,20 @@ fun ProfileScreen(
 
         Spacer(Modifier.height(16.dp))
 
-        // Содержимое выбранной вкладки
         when (selectedTab) {
             0 -> PersonalSettingsSection(
+                unit = unit,
                 height = inputs.height,
+                heightFt = inputs.heightFt,
+                heightInches = inputs.heightInches,
                 onHeightChange = {
                     onSaveProfileInput(ProfileInputChanged.HeightChanged(it))
+                },
+                onHeightFeetChange = {
+                    onSaveProfileInput(ProfileInputChanged.HeightFeetChange(it))
+                },
+                onHeightInchesChange = {
+                    onSaveProfileInput(ProfileInputChanged.HeightInchesChange(it))
                 },
                 age = inputs.age,
                 onAgeChange = {
@@ -143,17 +146,18 @@ fun ProfileScreen(
                 onTargetWeightChange = {
                     onSaveProfileInput(ProfileInputChanged.TargetWeightChanged(it))
                 },
-                goal = GoalOption.fromKey(personalDetails.goal),
+                goal = personalDetails.goal,
                 onGoalChange = {
-                    onSaveProfileItem(ProfileSettingsItem.GoalSelected(it.key))
+                    onSaveProfileItem(ProfileSettingsItem.GoalSelected(it))
                 },
-                activity = ActivityOption.fromKey(personalDetails.activityLevel),
+                activity = personalDetails.activityLevel,
                 onActivityChange = {
-                    onSaveProfileItem(ProfileSettingsItem.ActivityLevelSelected(it.key))
+                    onSaveProfileItem(ProfileSettingsItem.ActivityLevelSelected(it))
                 }
             )
 
             1 -> NutrientsSection(
+                unit = unit,
                 calories = inputs.targetKcal,
                 onCaloriesChange = {
                     onSaveProfileInput(ProfileInputChanged.KcalChanged(it))

@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Navigation -->
+    <string name="tab_diary">日記</string>
+    <string name="tab_food">食品</string>
+    <string name="tab_statistics">統計</string>
+    <string name="tab_profile">プロフィール</string>
+
+    <!-- Common Actions & Labels -->
+    <string name="add_action">追加</string>
+    <string name="add_plus">+ 追加</string>
+    <string name="edit_action">編集</string>
+    <string name="cancel_action">キャンセル</string>
+    <string name="action_retry">再試行</string>
+    <string name="undo_last">元に戻す</string>
+    <string name="back">戻る</string>
+    <string name="select_day">日を選択</string>
+    <string name="completed_label">完了</string>
+    <string name="select_date">日付を選択</string>
+    <string name="choose_action">選択</string>
+
+    <!-- Accessibility (Content Descriptions) -->
+    <string name="cd_back">戻る</string>
+    <string name="cd_flash">フラッシュ</string>
+    <string name="cd_gallery">ギャラリー</string>
+
+    <!-- Units & Formatting -->
+    <string name="unit_kcal">kcal</string>
+    <string name="unit_g">g</string>
+    <string name="unit_oz">oz</string>
+    <string name="unit_floz">fl oz</string>
+    <string name="unit_ml">ml</string>
+    <string name="unit_cm">cm</string>
+    <string name="unit_kg">kg</string>
+    <string name="unit_lb">lb</string>
+    <string name="unit_ft">ft</string>
+    <string name="unit_in">in</string>
+    <string name="label_with_unit">%1$s（%2$s）</string>
+    <string name="kcal_value">%1$d kcal</string>
+    <string name="of_target">目標 %1$s %2$s</string>
+    <string name="of_target_kcal">目標 %1$d kcal</string>
+    <string name="meal_time_range">%1$02d:00 – %2$02d:00</string>
+
+    <!-- Days of Week -->
+    <string name="day_mon_short">月</string>
+    <string name="day_tue_short">火</string>
+    <string name="day_wed_short">水</string>
+    <string name="day_thu_short">木</string>
+    <string name="day_fri_short">金</string>
+    <string name="day_sat_short">土</string>
+    <string name="day_sun_short">日</string>
+
+    <!-- Diary & Overview Screen -->
+    <string name="greeting">こんにちは</string>
+    <string name="your_diary">あなたの日記</string>
+    <string name="food_diary">食事日記</string>
+    <string name="calories">カロリー</string>
+    <string name="calories_remaining">残り %1$d kcal</string>
+    <string name="macronutrients">主要栄養素</string>
+    <string name="protein">たんぱく質</string>
+    <string name="carbs">炭水化物</string>
+    <string name="fat">脂質</string>
+    <string name="breakfast">朝食</string>
+    <string name="lunch">昼食</string>
+    <string name="dinner">夕食</string>
+    <string name="snacks">間食</string>
+    <string name="empty_meal_log">まだ記録がありません。最初の食事を追加しましょう。</string>
+    <string name="delete_food">食品を削除</string>
+
+    <!-- Food Library & Search -->
+    <string name="food_library_title">食品ライブラリ</string>
+    <string name="food_library_subtitle">食品を検索するか新しく追加</string>
+    <string name="add_food">食品を追加</string>
+    <string name="search_food">食品を検索</string>
+    <string name="search_online">オンラインで検索</string>
+    <string name="searching_online">オンラインで検索中…</string>
+    <string name="scan_barcode">バーコードを読み取る</string>
+    <string name="scanned">スキャン済み</string>
+    <string name="scanned_products">スキャンした商品</string>
+    <string name="all_food">すべての食品</string>
+    <string name="no_products_yet">まだ商品がありません</string>
+    <string name="nothing_found_for">「%1$s」は見つかりませんでした</string>
+
+    <!-- Food Details Screen -->
+    <string name="plain_food_details">基本 · 食品の詳細</string>
+    <string name="portion_size">分量</string>
+    <string name="add_to_diary">日記に追加</string>
+
+    <!-- Barcode Scanner Screen -->
+    <string name="scanner_title">バーコードスキャン</string>
+    <string name="scanner_hint">バーコードを枠内に合わせてください</string>
+    <string name="scanner_flash_on">フラッシュ オン</string>
+    <string name="scanner_flash_off">フラッシュ オフ</string>
+    <string name="scanner_gallery">ギャラリー</string>
+    <string name="scanner_permission_title">カメラの許可が必要です</string>
+    <string name="scanner_permission_grant">許可する</string>
+
+    <!-- Hydration & Water Tracking -->
+    <string name="hydration_title">水分補給</string>
+    <string name="hydration_subtitle">毎日の水分摂取を記録</string>
+    <string name="water_intake">飲んだ水の量</string>
+    <string name="water_remaining">残り %1$s %2$s</string>
+    <string name="goal_reached">今日の目標を達成しました！</string>
+    <string name="quick_add_water">クイック追加</string>
+    <string name="add_amount">+%1$s %2$s</string>
+    <string name="custom_amount">カスタム</string>
+    <string name="custom_water_dialog_title">量を指定して追加</string>
+    <string name="custom_water_input_label">量（%1$s）</string>
+    <string name="today_summary">今日のまとめ</string>
+    <string name="glasses_label">コップ（%1$s%2$s）</string>
+    <string name="weekly_avg_label">週平均</string>
+    <string name="water_log_title">水分記録</string>
+    <string name="water_entry_title">水</string>
+    <string name="empty_water_log">まだ記録がありません。上の量をタップしてください。</string>
+    <string name="delete_water_entry">記録を削除</string>
+    <string name="intakes_label">回数</string>
+    <string name="intakes_subtitle">今日の合計</string>
+    <string name="volume_value">各</string>
+    <string name="avg_intake_label">平均摂取量</string>
+    <string name="avg_intake_subtitle">1回あたり</string>
+
+    <!-- Water Reminders & Notifications -->
+    <string name="hydration_goals">水分補給とリマインダー</string>
+    <string name="hydration_goals_description">1日の目標量と通知の頻度を設定</string>
+    <string name="daily_water_target">1日の水分目標</string>
+    <string name="water_reminders">水分補給リマインダー</string>
+    <string name="water_reminders_subtitle">水を飲むタイミングをお知らせします</string>
+    <string name="reminder_frequency">通知の頻度</string>
+    <string name="water_interval_1h">1時間ごと</string>
+    <string name="water_interval_1_5h">1.5時間ごと</string>
+    <string name="water_interval_2h">2時間ごと</string>
+    <string name="water_interval_3h">3時間ごと</string>
+    <string name="water_channel_name">水分補給リマインダー</string>
+    <string name="water_channel_desc">水を飲むように定期的に通知します</string>
+    <string name="water_reminder_title">水を飲む時間です！</string>
+    <string name="water_reminder_text">今日の目標に向けて水分をとりましょう。</string>
+
+    <!-- Profile & Nutrition Goals -->
+    <string name="profile_title">プロフィール</string>
+    <string name="profile_subtitle">栄養目標を設定しましょう</string>
+    <string name="tab_body_profile">体と目標</string>
+    <string name="tab_nutrition_goals">栄養と水分</string>
+    <string name="personal_details">基本情報</string>
+    <string name="height">身長</string>
+    <string name="current_weight">現在の体重</string>
+    <string name="target_weight">目標体重</string>
+    <string name="age">年齢</string>
+    <string name="activity_level">活動レベル</string>
+    <string name="activity_sedentary">座りがち</string>
+    <string name="activity_lightly_active">軽い活動</string>
+    <string name="activity_moderately_active">適度な活動</string>
+    <string name="activity_very_active">活発</string>
+    <string name="goal_type">あなたの目標</string>
+    <string name="goal_lose_weight">減量</string>
+    <string name="goal_maintain_weight">体重維持</string>
+    <string name="goal_gain_weight">増量</string>
+    <string name="daily_nutrition_goals">1日の栄養目標</string>
+    <string name="nutrition_goals_description">カロリーと栄養素の目標を設定</string>
+    <string name="daily_calories">1日のカロリー</string>
+    <string name="calories_target">カロリー目標</string>
+    <string name="nutrition_goals_hint">目標はいつでも変更できます。</string>
+    <string name="save_profile">プロフィールを保存</string>
+
+    <!-- Settings & Appearance -->
+    <string name="settings">設定</string>
+    <string name="appearance">外観</string>
+    <string name="theme_mode">テーマ</string>
+    <string name="theme_system">システム</string>
+    <string name="theme_light">ライト</string>
+    <string name="theme_dark">ダーク</string>
+    <string name="units">単位</string>
+    <string name="units_metric_short">メートル法（kg、cm、ml）</string>
+    <string name="units_imperial_short">ヤード・ポンド法（lb、ft、fl oz）</string>
+    <string name="language">言語</string>
+    <string name="language_system">システムの設定</string>
+
+    <!-- Errors & Empty States -->
+    <string name="error_no_internet">インターネットに接続されていません。ネットワークを確認してください</string>
+    <string name="error_server">サーバーエラーです。後でもう一度お試しください</string>
+    <string name="error_api_limit">1日の検索上限に達しました。明日お試しください</string>
+    <string name="error_product_not_found">商品の詳細が見つかりません</string>
+    <string name="product_not_found">バーコード %1$s の商品は見つかりません</string>
+    <string name="error_storage_io">設定の読み込みまたは保存に失敗しました。端末の空き容量を確認してください。</string>
+    <string name="error_storage_corrupted">設定ファイルが破損しています。初期値にリセットしました。</string>
+    <string name="error_storage_type_mismatch">設定の互換性エラーです。データをもう一度保存してください。</string>
+    <string name="error_unknown">問題が発生しました。もう一度お試しください</string>
+
+</resources>

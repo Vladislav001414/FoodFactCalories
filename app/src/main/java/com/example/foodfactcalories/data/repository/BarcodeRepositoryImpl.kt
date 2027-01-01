@@ -1,26 +1,25 @@
 package com.example.foodfactcalories.data.repository
 
-import android.util.Log
-import com.example.foodfactcalories.data.cache.SelectedFoodCache
 import com.example.foodfactcalories.data.local.dao.ScannedFoodDao
-import com.example.foodfactcalories.data.mappers.toDomainBarcodeFoodItem
+import com.example.foodfactcalories.data.local.datastore.SettingsDataStore
+import com.example.foodfactcalories.data.mappers.toEnumOrDefault
 import com.example.foodfactcalories.data.mappers.toFoodItem
-import com.example.foodfactcalories.data.mappers.toScannedFood
+import com.example.foodfactcalories.data.mappers.toScannedFoodEntity
 import com.example.foodfactcalories.data.remote.OpenFoodFactsApi
 import com.example.foodfactcalories.domain.model.FoodItem
-import com.example.foodfactcalories.domain.model.SelectedFoodPayload
+import com.example.foodfactcalories.domain.model.UnitSystem
 import com.example.foodfactcalories.domain.repository.BarcodeRepository
-import jakarta.inject.Inject
+import javax.inject.Inject
 import kotlinx.coroutines.CancellationException
-import kotlin.collections.set
+import kotlinx.coroutines.flow.first
 
 class BarcodeRepositoryImpl @Inject constructor(
     private val barcodeApi: OpenFoodFactsApi,
-    private val scannedFoodDao: ScannedFoodDao
+    private val scannedFoodDao: ScannedFoodDao,
+    private val settingsDataStore: SettingsDataStore
 ): BarcodeRepository {
 
     override suspend fun getBarcodeFoodInfo(barcode: String): Result<FoodItem> {
-
         return try {
 
             val item  = scannedFoodDao.getScannedFood(barcode)
@@ -30,10 +29,11 @@ class BarcodeRepositoryImpl @Inject constructor(
             }
             else {
                 val response = barcodeApi.getProductByBarcode(barcode)
-                Log.d("BarcodeRepositoryImpl", response.toString())
                 if (response.status == "success" && response.product != null) {
-                    val item = response.product.toDomainBarcodeFoodItem()
-                    Result.success(item)
+                    val entity = response.product.toScannedFoodEntity(barcode)
+                    scannedFoodDao.addScannedFood(entity)
+                    val item = scannedFoodDao.getScannedFood(barcode)
+                    Result.success(item!!.toFoodItem())
                 } else {
                     Result.failure(NoSuchElementException("Товар не найден в базе"))
                 }

@@ -1,10 +1,10 @@
 package com.example.foodfactcalories.presentation.barcode_scanner
 
-import android.util.Log
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalResources
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
@@ -21,10 +21,10 @@ fun NavGraphBuilder.barcodeGraph(navController: NavController){
 
     composable("barcode-scanner") {
         val viewModel: BarcodeScannerScreenVM = hiltViewModel()
+        val resource = LocalResources.current
         val uiState by viewModel.uiState.collectAsStateWithLifecycle()
         val snackbarHostState = remember { SnackbarHostState() }
 
-        // Ловим одноразовые события навигации и ошибок прямо в графе
         LaunchedEffect(Unit) {
             viewModel.events.collect { event ->
                 when (event) {
@@ -37,14 +37,14 @@ fun NavGraphBuilder.barcodeGraph(navController: NavController){
                         )
                     }
                     is ScannerEvent.ShowNotFoundMessage -> {
-                        snackbarHostState.showSnackbar(event.message)
+                        val message = resource.getString(event.messageResId, *event.args)
+                        snackbarHostState.showSnackbar(message)
                     }
                 }
             }
         }
 
         BarcodeScannerScreen(
-            isLoading = uiState.isLoading,
             snackbarHostState = snackbarHostState,
             onBarcodeScanned = { barcode ->
                 viewModel.onBarcodeScanned(barcode)

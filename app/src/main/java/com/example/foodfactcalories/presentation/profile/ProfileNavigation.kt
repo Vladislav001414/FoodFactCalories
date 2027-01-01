@@ -29,10 +29,10 @@ fun NavGraphBuilder.profileGraph(navController: NavController){
             }
             is ProfileScreenUiState.Success -> {
                 ProfileScreen(
-                    targetsNutrients = state.targetsNutrients,
                     personalDetails = state.personalDetails,
                     waterDetails = state.waterDetails,
                     inputs = state.inputs,
+                    unit = state.unit,
                     onSaveProfileItem = { profileItem ->
                         viewModel.onItemSelected(profileItem)
                     },

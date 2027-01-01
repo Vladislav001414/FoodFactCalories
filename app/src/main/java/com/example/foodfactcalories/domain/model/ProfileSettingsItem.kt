@@ -2,9 +2,9 @@ package com.example.foodfactcalories.domain.model
 
 sealed interface ProfileSettingsItem {
 
-    data class GoalSelected(val newGoal: String): ProfileSettingsItem
+    data class GoalSelected(val newGoal: GoalOption): ProfileSettingsItem
 
-    data class ActivityLevelSelected(val newLevel: String): ProfileSettingsItem
+    data class ActivityLevelSelected(val newLevel: ActivityOption): ProfileSettingsItem
 
     data class ReminderFrequencySelected(val newFrequency: Int): ProfileSettingsItem
 

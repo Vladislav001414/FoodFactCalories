@@ -3,12 +3,15 @@ package com.example.foodfactcalories.data.repository
 import com.example.foodfactcalories.data.local.dao.FoodDao
 import com.example.foodfactcalories.data.local.dao.NutrientStatisticDao
 import com.example.foodfactcalories.data.local.datastore.NutrientsDataStore
+import com.example.foodfactcalories.data.local.datastore.SettingsDataStore
 import com.example.foodfactcalories.data.local.entities.NutrientStatisticEntity
+import com.example.foodfactcalories.data.mappers.toEnumOrDefault
 import com.example.foodfactcalories.data.mappers.toMealTypeStatistic
 import com.example.foodfactcalories.data.mappers.toTargetsDomain
 import com.example.foodfactcalories.domain.model.MealType
 import com.example.foodfactcalories.domain.model.MealTypeStatistic
 import com.example.foodfactcalories.domain.model.NutrientStatistic
+import com.example.foodfactcalories.domain.model.UnitSystem
 import com.example.foodfactcalories.domain.repository.NutrientsStatisticRepository
 import com.example.foodfactcalories.domain.util.SystemTimeProvider
 import kotlinx.coroutines.flow.Flow
@@ -25,32 +28,33 @@ class NutrientStatisticRepositoryImpl @Inject constructor(
     val nutrientStatisticDao: NutrientStatisticDao,
     val foodDao: FoodDao,
     val timeProvider: SystemTimeProvider,
-    val targetsDataStore: NutrientsDataStore
+    val targetsDataStore: NutrientsDataStore,
+    val settingsDataStore: SettingsDataStore
 ): NutrientsStatisticRepository {
-
 
     override fun getNutrientsStatistic(date: LocalDate): Flow<NutrientStatistic> {
         val observeNutrientsStatistic = nutrientStatisticDao.observeNutrientStatistic(date)
             .onStart {
-                // Выполняется один раз при подписке перед тем, как отдать данные в UI
                 ensureStatisticExists(date)
             }
             .filterNotNull()
          return combine(
-            foodDao.observeDiaryFoodToDate(date),      // Поток списка еды за день
-            observeNutrientsStatistic   // Поток целей за день (создается при старте)
-        ) { foodList, targetsEntity ->
+             foodDao.observeDiaryFoodToDate(date),
+             observeNutrientsStatistic,
+             settingsDataStore.unitFlow
+        ) { foodList, targetsEntity, unit ->
             NutrientStatistic(
                 id = targetsEntity.id,
                 date = date,
                 currentKcal = foodList.sumOf { it.kcal }.roundToInt(),
-                currentProtein = foodList.sumOf { it.protein }.roundToInt(),
-                currentFat = foodList.sumOf { it.fat }.roundToInt(),
-                currentCarbohydrates = foodList.sumOf { it.carbohydrates }.roundToInt(),
+                currentProtein = foodList.sumOf { it.protein },
+                currentFat = foodList.sumOf { it.fat },
+                currentCarbohydrates = foodList.sumOf { it.carbohydrates },
                 targetKcal = targetsEntity.targetKcal,
                 targetProtein = targetsEntity.targetProtein,
                 targetFat = targetsEntity.targetFat,
-                targetCarbohydrates = targetsEntity.targetCarbohydrates
+                targetCarbohydrates = targetsEntity.targetCarbohydrates,
+                unit = unit.toEnumOrDefault(UnitSystem.METRIC)
             )
         }
     }
@@ -69,7 +73,6 @@ class NutrientStatisticRepositoryImpl @Inject constructor(
     private suspend fun ensureStatisticExists(date: LocalDate) {
         val existing = nutrientStatisticDao.getNutrientStatistic(date)
         if (existing == null) {
-            // Достаем актуальные цели из DataStore и маппим с дефолтами
             val currentTargets = targetsDataStore.targetsFlow.first().toTargetsDomain()
 
             nutrientStatisticDao.addNutrientStatistic(

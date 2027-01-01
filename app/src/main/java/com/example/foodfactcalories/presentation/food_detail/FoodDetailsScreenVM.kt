@@ -8,14 +8,20 @@ import com.example.foodfactcalories.domain.model.MealType
 import com.example.foodfactcalories.domain.repository.BarcodeRepository
 import com.example.foodfactcalories.domain.repository.FoodDiaryRepository
 import com.example.foodfactcalories.domain.repository.FoodRepository
+import com.example.foodfactcalories.domain.repository.SettingsDataStoreRepository
 import com.example.foodfactcalories.domain.usecase.FoodNutrientsUseCase
+import com.example.foodfactcalories.presentation.util.UiError
+import com.example.foodfactcalories.presentation.util.toUiError
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import javax.inject.Inject
+import kotlin.coroutines.cancellation.CancellationException
 
 
 @HiltViewModel
@@ -24,78 +30,82 @@ class FoodDetailsScreenVM @Inject constructor(
     private val foodDiaryRepository: FoodDiaryRepository,
     private val foodNutrientsUseCase: FoodNutrientsUseCase,
     private val barcodeRepository: BarcodeRepository,
-
+    private val settingsDataStoreRepository: SettingsDataStoreRepository,
     savedStateHandle: SavedStateHandle,
 ): ViewModel() {
 
-    val route = savedStateHandle.toRoute<FoodDetailRoute>()
+    private val route = savedStateHandle.toRoute<FoodDetailRoute>()
 
-    val date: LocalDate = route.dateIso?.let(LocalDate::parse) ?: LocalDate.now()
-    val mealType: MealType? = route.mealType
-    private val _uiState = MutableStateFlow<FoodDetailsUiState>(FoodDetailsUiState.Error("test"))
-    val uiState: StateFlow<FoodDetailsUiState> = _uiState.asStateFlow()
+    private val date: LocalDate = route.dateIso?.let(LocalDate::parse) ?: LocalDate.now()
+    private val mealType: MealType? = route.mealType
+    private val _uiState = MutableStateFlow<FoodDetailsUiState>(FoodDetailsUiState.Loading)
+    val uiState: StateFlow<FoodDetailsUiState> = combine(
+        _uiState,
+        settingsDataStoreRepository.getUnit()){
+        state, unit ->
+        if (state is FoodDetailsUiState.Success) {
+            state.copy(unit = unit)
+        } else {
+            state
+        }
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5_000),
+        initialValue = FoodDetailsUiState.Loading
+    )
+
 
 
     init {
+        loadInitialData()
+    }
+    fun loadInitialData() {
+        _uiState.value = FoodDetailsUiState.Loading
         when (route.source) {
             FoodSource.API_PRODUCT -> {
-                // Идем в сеть за деталями по ID
                 if (route.foodId != null) {
-                    getFoodInfo(
-                        id = route.foodId,
-                        imageUrl = route.imageUrl
-                    )
-                }
-                else {
-                    _uiState.value = FoodDetailsUiState.Error("Данные не найдены")
+                    getFoodInfo(id = route.foodId, imageUrl = route.imageUrl, )
+                } else {
+                    _uiState.value = FoodDetailsUiState.Error(UiError.NOT_FOUND)
                 }
             }
             FoodSource.SCANNED_BARCODE -> {
-                // Сразу показываем готовый объект без загрузки!
                 val barcode = route.barcode
-                if(barcode != null) {
+                if (barcode != null) {
                     getBarcodeFoodInfo(barcode)
-                }
-                else {
-                    _uiState.value = FoodDetailsUiState.Error("Данные не найдены")
+                } else {
+                    _uiState.value = FoodDetailsUiState.Error(UiError.NOT_FOUND)
                 }
             }
             FoodSource.DIARY_EDIT -> {
                 val id = route.diaryItemId
                 if (id != null) {
                     openFoodEditor(id)
+                } else {
+                    _uiState.value = FoodDetailsUiState.Error(UiError.NOT_FOUND)
                 }
-                else {
-                    _uiState.value = FoodDetailsUiState.Error("Данные не найдены")
-                }
-            }
-
-
-        }
-
-    }
-    fun getFoodInfo(id: Int, imageUrl: String?){
-        viewModelScope.launch {
-
-            // Вызываем наш метод из репозитория, который летит в Spoonacular
-            val result = foodRepository.getFoodInfo(id)
-            if (result != null) {
-
-                val item = result.copy(image = imageUrl)
-                _uiState.value = FoodDetailsUiState.Success(
-                    baseFood = item,
-                    currentFood = item
-                )
-                // При открытии экрана сразу считаем на стартовый вес (например, 100 г)
-                recalculateNutrients(weight = 100)
             }
         }
     }
-
-    fun getBarcodeFoodInfo(barcode: String){
+    private fun getFoodInfo(id: Int, imageUrl: String?) {
         viewModelScope.launch {
+            foodRepository.getFoodInfo(id)
+                .onSuccess { result ->
+                    val item = result.copy(image = imageUrl)
+                    _uiState.value = FoodDetailsUiState.Success(
+                        baseFood = item,
+                        currentFood = item
+                    )
+                    recalculateNutrients(weight = 100)
+                }
+                .onFailure { throwable ->
+                    _uiState.value = FoodDetailsUiState.Error(throwable.toUiError())
+                }
+        }
+    }
 
-
+    private fun getBarcodeFoodInfo(barcode: String) {
+        viewModelScope.launch {
             barcodeRepository.getBarcodeFoodInfo(barcode)
                 .onSuccess { item ->
                     _uiState.value = FoodDetailsUiState.Success(
@@ -104,30 +114,36 @@ class FoodDetailsScreenVM @Inject constructor(
                     )
                     recalculateNutrients(weight = 100)
                 }
-                .onFailure {
-                    _uiState.value = FoodDetailsUiState.Error("Данные не найдены")
+                .onFailure { throwable ->
+                    _uiState.value = FoodDetailsUiState.Error(throwable.toUiError())
                 }
         }
     }
 
-    fun openFoodEditor(id: Int){
+    private fun openFoodEditor(id: Int) {
         viewModelScope.launch {
 
-            val item = foodDiaryRepository.getSingleFoodItem(id)
-            _uiState.value = FoodDetailsUiState.Success(
-                baseFood = item,
-                currentFood = item
-            )
+            try {
+                val item = foodDiaryRepository.getSingleFoodItem(id)
+                _uiState.value = FoodDetailsUiState.Success(
+                    baseFood = item,
+                    currentFood = item
+                )
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                _uiState.value = FoodDetailsUiState.Error(UiError.NOT_FOUND)
+            }
         }
     }
 
-    fun onSliderValueChange(weight: Int) {
-        recalculateNutrients(weight)
+    fun onSliderValueChange(sliderValue: Int) {
+        recalculateNutrients(sliderValue)
     }
 
     private fun recalculateNutrients(weight: Int) {
         val currentState = _uiState.value as? FoodDetailsUiState.Success ?: return
-        val original = currentState.baseFood // Берем эталон прямо из состояния!
+        val original = currentState.baseFood
 
         val updatedFood = original.copy(
             weight = weight,
@@ -136,8 +152,6 @@ class FoodDetailsScreenVM @Inject constructor(
             carbs = foodNutrientsUseCase(original.carbs, original.weight, weight),
             calories = foodNutrientsUseCase(original.calories, original.weight, weight)
         )
-
-        // Обновляем только currentFood, сохраняя baseFood нетронутым
         _uiState.value = currentState.copy(currentFood = updatedFood)
     }
 
@@ -162,10 +176,8 @@ class FoodDetailsScreenVM @Inject constructor(
     }
 
     fun addFoodToDiary() {
-        // 1. Проверяем, что сейчас экран в состоянии Success (данные точно загружены)
         val currentState = _uiState.value as? FoodDetailsUiState.Success ?: return
 
-        // 2. Достаем готовый не-null объект!
         val food = currentState.currentFood
 
         viewModelScope.launch {

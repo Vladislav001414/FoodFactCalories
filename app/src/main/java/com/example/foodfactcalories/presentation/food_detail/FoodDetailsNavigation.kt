@@ -3,11 +3,13 @@ package com.example.foodfactcalories.presentation.food_detail
 import android.annotation.SuppressLint
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
 import androidx.navigation.NavGraphBuilder
@@ -29,10 +31,10 @@ enum class FoodSource {
 @Serializable
 data class FoodDetailRoute(
     val source: FoodSource,
-    val foodId: Int? = null,        // для ApiProduct
-    val imageUrl: String? = null,   // для ApiProduct
-    val barcode: String? = null,    // для ScannedBarcode
-    val diaryItemId: Int? = null,  // id записи в Room для DiaryEditFood
+    val foodId: Int? = null,
+    val imageUrl: String? = null,
+    val barcode: String? = null,
+    val diaryItemId: Int? = null,
     val dateIso: String? = null,
     val mealType: MealType? = null,
 )
@@ -74,14 +76,15 @@ fun NavGraphBuilder.foodDetailsGraph(navController: NavController) {
         val uiState by viewModel.uiState.collectAsState()
 
         when (val state = uiState) {
-//            is FoodDetailsUiState.Loading -> {
-//                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-//                    CircularProgressIndicator()
-//                }
-//            }
+            is FoodDetailsUiState.Loading -> {
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    CircularProgressIndicator()
+                }
+            }
             is FoodDetailsUiState.Success -> {
                 FoodDetailsScreen(
-                    foodItem = state.currentFood, // Передаем готовый объект (не null!)
+                    foodItem = state.currentFood,
+                    unit = state.unit,
                     onBack = { navController.popBackStack() },
                     onAdded = {
                         viewModel.saveFoodDetails()
@@ -97,7 +100,7 @@ fun NavGraphBuilder.foodDetailsGraph(navController: NavController) {
             }
             is FoodDetailsUiState.Error -> {
                 Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text(text = state.message)
+                    Text(text = stringResource(state.error.messageRes))
                 }
             }
         }

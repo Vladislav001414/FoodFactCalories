@@ -1,11 +1,14 @@
 package com.example.foodfactcalories.presentation.food
 
+import androidx.annotation.StringRes
+import com.example.foodfactcalories.R
 import com.example.foodfactcalories.domain.model.MainFoodItem
+import com.example.foodfactcalories.presentation.util.UiError
 
 
-enum class FoodTab(val tabName: String) {
-    API ("All food"),
-    SCANNED("Scanned")
+enum class FoodTab( @StringRes val tabNameResId: Int) {
+    API (R.string.all_food),
+    SCANNED(R.string.scanned_products)
 }
 
 sealed interface FoodScreenUiState {
@@ -13,6 +16,8 @@ sealed interface FoodScreenUiState {
 
     data class Success(
         val selectedTab: FoodTab = FoodTab.API,
+        val searchQuery: String,
+        val isSearchingOnline: Boolean = false,
         val apiFood: List<MainFoodItem>,
         val scannedFood: List<MainFoodItem>,
     ) : FoodScreenUiState {
@@ -23,6 +28,6 @@ sealed interface FoodScreenUiState {
             }
     }
 
-    data class Error(val message: String) : FoodScreenUiState
+    data class Error(val error: UiError) : FoodScreenUiState
 }
 

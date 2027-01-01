@@ -20,8 +20,8 @@ fun Flow<WaterDetailsPrefs>.toWaterDomain(): Flow<WaterDetails>{
 
     val waterDetails = this.map { item ->
         WaterDetails(
-            targetWater = item.targetWater ?: 2000,
-            waterReminder = item.waterReminder ?: true,
+            targetWater = item.targetWater ?: 2000.0,
+            waterReminder = item.waterReminder ?: false,
             reminderFrequency = item.reminderFrequency ?: 120
         )
     }

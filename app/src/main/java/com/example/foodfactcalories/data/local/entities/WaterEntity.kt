@@ -11,5 +11,5 @@ data class WaterEntity(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
     val date: LocalDate,
     val time: LocalTime,
-    val volume: Int,
+    val volume: Double,
 )

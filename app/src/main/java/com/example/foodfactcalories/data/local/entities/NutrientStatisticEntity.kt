@@ -10,7 +10,7 @@ data class NutrientStatisticEntity(
     @PrimaryKey(autoGenerate = true) val id: Int = 0,
     val date: LocalDate,
     val targetKcal: Int,
-    val targetProtein: Int,
-    val targetFat: Int,
-    val targetCarbohydrates: Int,
+    val targetProtein: Double,
+    val targetFat: Double,
+    val targetCarbohydrates: Double,
 )
