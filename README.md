@@ -75,13 +75,6 @@ Without a key, the Spoonacular food library and search will not work. Barcode lo
 ./gradlew testDebugUnitTest
 ```
 
-## Known limitations and roadmap
-
-- [ ] Calculate daily targets from age, height, weight, activity level and goal (they are currently entered manually)
-- [ ] Replace destructive database migration with proper Room migrations
-- [ ] Extend unit tests to use cases, unit conversion and ViewModels
-- [ ] Improve error states for offline first launch and the profile screen
-
 ## Data sources
 
 - [Spoonacular API](https://spoonacular.com/food-api)
